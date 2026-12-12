@@ -369,6 +369,23 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {"ok": True, **hardware_info()})
         if self.path == "/api/epic":
             return self.send_json(200, {"ok": True, "epic": epic_info()})
+        if self.path == "/api/desktop/status":
+            def running(pattern, exact=False):
+                args = ["pgrep", "-x" if exact else "-f", pattern]
+                try:
+                    return subprocess.run(args, capture_output=True, timeout=2).returncode == 0
+                except (OSError, subprocess.SubprocessError):
+                    return False
+            probes = {
+                "display": bool(os.environ.get("DISPLAY")) and os.path.exists("/tmp/.X11-unix/X0"),
+                "desktop": running("xfce4-session"),
+                "vnc": running("x11vnc", True),
+                "websocket": running("websockify 6080"),
+            }
+            return self.send_json(200, {
+                "ok": True, "desktop": probes, "ready": all(probes.values()),
+                "note": "El escritorio y VNC se comprueban por separado. El acceso VNC sigue protegido por la llave privada."
+            })
         if self.path == "/api/graphics":
             return self.send_json(200, {"ok": True, "graphics": graphics_info()})
         if self.path == "/api/gaming/readiness":
