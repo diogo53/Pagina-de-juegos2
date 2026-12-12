@@ -17,9 +17,13 @@ body{background:#06132f}
 .pin{height:42px;width:42px;border:0;border-radius:10px;background:#ffffff10;color:white;font-size:22px;cursor:pointer}.clock{position:absolute;right:18px;text-align:right;font-size:12px;line-height:1.35}
 .menu{display:none;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));padding:20px;border-radius:18px;background:#101e38ed;border:1px solid #ffffff35;box-shadow:0 20px 70px #0009;backdrop-filter:blur(24px)}
 .menu.open{display:block}.menu h2{font-size:17px;margin:0 0 14px}.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app{padding:14px 8px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff0b;color:white;text-align:center;cursor:pointer}.app strong{display:block;font-size:24px;margin-bottom:5px}.app span{font-size:12px}.menufoot{display:flex;justify-content:flex-end;margin-top:16px}.launch{padding:11px 18px;border:0;border-radius:10px;background:linear-gradient(120deg,#55baff,#6e91ff);color:#07142d;font-weight:800;cursor:pointer}
-@media(max-width:540px){.icons{left:10px;top:12px;gap:14px}.ico{width:66px;font-size:10px}.ico b{width:40px;height:40px;font-size:24px}.taskbar{justify-content:flex-start}.search{width:36vw}.clock{font-size:10px;right:8px}.pin:nth-of-type(n+4){display:none}}
+
+.rotate{display:none;position:fixed;z-index:20;inset:0;background:linear-gradient(145deg,#06132f,#0756bd);align-items:center;justify-content:center;text-align:center;padding:28px}
+.rotate div{max-width:300px}.rotate strong{display:block;font-size:25px;margin:14px 0}.rotate p{color:#d5e6ff;line-height:1.5}.rotate .symbol{font-size:56px;display:block;transform:rotate(90deg)}
+@media(orientation:portrait) and (max-width:900px){.rotate{display:flex}}
+
 </style></head>
-<body><div class="wall"></div>
+<body><div class="rotate"><div><span class="symbol">📱</span><strong>Gir&aacute; tu celular</strong><p>CloudPlay est&aacute; dise&ntilde;ado como un monitor de PC horizontal. Pon&eacute; el tel&eacute;fono de costado para usar el escritorio.</p></div></div><div class="wall"></div>
 <div class="icons"><div class="ico"><b>🖥️</b>Mi PC</div><div class="ico"><b>🗑️</b>Papelera</div><div class="ico"><b>🌐</b>Navegador</div><div class="ico"><b>☁️</b>CloudPlay</div></div>
 <div class="brand"><div class="logo">Cloud<span>Play</span></div><div class="tag">Juega · Crea · Disfruta</div></div>
 <div class="menu" id="menu"><h2>Aplicaciones</h2><div class="apps">
