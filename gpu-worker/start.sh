@@ -4,6 +4,19 @@ set -eu
 export DISPLAY=:0
 Xvfb :0 -screen 0 1280x720x24 -ac +extension GLX +render -noreset &
 sleep 2
+mkdir -p /root/Desktop /usr/share/applications
+cat > /usr/share/applications/heroic.desktop <<'EOF'
+[Desktop Entry]
+Name=Epic Games (Heroic)
+Comment=Iniciar sesión y abrir juegos de Epic Games
+Exec=heroic --no-sandbox --disable-gpu
+Icon=heroic
+Terminal=false
+Type=Application
+Categories=Game;
+EOF
+cp /usr/share/applications/heroic.desktop /root/Desktop/Epic-Games.desktop
+chmod +x /root/Desktop/Epic-Games.desktop
 dbus-run-session -- startxfce4 &
 
 PORT="$PORT" envsubst '$PORT' < /app/nginx.conf.template > /etc/nginx/sites-available/default
