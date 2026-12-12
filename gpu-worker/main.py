@@ -4,11 +4,16 @@
 Reports host-provided hardware and graphics APIs. It does not create hardware
 or claim games can run before a real renderer and streaming stack are installed.
 """
+import base64
+import hmac
 import json
 import os
 import platform
 import shutil
 import subprocess
+import threading
+import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
@@ -117,6 +122,71 @@ def virtual_profile():
         return {"status": "profile_unavailable", "notice": "No se pudo leer el perfil virtual."}
 
 
+
+# CloudPlay Cloud Manager: inventario de nodos lógicos; no aprovisiona VMs.
+MANAGER_STATE_PATH = os.environ.get("CLOUDPLAY_MANAGER_STATE", "/tmp/cloudplay-manager-state.json")
+MANAGER_LOCK = threading.Lock()
+MANAGER_NODES = []
+
+def load_manager_nodes():
+    global MANAGER_NODES
+    try:
+        with open(MANAGER_STATE_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        MANAGER_NODES = data[:100] if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        MANAGER_NODES = []
+
+def save_manager_nodes():
+    temp_path = MANAGER_STATE_PATH + ".tmp"
+    with open(temp_path, "w", encoding="utf-8") as f:
+        json.dump(MANAGER_NODES, f, ensure_ascii=False, indent=2)
+    os.replace(temp_path, MANAGER_STATE_PATH)
+
+def manager_admin_enabled():
+    return bool(os.environ.get("CLOUDPLAY_ACCESS_USER") and os.environ.get("CLOUDPLAY_ACCESS_PASSWORD"))
+
+def manager_authorized(handler):
+    username = os.environ.get("CLOUDPLAY_ACCESS_USER", "")
+    password = os.environ.get("CLOUDPLAY_ACCESS_PASSWORD", "")
+    header = handler.headers.get("Authorization", "")
+    if not username or not password or not header.startswith("Basic "):
+        return False
+    try:
+        user, supplied = base64.b64decode(header[6:], validate=True).decode("utf-8").split(":", 1)
+    except (ValueError, UnicodeDecodeError):
+        return False
+    return hmac.compare_digest(user, username) and hmac.compare_digest(supplied, password)
+
+def manager_images():
+    return [
+        {"id":"ubuntu-22.04","name":"Ubuntu 22.04 LTS","family":"Linux","status":"container_base","ready":True},
+        {"id":"debian-12","name":"Debian 12","family":"Linux","status":"catalog_only","ready":False},
+        {"id":"windows-11","name":"Windows 11","family":"Windows","status":"planned","ready":False},
+    ]
+
+def manager_overview():
+    with MANAGER_LOCK:
+        nodes = list(MANAGER_NODES)
+    return {
+        "service":"CloudPlay Cloud Manager","version":"0.1.0",
+        "admin_enabled":manager_admin_enabled(),"nodes_registered":len(nodes),
+        "nodes":nodes,"images":manager_images(),
+        "host":{"platform":platform.platform(),"architecture":platform.machine(),
+                "cpu_cores_visible":os.cpu_count(),"memory":memory_info()},
+        "gpu":gpu_info(),
+        "capabilities":{"node_registry":True,"image_catalog":True,
+            "real_vm_provisioning":False,"persistent_storage":False,
+            "remote_command_execution":False,"cloudplay_gpu_native_bridge":False,
+            "game_streaming":False},
+        "limitations":[
+            "Los nodos son fichas administrativas; todavía no crean máquinas virtuales.",
+            "El inventario usa disco temporal y puede perderse al reiniciar.",
+            "Para ejecutar VMs hacen falta hosts físicos y un agente de nodo.",
+            "La GPU CloudPlay actual es un renderizador de navegador, no un driver Linux."
+        ]
+    }
+
 def epic_info():
     heroic = shutil.which("heroic")
     return {
@@ -161,12 +231,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header(
-            "Access-Control-Allow-Origin",
-            os.environ.get("CLOUDPLAY_ALLOWED_ORIGIN", "*"),
-        )
-        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Origin", os.environ.get("CLOUDPLAY_ALLOWED_ORIGIN", "https://cloudplay-tpxp.onrender.com"))
+        self.send_header("Vary", "Origin")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
         self.end_headers()
         if status != 204:
             self.wfile.write(body)
@@ -184,9 +252,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/epic":
             return self.send_json(200, {"ok": True, "epic": epic_info()})
         if self.path == "/api/graphics":
-            return self.send_json(200, {
-                "ok": True, "graphics": graphics_info(),
-            })
+            return self.send_json(200, {"ok": True, "graphics": graphics_info()})
+        if self.path == "/api/cloudplay/v1/overview":
+            return self.send_json(200, {"ok": True, **manager_overview()})
+        if self.path == "/api/cloudplay/v1/nodes":
+            with MANAGER_LOCK:
+                return self.send_json(200, {"ok": True, "nodes": list(MANAGER_NODES)})
+        if self.path == "/api/cloudplay/v1/images":
+            return self.send_json(200, {"ok": True, "images": manager_images()})
         return self.send_json(404, {
             "ok": False, "error": "Ruta no encontrada",
             "available_routes": [
@@ -194,12 +267,73 @@ class Handler(BaseHTTPRequestHandler):
             ],
         })
 
+
+    def read_json_body(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 2 or length > 8192:
+                return None
+            data = json.loads(self.rfile.read(length).decode("utf-8"))
+            return data if isinstance(data, dict) else None
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            return None
+
+    def do_POST(self):
+        if self.path != "/api/cloudplay/v1/nodes":
+            return self.send_json(404, {"ok":False,"error":"Ruta no encontrada"})
+        if not manager_admin_enabled():
+            return self.send_json(503, {"ok":False,"error":"Configurá CLOUDPLAY_ACCESS_USER y CLOUDPLAY_ACCESS_PASSWORD para habilitar la administración."})
+        if not manager_authorized(self):
+            return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas o faltantes."})
+        data = self.read_json_body()
+        if not data:
+            return self.send_json(400, {"ok":False,"error":"JSON inválido."})
+        name = str(data.get("name","")).strip()
+        os_image = str(data.get("os","ubuntu-22.04")).strip()
+        node_type = str(data.get("type","linux")).strip()
+        region = str(data.get("region","sin-asignar")).strip()
+        profile = str(data.get("profile","basic-cpu")).strip()
+        if not 2 <= len(name) <= 48:
+            return self.send_json(400, {"ok":False,"error":"El nombre debe tener entre 2 y 48 caracteres."})
+        if os_image not in ("ubuntu-22.04","debian-12","windows-11") or node_type not in ("linux","windows","gpu"):
+            return self.send_json(400, {"ok":False,"error":"Sistema o tipo de nodo no válido."})
+        if len(region) > 48 or len(profile) > 48:
+            return self.send_json(400, {"ok":False,"error":"Región o perfil demasiado largo."})
+        with MANAGER_LOCK:
+            if len(MANAGER_NODES) >= 30:
+                return self.send_json(409, {"ok":False,"error":"Límite de 30 registros alcanzado."})
+            node = {"id":str(uuid.uuid4()),"name":name,"os":os_image,"type":node_type,
+                    "region":region,"profile":profile,"status":"registered",
+                    "created_at":datetime.now(timezone.utc).isoformat(),"provisioned":False}
+            MANAGER_NODES.append(node)
+            save_manager_nodes()
+        return self.send_json(201, {"ok":True,"node":node,
+            "notice":"Registro creado; no se aprovisionó ninguna máquina."})
+
+    def do_DELETE(self):
+        prefix = "/api/cloudplay/v1/nodes/"
+        if not self.path.startswith(prefix):
+            return self.send_json(404, {"ok":False,"error":"Ruta no encontrada"})
+        if not manager_admin_enabled():
+            return self.send_json(503, {"ok":False,"error":"Administración deshabilitada."})
+        if not manager_authorized(self):
+            return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas o faltantes."})
+        node_id = self.path[len(prefix):].strip("/")
+        with MANAGER_LOCK:
+            before = len(MANAGER_NODES)
+            MANAGER_NODES[:] = [n for n in MANAGER_NODES if n.get("id") != node_id]
+            if len(MANAGER_NODES) == before:
+                return self.send_json(404, {"ok":False,"error":"Nodo no encontrado."})
+            save_manager_nodes()
+        return self.send_json(200, {"ok":True,"deleted":node_id})
+
     def log_message(self, fmt, *args):
         print("CloudPlay Graphics Manager:", fmt % args)
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8080"))
+    load_manager_nodes()
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    print(f"CloudPlay Graphics Manager listening on :{port}")
+    print(f"CloudPlay Cloud Manager listening on :{port}")
     server.serve_forever()
