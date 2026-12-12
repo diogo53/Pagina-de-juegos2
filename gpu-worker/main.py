@@ -192,7 +192,18 @@ def manager_images():
 
 def manager_overview():
     with MANAGER_LOCK:
+        now = datetime.now(timezone.utc)
+        for node in MANAGER_NODES:
+            seen = node.get("last_seen")
+            if seen:
+                try:
+                    age = (now - datetime.fromisoformat(seen)).total_seconds()
+                    if age > 30:
+                        node["agent_status"] = "offline"
+                except ValueError:
+                    node["agent_status"] = "offline"
         nodes = list(MANAGER_NODES)
+        save_manager_nodes()
     return {
         "service":"CloudPlay Cloud Manager","version":"0.1.0",
         "admin_enabled":manager_admin_enabled(),"nodes_registered":len(nodes),
