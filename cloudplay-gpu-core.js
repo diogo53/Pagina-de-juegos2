@@ -34,7 +34,7 @@
     const {minX,maxX,minY,maxY}=box;
     const area=edge(a,b,c.x,c.y);if(Math.abs(area)<.001)return;
     const invArea=1/area;
-    const e0dx=b.y-c.y,e0dy=c.x-b.x,e1dx=c.y-a.y,e1dy=a.x-c.x,e2dx=a.y-b.y,e2dy=b.x-a.x;
+    const e0dx=c.y-b.y,e0dy=b.x-c.x,e1dx=a.y-c.y,e1dy=c.x-a.x,e2dx=b.y-a.y,e2dy=a.x-b.x;
     const px=minX+.5,py=minY+.5;
     let row0=edge(b,c,px,py)*invArea,row1=edge(c,a,px,py)*invArea,row2=1-row0-row1;
     const dz0=(1/a.z-1/c.z)*e0dx*invArea+(1/b.z-1/c.z)*e1dx*invArea;
