@@ -17,7 +17,8 @@ Categories=Game;
 EOF
 cp /usr/share/applications/epic-games-launcher.desktop /root/Desktop/Epic-Games.desktop
 chmod +x /root/Desktop/Epic-Games.desktop
-dbus-run-session -- startxfce4 &
+# Xvfb is already running on :0; start only the XFCE session, not another X server.
+dbus-run-session -- env DISPLAY=:0 xfce4-session &
 
 PORT="$PORT" envsubst '$PORT' < /app/nginx.conf.template > /etc/nginx/sites-available/default
 if [ -n "${VNC_PASSWORD:-}" ] && [ -n "${CLOUDPLAY_ACCESS_USER:-}" ] && [ -n "${CLOUDPLAY_ACCESS_PASSWORD:-}" ]; then
