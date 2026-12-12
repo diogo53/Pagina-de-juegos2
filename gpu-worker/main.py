@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""CloudPlay GPU Manager: read-only hardware discovery API.
+"""CloudPlay GPU Manager and graphics capability API.
 
-This service reports resources provided by the host. It does not create,
-emulate, reserve, or overclock hardware, and it does not launch games.
+Reports host-provided hardware and graphics APIs. It does not create hardware
+or claim games can run before a real renderer and streaming stack are installed.
 """
 import json
 import os
@@ -25,6 +25,28 @@ def memory_info():
         return {"total_mb": None, "available_mb": None}
 
 
+def run_probe(command, args):
+    binary = shutil.which(command)
+    if not binary:
+        return {"installed": False, "detected": False, "details": None}
+    try:
+        result = subprocess.run(
+            [binary, *args],
+            capture_output=True,
+            text=True,
+            timeout=6,
+            check=False,
+        )
+        output = (result.stdout + "\n" + result.stderr).strip()
+        return {
+            "installed": True,
+            "detected": result.returncode == 0 and bool(output),
+            "details": output[:1600] if output else None,
+        }
+    except (subprocess.SubprocessError, OSError) as exc:
+        return {"installed": True, "detected": False, "details": str(exc)}
+
+
 def gpu_info():
     binary = shutil.which("nvidia-smi")
     if not binary:
@@ -34,45 +56,56 @@ def gpu_info():
             "devices": [],
             "message": "No se detectó una GPU NVIDIA en este servidor.",
         }
-
     try:
         result = subprocess.run(
-            [
-                binary,
-                "--query-gpu=name,memory.total,memory.free,utilization.gpu",
-                "--format=csv,noheader,nounits",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=5,
-            check=True,
+            [binary, "--query-gpu=name,memory.total,memory.free,utilization.gpu",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=5, check=True,
         )
         devices = []
         for index, line in enumerate(result.stdout.strip().splitlines()):
             parts = [part.strip() for part in line.split(",")]
             if len(parts) == 4:
                 devices.append({
-                    "index": index,
-                    "name": parts[0],
-                    "memory_total_mb": parts[1],
-                    "memory_free_mb": parts[2],
+                    "index": index, "name": parts[0],
+                    "memory_total_mb": parts[1], "memory_free_mb": parts[2],
                     "utilization_percent": parts[3],
                 })
         return {
-            "available": bool(devices),
-            "vendor": "NVIDIA",
-            "devices": devices,
+            "available": bool(devices), "vendor": "NVIDIA", "devices": devices,
             "message": "GPU real detectada en el host." if devices
                        else "NVIDIA-SMI no informó dispositivos.",
         }
     except (subprocess.SubprocessError, OSError) as exc:
         return {
-            "available": False,
-            "vendor": "NVIDIA",
-            "devices": [],
-            "message": "No se pudo consultar NVIDIA-SMI.",
-            "detail": str(exc),
+            "available": False, "vendor": "NVIDIA", "devices": [],
+            "message": "No se pudo consultar NVIDIA-SMI.", "detail": str(exc),
         }
+
+
+def graphics_info():
+    # These probes only inspect installed system tools; they do not install drivers.
+    vulkan = run_probe("vulkaninfo", ["--summary"])
+    opengl = run_probe("glxinfo", ["-B"])
+    egl = run_probe("eglinfo", ["-B"])
+    gpu = gpu_info()
+    software_gl = bool(
+        opengl.get("details")
+        and any(token in opengl["details"].lower()
+                for token in ("llvmpipe", "softpipe", "software rasterizer"))
+    )
+    return {
+        "apis": {"vulkan": vulkan, "opengl": opengl, "egl": egl},
+        "software_opengl_detected": software_gl,
+        "hardware_acceleration_candidate": gpu["available"] or (
+            opengl["detected"] and not software_gl
+        ),
+        "renderer_ready": False,
+        "reason": (
+            "Se detectaron APIs gráficas. Falta implementar y probar el motor "
+            "de renderizado y la captura de imagen."
+        ),
+    }
 
 
 def hardware_info():
@@ -84,12 +117,13 @@ def hardware_info():
             "memory": memory_info(),
         },
         "gpu": gpu_info(),
+        "graphics": graphics_info(),
         "streaming_ready": False,
         "game_launch_ready": False,
         "notice": (
             "Los recursos informados pertenecen al servidor anfitrión. "
-            "Este administrador solo detecta hardware; no crea ni asigna "
-            "CPU, RAM o VRAM y todavía no transmite juegos."
+            "Este servicio detecta hardware y APIs; no crea ni asigna "
+            "CPU, RAM o VRAM y todavía no ejecuta ni transmite juegos."
         ),
     }
 
@@ -108,7 +142,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
-        self.wfile.write(body)
+        if status != 204:
+            self.wfile.write(body)
 
     def do_OPTIONS(self):
         return self.send_json(204, {})
@@ -116,26 +151,27 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             return self.send_json(200, {
-                "ok": True,
-                "service": "cloudplay-gpu-manager",
+                "ok": True, "service": "cloudplay-graphics-manager",
             })
         if self.path in ("/api/hardware", "/api/gpu"):
+            return self.send_json(200, {"ok": True, **hardware_info()})
+        if self.path == "/api/graphics":
             return self.send_json(200, {
-                "ok": True,
-                **hardware_info(),
+                "ok": True, "graphics": graphics_info(),
             })
         return self.send_json(404, {
-            "ok": False,
-            "error": "Ruta no encontrada",
-            "available_routes": ["/health", "/api/hardware", "/api/gpu"],
+            "ok": False, "error": "Ruta no encontrada",
+            "available_routes": [
+                "/health", "/api/hardware", "/api/gpu", "/api/graphics"
+            ],
         })
 
     def log_message(self, fmt, *args):
-        print("CloudPlay GPU Manager:", fmt % args)
+        print("CloudPlay Graphics Manager:", fmt % args)
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8080"))
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    print(f"CloudPlay GPU Manager listening on :{port}")
+    print(f"CloudPlay Graphics Manager listening on :{port}")
     server.serve_forever()
