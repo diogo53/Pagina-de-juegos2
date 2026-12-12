@@ -21,9 +21,9 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
 <body>
 <header><div class="brand">☁ Cloud<span>Play</span> Bridge</div><a class="btn" href="/desktop.html">Mi PC</a></header>
 <main>
-<section class="status"><span class="dot" id="dot"></span><div><strong id="state">Comprobando servidor…</strong><small id="detail">Revisando escritorio y conexión remota.</small></div><div class="actions"><button id="refresh">Actualizar</button><button id="connect" class="primary" disabled>Conectar pantalla</button></div></section>
+<section class="status"><span class="dot" id="dot"></span><div><strong id="state">Comprobando servidor…</strong><small id="detail">Revisando escritorio y conexión remota.</small></div><div class="actions"><button id="refresh">Actualizar</button><button id="wake">Mantener pantalla activa: OFF</button><button id="connect" class="primary" disabled>Conectar pantalla</button></div></section>
 <section class="screen"><div><div class="screen-icon">🖥️</div><h1>Escritorio Linux remoto</h1><p id="message">El puente comprueba el servidor. Para abrir la pantalla, usá el enlace privado de CloudPlay.</p><button id="connect2" class="primary" disabled>Iniciar pantalla remota</button><p class="note">Se abre en una pestaña segura para que el navegador pueda guardar la autorización privada. La llave se elimina de la barra de direcciones después de validarla.</p></div></section>
-<p class="note">El puente transmite el escritorio existente; no crea una GPU física ni agrega potencia al servidor. Si Render suspende o reinicia el servicio, la conexión puede cortarse.</p>
+<p class="note">El puente comprueba el servidor cada 15 segundos mientras esta pestaña está visible. La opción de pantalla activa evita que el móvil se bloquee mientras lo usás; consume más batería. Si cerrás la pestaña, Android la oculta o Render reinicia el servicio, no se garantiza que siga despierto.</p>
 </main>
 <script>
 (()=> {
@@ -33,7 +33,20 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
  if(key){history.replaceState(null,'',location.pathname+location.hash);}
  const dot=document.getElementById('dot'),state=document.getElementById('state'),detail=document.getElementById('detail'),message=document.getElementById('message');
  const buttons=[document.getElementById('connect'),document.getElementById('connect2')];
- let busy=false;
+ let busy=false, keepScreenAwake=false, wakeLock=null;
+ const wakeButton=document.getElementById('wake');
+ async function requestWakeLock(){
+   if(!keepScreenAwake || document.visibilityState!=='visible')return;
+   if(!('wakeLock' in navigator)){detail.textContent='Este navegador no permite bloquear el apagado de pantalla.';return;}
+   try{wakeLock=await navigator.wakeLock.request('screen');wakeButton.textContent='Mantener pantalla activa: ON';wakeLock.addEventListener('release',()=>{wakeLock=null;wakeButton.textContent='Mantener pantalla activa: '+(keepScreenAwake?'ON':'OFF');});}
+   catch(_){detail.textContent='No se pudo mantener la pantalla activa. Revisá el ahorro de batería.';}
+ }
+ wakeButton.addEventListener('click',async()=>{
+   keepScreenAwake=!keepScreenAwake;
+   wakeButton.textContent='Mantener pantalla activa: '+(keepScreenAwake?'ON':'OFF');
+   if(keepScreenAwake)await requestWakeLock();
+   else if(wakeLock){await wakeLock.release();wakeLock=null;}
+ });
  function connect(){
    if(!key){message.textContent='Este enlace no contiene la autorización privada. Necesitás abrir tu enlace privado de CloudPlay.';return;}
    const url=new URL('/vnc.html',api);
@@ -76,6 +89,6 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
  warmup();
  setInterval(check,15000);
  setInterval(warmup,10*60*1000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){warmup();check();}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){warmup();check();if(keepScreenAwake)requestWakeLock();}else if(wakeLock){wakeLock.release();wakeLock=null;}});
 })();
 </script></body></html>
