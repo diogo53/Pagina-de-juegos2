@@ -71,6 +71,24 @@ main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{m
  <div class="top-right"><a href="/monitor.html" style="color:#9bc6ff;text-decoration:none;font-weight:700">Monitor</a><a href="/gpu.html" style="color:#9bc6ff;text-decoration:none;font-weight:700">GPU</a><a href="/virtual-gpu.html" style="color:#9bc6ff;text-decoration:none;font-weight:700">Virtual GPU</a><a href="/cloudplay-manager.html" style="color:#9bc6ff;text-decoration:none;font-weight:700">Cloud Manager</a><div class="status-pill">● Acceso anticipado</div><div class="avatar">CP</div></div>
 </header>
 <main>
+ <section id="cloudplay-central" style="margin:24px 0 30px;padding:20px;border:1px solid #34527a;border-radius:18px;background:linear-gradient(135deg,#142844,#0d1728)">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+   <div><div class="eyebrow">CENTRO DE CONTROL</div><h2 style="margin:5px 0;font-size:24px">CloudPlay · Todo en un lugar</h2><p style="margin:0;color:#a9bad4;font-size:13px">Accesos unificados a los módulos que ya construimos.</p></div>
+   <span id="cp-live" style="font-size:12px;padding:7px 10px;border:1px solid #80652e;border-radius:30px;color:#f0d28c">Comprobando servidor…</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:18px">
+   <a href="/desktop.html" style="text-decoration:none;color:#f3f7ff;padding:15px;border:1px solid #385578;border-radius:12px;background:#ffffff09"><div style="font-size:26px">🖥️</div><strong>Escritorio Linux</strong><div style="font-size:11px;color:#a9bad4">Abrir la PC virtual</div></a>
+   <a href="/bridge.html" style="text-decoration:none;color:#f3f7ff;padding:15px;border:1px solid #385578;border-radius:12px;background:#ffffff09"><div style="font-size:26px">🔗</div><strong>Bridge</strong><div style="font-size:11px;color:#a9bad4">Conexión y reconexión</div></a>
+   <a href="/monitor.html" style="text-decoration:none;color:#f3f7ff;padding:15px;border:1px solid #385578;border-radius:12px;background:#ffffff09"><div style="font-size:26px">📺</div><strong>Monitor</strong><div style="font-size:11px;color:#a9bad4">Pantalla y estado del host</div></a>
+   <a href="/virtual-gpu.html" style="text-decoration:none;color:#f3f7ff;padding:15px;border:1px solid #385578;border-radius:12px;background:#ffffff09"><div style="font-size:26px">🎮</div><strong>Virtual GPU</strong><div style="font-size:11px;color:#a9bad4">Motor gráfico experimental</div></a>
+   <a href="/cloudplay-manager.html" style="text-decoration:none;color:#f3f7ff;padding:15px;border:1px solid #385578;border-radius:12px;background:#ffffff09"><div style="font-size:26px">☁️</div><strong>Cloud Manager</strong><div style="font-size:11px;color:#a9bad4">Nodos e infraestructura</div></a>
+  </div>
+  <p style="font-size:11px;color:#a9bad4;margin:14px 0 0">Nota: los módulos están conectados por navegación; la GPU software todavía no sustituye una GPU física ni permite afirmar que los juegos comerciales ya funcionan.</p>
+ </section>
+ <script>
+ (async()=>{const el=document.getElementById('cp-live');try{const r=await fetch('https://cloudplay-gpu-check.onrender.com/health',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(!d.ok)throw Error();el.textContent='Servidor responde';el.style.color='#a9edc2';el.style.borderColor='#397b59'}catch(e){el.textContent='Servidor sin respuesta';}})();
+ </script>
+
  <section class="hero">
   <div class="hero-copy">
    <div class="eyebrow">Tu espacio de juego</div>
