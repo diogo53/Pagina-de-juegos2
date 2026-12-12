@@ -279,6 +279,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         return self.send_json(204, {})
 
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header("Content-Length", "0")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+
     def do_GET(self):
         if self.path == "/health":
             return self.send_json(200, {
