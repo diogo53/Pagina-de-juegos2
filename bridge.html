@@ -19,81 +19,35 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
 @media(max-width:560px){header{height:58px}.status{align-items:flex-start}.actions{margin-left:0;width:100%}.actions button{flex:1}.screen{min-height:54vh}}
 </style></head>
 <body>
-<header><div class="brand">☁ Cloud<span>Play</span> Bridge</div><a class="btn" href="/desktop.html">Mi PC</a></header>
+<header><div class="brand">☁ Cloud<span>Play</span></div><a class="btn" href="/cloudplay-100.html">Panel</a></header>
 <main>
-<section class="status"><span class="dot" id="dot"></span><div><strong id="state">Comprobando servidor…</strong><small id="detail">Revisando escritorio y conexión remota.</small></div><div class="actions"><button id="refresh">Actualizar</button><button id="wake">Mantener pantalla activa: OFF</button><button id="connect" class="primary" disabled>Conectar pantalla</button></div></section>
-<section class="screen"><div><div class="screen-icon">🖥️</div><h1>Escritorio Linux remoto</h1><p id="message">El puente comprueba el servidor. Introducí tu llave privada de CloudPlay para abrir la pantalla.</p><div style="max-width:420px;margin:14px auto;display:grid;gap:8px;text-align:left"><label for="access-key" style="font-size:12px;color:#a4b5ce">Llave privada de acceso (no es tu contraseña de Epic)</label><input id="access-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pegá aquí tu llave privada" style="width:100%;padding:12px;border-radius:10px;border:1px solid #42648d;background:#081526;color:#fff;font:14px system-ui"><small style="color:#a4b5ce">Se usa solo en esta pestaña y no se guarda. Se envía al servidor de CloudPlay para validar el acceso.</small></div><button id="connect2" class="primary" disabled>Iniciar pantalla remota</button><p class="note">Se abre en una pestaña segura para que el navegador pueda guardar la autorización privada. La llave se elimina de la barra de direcciones después de validarla.</p></div></section>
-<p class="note">El puente comprueba el servidor cada 15 segundos mientras esta pestaña está visible. La opción de pantalla activa evita que el móvil se bloquee mientras lo usás; consume más batería. Si cerrás la pestaña, Android la oculta o Render reinicia el servicio, no se garantiza que siga despierto.</p>
+<section class="status"><span class="dot" id="dot"></span><div><strong id="state">Conectando con tu PC…</strong><small id="detail">Abriendo automáticamente el escritorio remoto.</small></div></section>
+<section class="screen" style="padding:0;min-height:72vh;overflow:hidden;display:block;text-align:left">
+<iframe id="desktop-frame" title="Escritorio Linux CloudPlay" allow="clipboard-read; clipboard-write; fullscreen" style="display:block;width:100%;height:72vh;min-height:520px;border:0;background:#080d16" src="https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&amp;resize=remote&amp;path=websockify"></iframe>
+</section>
+<p class="note" id="message">CloudPlay intenta mostrar la pantalla automáticamente. La primera autorización del navegador sigue siendo necesaria; después, la sesión puede reutilizar la cookie privada. Si aparece acceso denegado, este navegador todavía no fue autorizado.</p>
 </main>
 <script>
 (()=> {
  const api='https://cloudplay-gpu-check.onrender.com';
- const params=new URLSearchParams(location.search);
- let key=params.get('key')||'';
- if(key){history.replaceState(null,'',location.pathname+location.hash);}
  const dot=document.getElementById('dot'),state=document.getElementById('state'),detail=document.getElementById('detail'),message=document.getElementById('message');
- const buttons=[document.getElementById('connect'),document.getElementById('connect2')];
- const keyInput=document.getElementById('access-key');
- if(key)keyInput.value=key;
- function syncAccess(){key=keyInput.value.trim();buttons.forEach(b=>b.disabled=!key);}
- keyInput.addEventListener('input',syncAccess);
- let busy=false, keepScreenAwake=false, wakeLock=null;
- const wakeButton=document.getElementById('wake');
- async function requestWakeLock(){
-   if(!keepScreenAwake || document.visibilityState!=='visible')return;
-   if(!('wakeLock' in navigator)){detail.textContent='Este navegador no permite bloquear el apagado de pantalla.';return;}
-   try{wakeLock=await navigator.wakeLock.request('screen');wakeButton.textContent='Mantener pantalla activa: ON';wakeLock.addEventListener('release',()=>{wakeLock=null;wakeButton.textContent='Mantener pantalla activa: '+(keepScreenAwake?'ON':'OFF');});}
-   catch(_){detail.textContent='No se pudo mantener la pantalla activa. Revisá el ahorro de batería.';}
- }
- wakeButton.addEventListener('click',async()=>{
-   keepScreenAwake=!keepScreenAwake;
-   wakeButton.textContent='Mantener pantalla activa: '+(keepScreenAwake?'ON':'OFF');
-   if(keepScreenAwake)await requestWakeLock();
-   else if(wakeLock){await wakeLock.release();wakeLock=null;}
- });
- function connect(){
-   if(!key){message.textContent='Este enlace no contiene la autorización privada. Necesitás abrir tu enlace privado de CloudPlay.';return;}
-   const url=new URL('/vnc.html',api);
-   url.searchParams.set('key',key);
-   url.searchParams.set('autoconnect','true');
-   url.searchParams.set('resize','remote');
-   url.searchParams.set('path','websockify');
-   window.open(url.toString(),'_blank','noopener');
- }
- buttons.forEach(b=>b.addEventListener('click',connect));
  async function check(){
-   if(busy)return;busy=true;
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
    try{
-     const r=await fetch(api+'/api/desktop/status',{cache:'no-store',signal:controller.signal});
+     const r=await fetch(api+'/api/desktop/status',{cache:'no-store'});
      const d=await r.json();
-     if(!r.ok||!d.desktop)throw Error('Diagnóstico no disponible');
+     if(!r.ok||!d.desktop)throw Error('No disponible');
      const ready=!!d.ready;
-     dot.style.background=ready?'#54d99a':'#e2b85c';dot.style.color=dot.style.background;
-     state.textContent=ready?'Escritorio remoto activo':'Servidor conectado; faltan componentes';
+     dot.style.background=ready?'#54d99a':'#e2b85c';
+     state.textContent=ready?'Escritorio iniciado':'Escritorio iniciando';
      detail.textContent=['Pantalla '+(d.desktop.display?'OK':'pendiente'),'XFCE '+(d.desktop.desktop?'OK':'pendiente'),'VNC '+(d.desktop.vnc?'OK':'pendiente'),'WebSocket '+(d.desktop.websocket?'OK':'pendiente')].join(' · ');
-     message.textContent=key?'El enlace privado está listo. Tocá conectar para abrir la pantalla Linux.':'El servidor responde, pero falta abrir el enlace privado de acceso.';
-   }catch(e){
-     dot.style.background='#e2b85c';state.textContent='Servidor iniciando o no disponible';
-     detail.textContent='Render puede tardar alrededor de un minuto en despertar. Volvé a actualizar.';
-     message.textContent='La pantalla todavía no se pudo verificar.';
-   }finally{
-     clearTimeout(timer);busy=false;
+   }catch(_){
+     dot.style.background='#e2b85c';
+     state.textContent='Servidor despertando o no disponible';
+     detail.textContent='Render puede tardar alrededor de un minuto en iniciar.';
    }
-   buttons.forEach(b=>b.disabled=!key);
  }
- document.getElementById('refresh').addEventListener('click',check);
- // Mantiene el servicio despierto mientras el puente está abierto y visible.
- // Render duerme los servicios Free tras 15 min sin tráfico entrante.
- async function warmup(){
-   if(!key || document.visibilityState!=='visible')return;
-   try{await fetch(api+'/health',{cache:'no-store',keepalive:true});}catch(_){}
- }
- syncAccess();
  check();
- warmup();
  setInterval(check,15000);
- setInterval(warmup,10*60*1000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){warmup();check();if(keepScreenAwake)requestWakeLock();}else if(wakeLock){wakeLock.release();wakeLock=null;}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
 })();
 </script></body></html>
