@@ -117,6 +117,21 @@ def virtual_profile():
         return {"status": "profile_unavailable", "notice": "No se pudo leer el perfil virtual."}
 
 
+def epic_info():
+    heroic = shutil.which("heroic")
+    return {
+        "launcher": "Heroic Games Launcher",
+        "installed": bool(heroic),
+        "login_required": True,
+        "game_launch_ready": False,
+        "reason": (
+            "Heroic launcher is installed. Epic sign-in and a compatible "
+            "Wine/Proton runner still need interactive setup. This host has "
+            "no dedicated GPU and remote desktop input is disabled."
+        ),
+    }
+
+
 def hardware_info():
     return {
         "virtual_profile": virtual_profile(),
@@ -165,6 +180,8 @@ class Handler(BaseHTTPRequestHandler):
             })
         if self.path in ("/api/hardware", "/api/gpu"):
             return self.send_json(200, {"ok": True, **hardware_info()})
+        if self.path == "/api/epic":
+            return self.send_json(200, {"ok": True, "epic": epic_info()})
         if self.path == "/api/graphics":
             return self.send_json(200, {
                 "ok": True, "graphics": graphics_info(),
@@ -172,7 +189,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json(404, {
             "ok": False, "error": "Ruta no encontrada",
             "available_routes": [
-                "/health", "/api/hardware", "/api/gpu", "/api/graphics"
+                "/health", "/api/hardware", "/api/gpu", "/api/graphics", "/api/epic"
             ],
         })
 
