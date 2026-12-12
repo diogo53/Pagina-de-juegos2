@@ -35,7 +35,7 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
  const buttons=[document.getElementById('connect'),document.getElementById('connect2')];
  const keyInput=document.getElementById('access-key');
  if(key)keyInput.value=key;
- function syncAccess(){key=keyInput.value.trim();syncAccess();}
+ function syncAccess(){key=keyInput.value.trim();buttons.forEach(b=>b.disabled=!key);}
  keyInput.addEventListener('input',syncAccess);
  let busy=false, keepScreenAwake=false, wakeLock=null;
  const wakeButton=document.getElementById('wake');
