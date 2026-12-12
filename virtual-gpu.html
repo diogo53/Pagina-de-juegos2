@@ -30,7 +30,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 
 <section class="panel" id="software-gpu">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-    <div><h2 style="margin:0">Núcleo CloudPlay GPU</h2><p class="fine">Prototipo de arquitectura gráfica por software · versión 0.4</p></div>
+    <div><h2 style="margin:0">Núcleo CloudPlay GPU</h2><p class="fine">Núcleo de rasterización CPU · pipeline 0.2 · versión 0.5</p></div>
     <span id="core-status" class="status" data-tone="warn">Núcleo sin iniciar</span>
   </div>
   <canvas id="core-canvas" width="640" height="360" aria-label="Render del núcleo gráfico CloudPlay"></canvas>
@@ -42,6 +42,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
     <div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
     <div class="stat"><small>Rendimiento del núcleo</small><strong id="core-fps">0 FPS</strong></div>    <div class="stat"><small>Vértices en memoria</small><strong id="geometry-vertices">8</strong></div>    <div class="stat"><small>Modelos cargados</small><strong id="geometry-meshes">1</strong></div>    <div class="stat"><small>Memoria de geometría</small><strong id="geometry-memory">0 KB</strong></div>
     <div class="stat"><small>Shader activo</small><strong id="core-shader">CloudPlay Fragment v0.1</strong></div>
+    <div class="stat"><small>Pipeline</small><strong>Clipping near-plane + rasterización</strong></div>
   </div>
 
   <div style="margin-top:18px;padding-top:16px;border-top:1px solid #2a4162">
@@ -56,7 +57,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
       </div>
     </div>
   </div>
-  <p class="note">Este es nuestro primer núcleo programable por software. Usa la CPU y RAM del dispositivo; todavía no es un controlador compatible con juegos comerciales ni una GPU física.</p>
+  <p class="note">Núcleo CloudPlay 0.5: geometría indexada, texturas, profundidad, interpolación UV con corrección de perspectiva y recorte de triángulos contra el plano cercano. Todo se procesa por CPU y RAM; todavía no es un controlador compatible con juegos comerciales ni una GPU física.</p>
 </section>
 <section class="panel"><h2 style="margin-top:0">Diagnóstico del adaptador</h2><div class="stats">
 <div class="stat"><small>API seleccionada</small><strong id="gpu-status-copy">WebGPU / WebGL</strong></div>
@@ -68,6 +69,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 </main>
 <script src="/cloudplay-gpu-shaders.js"></script>
 <script src="/cloudplay-gpu-textures.js"></script><script src="/cloudplay-gpu-geometry.js"></script>
+<script src="/cloudplay-gpu-pipeline.js"></script>
 <script src="/cloudplay-gpu-core.js"></script>
 <script src="/virtual-gpu.js"></script>
 <script>
