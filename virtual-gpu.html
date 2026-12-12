@@ -42,6 +42,19 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
     <div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
     <div class="stat"><small>Shader activo</small><strong id="core-shader">CloudPlay Fragment v0.1</strong></div>
   </div>
+
+  <div style="margin-top:18px;padding-top:16px;border-top:1px solid #2a4162">
+    <h3 style="margin:0 0 8px">Memoria de texturas</h3>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <canvas id="texture-preview" width="128" height="128" style="width:128px;height:128px;image-rendering:pixelated;aspect-ratio:1"></canvas>
+      <div style="flex:1;min-width:180px">
+        <p class="fine">Textura activa aplicada al cubo 3D. Podés cargar una imagen propia; el motor la reduce como máximo a 512 px por lado.</p>
+        <input id="texture-upload" type="file" accept="image/*" aria-label="Cargar textura de imagen">
+        <p id="texture-message" class="fine">Textura de prueba generada por CloudPlay.</p>
+        <p class="fine">Memoria de texturas: <strong id="texture-memory">0 KB</strong> · Recursos: <strong id="texture-count">0</strong></p>
+      </div>
+    </div>
+  </div>
   <p class="note">Este es nuestro primer núcleo programable por software. Usa la CPU y RAM del dispositivo; todavía no es un controlador compatible con juegos comerciales ni una GPU física.</p>
 </section>
 <section class="panel"><h2 style="margin-top:0">Diagnóstico del adaptador</h2><div class="stats">
@@ -53,6 +66,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <section class="panel"><h2 style="margin-top:0">Qué es y qué no es</h2><p>Este motor puede dibujar usando la GPU real disponible en el navegador del dispositivo, si existe y el navegador la habilita. Si el navegador usa renderizado por software, el trabajo puede recaer en la CPU.</p><p class="note">La memoria de prueba es RAM del navegador, no VRAM. Este proyecto todavía no ejecuta juegos de PC, no crea una GPU NVIDIA y no asigna recursos de GPU al servidor de Render.</p><p class="fine">WebGPU requiere un contexto seguro (HTTPS) y no está disponible en todos los navegadores. WebGL es la alternativa de compatibilidad.</p></section>
 </main>
 <script src="/cloudplay-gpu-shaders.js"></script>
+<script src="/cloudplay-gpu-textures.js"></script>
 <script src="/cloudplay-gpu-core.js"></script>
 <script src="/virtual-gpu.js"></script>
 <script>
