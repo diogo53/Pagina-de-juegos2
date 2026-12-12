@@ -40,5 +40,27 @@
 <div class="row"><b>Kaggle / Colab</b><span>GPU de notebook por sesiones y cuotas; no es un servidor de juegos permanente.</span></div>
 </div></section>
 <section class="section links"><h2>Documentación oficial</h2><p><a href="https://render.com/docs/free" target="_blank" rel="noopener">Render Free</a> · <a href="https://render.com/pricing" target="_blank" rel="noopener">Precios Render</a> · <a href="https://docs.cloud.google.com/free/docs/free-cloud-features" target="_blank" rel="noopener">Google Cloud Free Tier</a> · <a href="https://developers.cloudflare.com/r2/pricing/" target="_blank" rel="noopener">Cloudflare R2</a> · <a href="https://www.kaggle.com/docs/efficient-gpu-usage" target="_blank" rel="noopener">Kaggle GPU</a></p></section>
+
+<section class="section card"><h2>Diseño elegido a partir de pruebas reales</h2><div class="rows">
+<div class="row"><b>1 · Máquina anfitriona</b><span>Linux con escritorio y juegos compatibles. Necesita CPU/RAM suficientes y, para buen rendimiento, GPU real.</span></div>
+<div class="row"><b>2 · Captura y transmisión</b><span>Sunshine en el anfitrión; cliente Moonlight/Sunshine en Android. No inventamos un protocolo propio.</span></div>
+<div class="row"><b>3 · Panel CloudPlay</b><span>Render aloja la web, el estado y la configuración; no ejecuta los juegos pesados.</span></div>
+<div class="row"><b>4 · Almacenamiento</b><span>Un proveedor persistente separado; el panel no contará espacio virtual como disco real.</span></div>
+<div class="row"><b>5 · Pruebas</b><span>Medir latencia, FPS, resolución, estabilidad y desconexiones antes de decir que está listo.</span></div>
+</div><p class="muted">Sunshine es software anfitrión de streaming y admite codificación por hardware o software; la documentación indica requisitos de sistema, incluida RAM de 4 GB o más. Render Free tiene solo 512 MB, por eso no lo usamos como PC gamer.</p></section>
+<section class="section card"><h2>Lo que cuenta la comunidad</h2>
+<p><b>Experiencia positiva:</b> en una publicación de r/selfhosted, un usuario contó que jugaba con Sunshine + Moonlight a unos 60–70 ms a más de 1.200 km; otros comentaron que la calidad depende mucho del router y la conexión.</p>
+<p><a href="https://www.reddit.com/r/selfhosted/comments/1hxja3p/sunshine_and_moonlight_tailscale_is_amazing_i_get/" target="_blank" rel="noopener">Leer la experiencia y los comentarios en Reddit</a></p>
+<p><b>Experiencia con problemas:</b> otro usuario de r/cloudygamer dijo que notaba retraso incluso con una red de baja latencia y que el retardo del procesamiento del anfitrión también importaba.</p>
+<p><a href="https://www.reddit.com/r/cloudygamer/comments/1lte8m0" target="_blank" rel="noopener">Leer el reporte de latencia en Reddit</a></p>
+<p><b>Qué aprendemos:</b> no alcanza con que la pantalla abra. Hay que medir el retardo completo, desde que tocás un botón en Android hasta que ves el resultado.</p>
+</section>
+<section class="section links"><h2>Fuentes técnicas consultadas</h2><p>
+<a href="https://docs.lizardbyte.dev/projects/sunshine/latest/" target="_blank" rel="noopener">Documentación oficial de Sunshine</a> ·
+<a href="https://docs.lizardbyte.dev/projects/sunshine-client/latest/" target="_blank" rel="noopener">Cliente oficial para Android y otros dispositivos</a> ·
+<a href="https://render.com/docs/free" target="_blank" rel="noopener">Límites oficiales de Render Free</a> ·
+<a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Reglas y límites de Google Colab</a>
+</p></section>
+
 <div class="footer">CloudPlay 100 · Prototipo de administración. No almacena contraseñas ni credenciales de Epic.</div>
 </main></body></html>
