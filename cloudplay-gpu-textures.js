@@ -31,6 +31,17 @@
     }
     return out;
   }
+  // Reusable result buffer: avoids allocating a new RGBA array for every shaded pixel.
+  const fastSample=[255,255,255,255];
+  function sampleFast(name,u,v){
+    const tex=textures.get(name);if(!tex)return fastSample;
+    u=((u%1)+1)%1;v=((v%1)+1)%1;
+    const x=Math.min(tex.width-1,Math.floor(u*tex.width));
+    const y=Math.min(tex.height-1,Math.floor((1-v)*tex.height));
+    const k=(y*tex.width+x)*4,p=tex.pixels;
+    fastSample[0]=p[k];fastSample[1]=p[k+1];fastSample[2]=p[k+2];fastSample[3]=p[k+3];
+    return fastSample;
+  }
   function memoryBytes(){let n=0;for(const t of textures.values())n+=t.pixels.byteLength;return n;}
   function count(){return textures.size;}
   function drawPreview(){
@@ -53,7 +64,7 @@
       img.src=url;
     });
   }
-  window.CloudPlayTextures={add,checker,sample,memoryBytes,count,loadImage,version:"0.1"};
+  window.CloudPlayTextures={add,checker,sample,sampleFast,memoryBytes,count,loadImage,version:"0.2"};
   checker();
   const input=document.getElementById("texture-upload"),message=document.getElementById("texture-message");
   if(input)input.addEventListener("change",async()=>{
