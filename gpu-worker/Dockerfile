@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY main.py /app/main.py
+COPY virtual_profile.json /app/virtual_profile.json
 COPY start.sh /app/start.sh
 COPY nginx.conf.template /app/nginx.conf.template
 RUN chmod +x /app/start.sh && mkdir -p /run/nginx
