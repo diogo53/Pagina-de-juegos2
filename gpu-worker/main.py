@@ -123,6 +123,7 @@ def epic_info():
         "launcher": "Heroic Games Launcher",
         "installed": bool(heroic),
         "login_required": True,
+        "interactive_desktop_enabled": bool(os.environ.get("VNC_PASSWORD")),
         "game_launch_ready": False,
         "reason": (
             "Heroic launcher is installed. Epic sign-in and a compatible "
