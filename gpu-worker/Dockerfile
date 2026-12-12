@@ -1,10 +1,12 @@
-# Base CUDA runtime: the eventual host must provide a compatible NVIDIA GPU
-# and NVIDIA Container Toolkit. Building this image does not create a GPU.
 FROM nvidia/cuda:12.4.1-base-ubuntu22.04
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates \
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 ca-certificates nginx xvfb openbox xterm x11vnc novnc websockify \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY main.py /app/main.py
-EXPOSE 8080
-CMD ["python3", "/app/main.py"]
+COPY start.sh /app/start.sh
+COPY nginx.conf.template /app/nginx.conf.template
+RUN chmod +x /app/start.sh && mkdir -p /run/nginx
+EXPOSE 10000
+CMD ["/app/start.sh"]
