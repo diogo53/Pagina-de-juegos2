@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>CloudPlay Virtual GPU Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f34;--line:#294563;--muted:#a8bad1;--blue:#82c5ff;--green:#8ee0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1c4774,transparent 42%),var(--bg);color:#f4f7ff;font:15px/1.5 system-ui, sans-serif}
+header{padding:18px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:22px}.brand span{color:var(--blue)}a{color:#9dccff;text-decoration:none;font-weight:750}
+main{max-width:1120px;margin:30px auto;padding:0 18px 60px}.hero{padding:18px 0 22px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:850}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);max-width:760px}
+.panel{background:linear-gradient(145deg,#142741,#0c192b);border:1px solid var(--line);border-radius:17px;padding:19px;margin:15px 0}
+.panel h2{margin:0 0 12px;font-size:20px}.muted,.fine{color:var(--muted)}.fine{font-size:12px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020;border:1px solid #36516f;border-radius:12px;margin:12px 0}
+.status{display:inline-block;border:1px solid #536b88;border-radius:30px;padding:5px 10px;font-size:12px}.status[data-tone=good]{color:var(--green);border-color:#397b59}.status[data-tone=warn]{color:#f2cf89;border-color:#87651f}
+.actions{display:flex;gap:9px;flex-wrap:wrap}button{background:#244a75;border:1px solid #5479a4;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}button.secondary{background:#14263e}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:#09182a;border:1px solid #263e5a;border-radius:11px;padding:12px;min-width:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:5px;overflow-wrap:anywhere;font-size:14px}
+.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pkg{border:1px solid #2c4766;background:#0b1a2d;border-radius:12px;padding:14px}.pkg h3{font-size:15px;margin:0 0 5px}.pkg p{font-size:12px;color:var(--muted);min-height:36px}.pkg a{font-size:13px}
+.warning{color:#f2cf89;font-size:12px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.packages{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">☁ Cloud<span>Play</span> · Virtual GPU Lab</div><a href="/">Volver a CloudPlay</a></header>
+<main>
+<section class="hero"><div class="eyebrow">PROYECTO INDEPENDIENTE · BUILD 0.1</div><h1>Nuestra GPU virtual en la nube</h1><p>Laboratorio separado para construir el motor gráfico CloudPlay por módulos. El núcleo actual es un rasterizador por software que procesa geometría, texturas y píxeles con CPU y RAM. Esta página será la base para sumar más componentes antes de conectarlos al escritorio y a los juegos.</p></section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Estado del motor</h2><span id="core-status" class="status" data-tone="warn">Preparado · detenido</span></div>
+<canvas id="core-canvas" width="640" height="360" aria-label="Vista de renderizado de la GPU virtual"></canvas>
+<div class="actions"><button id="core-start">Iniciar GPU virtual</button><button id="core-stop" class="secondary">Detener</button></div>
+<div class="stats" style="margin-top:13px">
+<div class="stat"><small>Rendimiento</small><strong id="core-fps">0 FPS</strong></div>
+<div class="stat"><small>Triángulos</small><strong id="core-triangles">0</strong></div>
+<div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
+<div class="stat"><small>RAM usada por motor</small><strong id="core-memory">0 MB</strong></div>
+<div class="stat"><small>Vértices</small><strong id="geometry-vertices">8</strong></div>
+<div class="stat"><small>Modelos</small><strong id="geometry-meshes">1</strong></div>
+<div class="stat"><small>Memoria de texturas</small><strong id="texture-memory">0 KB</strong></div>
+<div class="stat"><small>Texturas cargadas</small><strong id="texture-count">0</strong></div>
+</div>
+</section>
+<section class="panel">
+<h2>Memoria de texturas</h2>
+<div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">
+<canvas id="texture-preview" width="128" height="128" style="width:128px;height:128px;aspect-ratio:1"></canvas>
+<div style="flex:1;min-width:210px"><p class="fine">Cargá una imagen para usarla como textura del modelo de prueba. Se limita a 512 píxeles por lado para cuidar la memoria.</p><input id="texture-upload" type="file" accept="image/*"><p id="texture-message" class="fine">Textura de prueba lista.</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>Paquetes del proyecto</h2>
+<p class="fine">Descargá los módulos fuente por separado. Son los componentes actuales del motor, no instaladores de controladores ni una GPU física.</p>
+<div class="packages">
+<div class="pkg"><h3>Núcleo rasterizador</h3><p>Transformación, clipping, búfer de profundidad y dibujo de triángulos.</p><a href="/cloudplay-gpu-core.js" download>Descargar cloudplay-gpu-core.js</a></div>
+<div class="pkg"><h3>Biblioteca de shaders</h3><p>Etapas de vértices e iluminación de fragmentos.</p><a href="/cloudplay-gpu-shaders.js" download>Descargar cloudplay-gpu-shaders.js</a></div>
+<div class="pkg"><h3>Memoria de texturas</h3><p>Carga, muestreo y almacenamiento de texturas en RAM.</p><a href="/cloudplay-gpu-textures.js" download>Descargar cloudplay-gpu-textures.js</a></div>
+<div class="pkg"><h3>Geometría</h3><p>Mallas y datos de vértices utilizados por el núcleo.</p><a href="/cloudplay-gpu-geometry.js" download>Descargar cloudplay-gpu-geometry.js</a></div>
+<div class="pkg"><h3>Pipeline gráfico</h3><p>Recorte y límites de triángulos antes de rasterizar.</p><a href="/cloudplay-gpu-pipeline.js" download>Descargar cloudplay-gpu-pipeline.js</a></div>
+<div class="pkg"><h3>Manifiesto del proyecto</h3><p>Lista de módulos, versiones y estado de compatibilidad.</p><a href="/cloudplay-gpu-packages.json" download>Descargar manifiesto JSON</a></div>
+</div>
+<div class="actions" style="margin-top:14px"><button id="download-config" class="secondary">Descargar configuración base</button></div>
+</section>
+<section class="panel">
+<h2>Componentes y próximos pasos</h2>
+<div class="stats">
+<div class="stat"><small>Rasterizador CPU</small><strong>Implementado · v0.8</strong></div>
+<div class="stat"><small>Shaders software</small><strong>Implementado · v0.2</strong></div>
+<div class="stat"><small>Texturas RAM</small><strong>Implementado · v0.2</strong></div>
+<div class="stat"><small>Driver Vulkan / OpenGL</small><strong>Pendiente</strong></div>
+<div class="stat"><small>API remota de comandos</small><strong>Pendiente</strong></div>
+<div class="stat"><small>Framebuffer por internet</small><strong>Pendiente</strong></div>
+<div class="stat"><small>Compatibilidad con juegos</small><strong>Pendiente</strong></div>
+<div class="stat"><small>GPU física requerida</small><strong>No para este motor software</strong></div>
+</div>
+<p class="warning">Importante: esta GPU virtual es software ejecutándose en CPU/RAM. La web permite desarrollar y probar el motor, pero aún no reemplaza DirectX, Vulkan o un controlador de GPU, y todavía no puede ejecutar juegos comerciales por sí sola. El servidor también necesita recursos de cómputo disponibles para ejecutar el motor remotamente; el navegador actual ejecuta esta demostración localmente.</p>
+</section>
+</main>
+<script src="/cloudplay-gpu-shaders.js"></script>
+<script src="/cloudplay-gpu-textures.js"></script>
+<script src="/cloudplay-gpu-geometry.js"></script>
+<script src="/cloudplay-gpu-pipeline.js"></script>
+<script src="/cloudplay-gpu-core.js"></script>
+<script>
+document.getElementById('download-config').addEventListener('click',()=>{
+ const config={project:'CloudPlay Virtual GPU',build:'0.1',engine:'CPU software rasterizer',core:'0.8',shaders:'0.2',textures:'0.2',hardwareGpu:false,commercialGameCompatibility:false,modules:['cloudplay-gpu-core.js','cloudplay-gpu-shaders.js','cloudplay-gpu-textures.js','cloudplay-gpu-geometry.js','cloudplay-gpu-pipeline.js']};
+ const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cloudplay-gpu-config.json';a.click();URL.revokeObjectURL(url);
+});
+</script>
+</body></html>
