@@ -7,6 +7,7 @@ server {
     index vnc.html;
     location = /vnc.html {
         if ($arg_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
+        add_header Set-Cookie "cloudplay_key=$arg_key; Path=/; Secure; HttpOnly; SameSite=Strict" always;
         try_files $uri =404;
     }
     location = /api/epic/launch {
@@ -26,8 +27,8 @@ server {
         proxy_pass http://127.0.0.1:8081/health;
     }
     location /websockify {
-        # The private link token also protects the WebSocket connection.
-        if ($arg_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
+        # The VNC page sets this HttpOnly cookie after validating the private link.
+        if ($cookie_cloudplay_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
         proxy_pass http://127.0.0.1:6080/websockify;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
