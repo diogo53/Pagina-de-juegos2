@@ -108,8 +108,18 @@ def graphics_info():
     }
 
 
+def virtual_profile():
+    path = os.path.join(os.path.dirname(__file__), "virtual_profile.json")
+    try:
+        with open(path, "r", encoding="utf-8") as profile_file:
+            return json.load(profile_file)
+    except (OSError, json.JSONDecodeError):
+        return {"status": "profile_unavailable", "notice": "No se pudo leer el perfil virtual."}
+
+
 def hardware_info():
     return {
+        "virtual_profile": virtual_profile(),
         "host": {
             "platform": platform.platform(),
             "architecture": platform.machine(),
