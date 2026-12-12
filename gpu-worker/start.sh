@@ -17,8 +17,8 @@ Categories=Game;
 EOF
 cp /usr/share/applications/epic-games-launcher.desktop /root/Desktop/Epic-Games.desktop
 chmod +x /root/Desktop/Epic-Games.desktop
-# Xvfb is already running on :0; start only the XFCE session, not another X server.
-dbus-run-session -- env DISPLAY=:0 xfce4-session &
+# Keep DISPLAY set inside the private D-Bus session so XFCE attaches to Xvfb :0.
+dbus-run-session -- sh -c 'export DISPLAY=:0; exec xfce4-session' &
 
 PORT="$PORT" envsubst '$PORT' < /app/nginx.conf.template > /etc/nginx/sites-available/default
 if [ -n "${VNC_PASSWORD:-}" ] && [ -n "${CLOUDPLAY_ACCESS_USER:-}" ] && [ -n "${CLOUDPLAY_ACCESS_PASSWORD:-}" ]; then
@@ -38,5 +38,5 @@ nginx -g 'daemon off;' &
 sleep 3
 google-chrome-stable --no-sandbox --disable-dev-shm-usage --disable-background-networking --disable-default-apps --disable-extensions --disable-sync --disable-translate --no-first-run --no-default-browser-check --disable-session-crashed-bubble --renderer-process-limit=2 --js-flags="--max-old-space-size=192" --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --kiosk "https://cloudplay-tpxp.onrender.com/desktop.html" >> /tmp/cloudplay-chrome.log 2>&1 &
 sleep 8
-dbus-run-session -- EpicGamesLauncher >> /tmp/cloudplay-epic.log 2>&1 &
+dbus-run-session -- sh -c 'export DISPLAY=:0; exec EpicGamesLauncher' >> /tmp/cloudplay-epic.log 2>&1 &
 wait
