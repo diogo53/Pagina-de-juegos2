@@ -3,7 +3,12 @@ set -eu
 : "${PORT:=10000}"
 export DISPLAY=:0
 Xvfb :0 -screen 0 1280x720x24 -ac +extension GLX +render -noreset &
-sleep 2
+# Wait until Xvfb has created its display socket before starting desktop/VNC.
+for attempt in $(seq 1 30); do
+  [ -S /tmp/.X11-unix/X0 ] && break
+  sleep 1
+done
+sleep 1
 mkdir -p /root/Desktop /usr/share/applications
 cat > /usr/share/applications/epic-games-launcher.desktop <<'EOF'
 [Desktop Entry]
@@ -28,10 +33,10 @@ if [ -n "${VNC_PASSWORD:-}" ] && [ -n "${CLOUDPLAY_ACCESS_USER:-}" ] && [ -n "${
   chown root:www-data /etc/nginx/.htpasswd
   chmod 640 /etc/nginx/.htpasswd
   sed -i 's|server_name _;|server_name _; auth_basic "CloudPlay"; auth_basic_user_file /etc/nginx/.htpasswd;|' /etc/nginx/sites-available/default
-  x11vnc -display :0 -forever -shared -rfbauth /tmp/cloudplay-vnc.pass -rfbport 5900 -quiet &
+  x11vnc -display :0 -auth /dev/null -forever -shared -rfbauth /tmp/cloudplay-vnc.pass -rfbport 5900 -quiet &
 else
   echo "Faltan CLOUDPLAY_ACCESS_USER, CLOUDPLAY_ACCESS_PASSWORD o VNC_PASSWORD: escritorio en modo solo lectura."
-  x11vnc -display :0 -forever -shared -viewonly -nopw -rfbport 5900 -quiet &
+  x11vnc -display :0 -auth /dev/null -forever -shared -viewonly -nopw -rfbport 5900 -quiet &
 fi
 websockify 6080 127.0.0.1:5900 &
 PORT=8081 python3 /app/main.py &
