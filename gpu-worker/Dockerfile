@@ -5,9 +5,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && wget -qO- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg \
     && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
     && apt-get update && apt-get install -y --no-install-recommends google-chrome-stable \
-    && wget -qO /tmp/heroic.deb https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-amd64.deb \
-    && apt-get install -y --no-install-recommends /tmp/heroic.deb \
-    && rm -f /tmp/heroic.deb \
+    && wget -qO /tmp/EpicGamesLauncher-x86_64.deb https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb \
+    && apt-get install -y --no-install-recommends /tmp/EpicGamesLauncher-x86_64.deb \
+    && rm -f /tmp/EpicGamesLauncher-x86_64.deb \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY main.py /app/main.py
