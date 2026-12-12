@@ -115,6 +115,61 @@ def graphics_info():
     }
 
 
+def gaming_readiness():
+    """Report real prerequisites; never equate software rendering with a gaming GPU."""
+    gpu = gpu_info()
+    graphics = graphics_info()
+    render_nodes = []
+    try:
+        render_nodes = sorted(
+            name for name in os.listdir("/dev/dri")
+            if name.startswith("renderD")
+        )
+    except OSError:
+        pass
+    opengl_details = (graphics.get("apis", {}).get("opengl", {}).get("details") or "").lower()
+    hardware_gl = bool(
+        graphics.get("apis", {}).get("opengl", {}).get("detected")
+        and not graphics.get("software_opengl_detected")
+        and any(v in opengl_details for v in ("renderer", "vendor"))
+    )
+    hardware_gpu = bool(gpu.get("available") or (render_nodes and hardware_gl))
+    vulkan_ready = bool(
+        graphics.get("apis", {}).get("vulkan", {}).get("detected")
+        and hardware_gpu
+    )
+    wine = shutil.which("wine") or shutil.which("wine64")
+    proton = shutil.which("proton")
+    streaming = shutil.which("sunshine") or shutil.which("wolf")
+    checks = {
+        "hardware_gpu": hardware_gpu,
+        "vulkan_hardware": vulkan_ready,
+        "wine": bool(wine),
+        "proton": bool(proton),
+        "streaming_server": bool(streaming),
+        "cloudplay_native_driver": False,
+    }
+    missing = [name for name, ready in checks.items() if not ready]
+    return {
+        "ready": not missing,
+        "checks": checks,
+        "gpu": gpu,
+        "graphics": graphics,
+        "render_nodes": render_nodes,
+        "missing": missing,
+        "message": (
+            "Host gráfico preparado; todavía se requiere validar cada juego."
+            if not missing else
+            "Todavía no está listo para juegos comerciales. Faltan componentes reales del host."
+        ),
+        "note": (
+            "La GPU CloudPlay 0.8 del navegador no es un controlador nativo. "
+            "La detección no garantiza compatibilidad de todos los juegos, "
+            "especialmente títulos con anti-cheat."
+        ),
+    }
+
+
 def virtual_profile():
     path = os.path.join(os.path.dirname(__file__), "virtual_profile.json")
     try:
@@ -240,7 +295,7 @@ def epic_info():
         "running": running,
         "display": bool(os.environ.get("DISPLAY")),
         "login_required": True,
-        "game_launch_ready": False,
+        "game_launch_ready": gaming_readiness()["ready"],
         "reason": (
             "El launcher puede abrirse en el escritorio remoto. La GPU CloudPlay "
             "todavía no es un driver compatible con juegos; además hacen falta "
@@ -305,6 +360,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {"ok": True, "epic": epic_info()})
         if self.path == "/api/graphics":
             return self.send_json(200, {"ok": True, "graphics": graphics_info()})
+        if self.path == "/api/gaming/readiness":
+            return self.send_json(200, {"ok": True, "gaming": gaming_readiness()})
         if self.path == "/api/cloudplay/v1/overview":
             return self.send_json(200, {"ok": True, **manager_overview()})
         if self.path == "/api/cloudplay/v1/nodes":
