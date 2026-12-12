@@ -101,9 +101,16 @@ def graphics_info():
         and any(token in opengl["details"].lower()
                 for token in ("llvmpipe", "softpipe", "software rasterizer"))
     )
+    vulkan_details = (vulkan.get("details") or "").lower()
+    software_vulkan = bool(vulkan.get("detected") and any(
+        token in vulkan_details for token in ("lavapipe", "llvmpipe", "swiftshader")
+    ))
     return {
         "apis": {"vulkan": vulkan, "opengl": opengl, "egl": egl},
         "software_opengl_detected": software_gl,
+        "software_vulkan_detected": software_vulkan,
+        "vulkan_usable": bool(vulkan.get("detected")),
+        "vulkan_device_type": "software" if software_vulkan else ("detected" if vulkan.get("detected") else "unavailable"),
         "hardware_acceleration_candidate": gpu["available"] or (
             opengl["detected"] and not software_gl
         ),
@@ -134,16 +141,16 @@ def gaming_readiness():
         and any(v in opengl_details for v in ("renderer", "vendor"))
     )
     hardware_gpu = bool(gpu.get("available") or (render_nodes and hardware_gl))
-    vulkan_ready = bool(
-        graphics.get("apis", {}).get("vulkan", {}).get("detected")
-        and hardware_gpu
-    )
+    software_vulkan = bool(graphics.get("software_vulkan_detected"))
+    vulkan_detected = bool(graphics.get("apis", {}).get("vulkan", {}).get("detected"))
+    vulkan_ready = bool(vulkan_detected and hardware_gpu)
     wine = shutil.which("wine") or shutil.which("wine64")
     proton = shutil.which("proton")
     streaming = shutil.which("sunshine") or shutil.which("wolf")
     checks = {
         "hardware_gpu": hardware_gpu,
         "vulkan_hardware": vulkan_ready,
+        "vulkan_software": software_vulkan,
         "wine": bool(wine),
         "proton": bool(proton),
         "streaming_server": bool(streaming),
@@ -161,6 +168,10 @@ def gaming_readiness():
             "Host gráfico preparado; todavía se requiere validar cada juego."
             if not missing else
             "Todavía no está listo para juegos comerciales. Faltan componentes reales del host."
+        ),
+        "software_graphics_note": (
+            "Se detectó Vulkan por software (Lavapipe/LLVMpipe o equivalente). Permite probar aplicaciones Vulkan en CPU, pero puede ser demasiado lento para juegos 3D exigentes."
+            if software_vulkan else "No se confirmó un dispositivo Vulkan por software en este host."
         ),
         "note": (
             "La GPU CloudPlay 0.8 del navegador no es un controlador nativo. "
