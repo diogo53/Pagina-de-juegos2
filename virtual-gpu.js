@@ -141,5 +141,11 @@
   setInfo("gpu-adapter", "Todavía no se inició");
   setInfo("gpu-limits", "—");
 
-
+  // Linux desktop mode: start both the adapter diagnostic and CPU software core.
+  if (new URLSearchParams(location.search).get("cloudplay_linux") === "1") {
+    window.addEventListener("load", () => {
+      $("gpu-start")?.click();
+      $("core-start")?.click();
+    }, { once: true });
+  }
 })();
