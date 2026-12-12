@@ -40,6 +40,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
     <div class="stat"><small>Memoria gráfica reservada</small><strong id="core-memory">0 MB</strong></div>
     <div class="stat"><small>Triángulos procesados</small><strong id="core-triangles">0</strong></div>
     <div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
+    <div class="stat"><small>Shader activo</small><strong id="core-shader">CloudPlay Fragment v0.1</strong></div>
   </div>
   <p class="note">Este es nuestro primer núcleo programable por software. Usa la CPU y RAM del dispositivo; todavía no es un controlador compatible con juegos comerciales ni una GPU física.</p>
 </section>
@@ -51,6 +52,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 </div><p id="memory-status" class="fine">La prueba de memoria todavía no se ejecutó.</p></section>
 <section class="panel"><h2 style="margin-top:0">Qué es y qué no es</h2><p>Este motor puede dibujar usando la GPU real disponible en el navegador del dispositivo, si existe y el navegador la habilita. Si el navegador usa renderizado por software, el trabajo puede recaer en la CPU.</p><p class="note">La memoria de prueba es RAM del navegador, no VRAM. Este proyecto todavía no ejecuta juegos de PC, no crea una GPU NVIDIA y no asigna recursos de GPU al servidor de Render.</p><p class="fine">WebGPU requiere un contexto seguro (HTTPS) y no está disponible en todos los navegadores. WebGL es la alternativa de compatibilidad.</p></section>
 </main>
+<script src="/cloudplay-gpu-shaders.js"></script>
 <script src="/cloudplay-gpu-core.js"></script>
 <script src="/virtual-gpu.js"></script>
 <script>
