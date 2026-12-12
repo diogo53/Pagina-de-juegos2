@@ -1,6 +1,8 @@
 server {
     listen ${PORT};
     server_name _;
+    access_log /dev/stdout;
+    error_log /dev/stderr info;
     root /usr/share/novnc;
     index vnc.html;
     location = /api/epic/launch {
