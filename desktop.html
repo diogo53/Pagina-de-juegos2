@@ -61,6 +61,7 @@ body{background:#06142d}
   <button class="task-btn start" id="start" aria-label="Inicio">⊞</button>
   <div class="search">⌕ &nbsp; Buscar</div>
   <button class="task-btn pin-epic" data-app="epic" aria-label="Epic Games">EPIC</button>
+  <button class="task-btn" id="remote-screen" aria-label="Ver pantalla Linux" title="Ver pantalla Linux">📺</button>
   <button class="task-btn" data-go="/monitor.html" aria-label="Este equipo">🖥️</button>
   <button class="task-btn" data-go="/cloudplay-manager.html" aria-label="Archivos">📁</button>
   <div class="clock"><span id="time"></span><br><span id="date"></span></div>
@@ -69,6 +70,7 @@ body{background:#06142d}
 <script>
 const menu=document.getElementById('menu'),toast=document.getElementById('toast');
 document.getElementById('start').addEventListener('click',()=>menu.classList.toggle('open'));
+document.getElementById('remote-screen').addEventListener('click',()=>{window.open('https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&resize=remote','_blank','noopener');showToast('Se abrió la pantalla Linux. Iniciá sesión si te la solicita.')});
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('#start'))menu.classList.remove('open')});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.href=b.dataset.go}));
 let toastTimer;
