@@ -6,8 +6,13 @@ server {
     root /usr/share/novnc;
     index vnc.html;
     location = /vnc.html {
-        if ($arg_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
-        add_header Set-Cookie "cloudplay_key=$arg_key; Path=/; Secure; HttpOnly; SameSite=Strict" always;
+        set $cloudplay_auth 0;
+        if ($cookie_cloudplay_key = "${CLOUDPLAY_ACCESS_TOKEN}") { set $cloudplay_auth 1; }
+        if ($arg_key = "${CLOUDPLAY_ACCESS_TOKEN}") {
+            set $cloudplay_auth 1;
+            add_header Set-Cookie "cloudplay_key=$arg_key; Path=/; Secure; HttpOnly; SameSite=Strict" always;
+        }
+        if ($cloudplay_auth = 0) { return 403; }
         try_files $uri =404;
     }
     location = /api/epic/launch {
