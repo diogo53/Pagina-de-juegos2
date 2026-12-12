@@ -22,6 +22,18 @@ Categories=Game;
 EOF
 cp /usr/share/applications/epic-games-launcher.desktop /root/Desktop/Epic-Games.desktop
 chmod +x /root/Desktop/Epic-Games.desktop
+cat > /usr/share/applications/cloudplay-software-gpu.desktop <<'EOF'
+[Desktop Entry]
+Name=CloudPlay Software GPU
+Comment=Iniciar el motor grafico por software de CloudPlay
+Exec=google-chrome-stable --no-sandbox --disable-dev-shm-usage --app=https://cloudplay-tpxp.onrender.com/virtual-gpu.html?cloudplay_linux=1
+Icon=applications-graphics
+Terminal=false
+Type=Application
+Categories=Graphics;Development;
+EOF
+cp /usr/share/applications/cloudplay-software-gpu.desktop /root/Desktop/CloudPlay-GPU.desktop
+chmod +x /root/Desktop/CloudPlay-GPU.desktop
 # Keep DISPLAY set inside the private D-Bus session so XFCE attaches to Xvfb :0.
 dbus-run-session -- sh -c 'export DISPLAY=:0; exec xfce4-session' &
 
