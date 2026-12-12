@@ -1,53 +1,60 @@
 {
   "project": "CloudPlay Virtual GPU",
-  "build": "0.2",
-  "description": "Modular CPU software rasterizer prototype. Not a native GPU driver or commercial-game runtime.",
-  "runtime": "Browser JavaScript using CPU and RAM",
+  "build": "0.3",
+  "description": "Modular CPU software rasterizer and experimental runtime; not a native game GPU driver.",
+  "runtime": "Browser JavaScript plus Linux Mesa software Vulkan evaluation",
   "hardwareGpu": false,
   "commercialGameCompatibility": false,
   "modules": [
     {
       "name": "core",
       "file": "cloudplay-gpu-core.js",
-      "version": "0.8",
-      "status": "prototype"
+      "version": "0.9",
+      "status": "tile-binned CPU rasterizer"
     },
     {
       "name": "shaders",
       "file": "cloudplay-gpu-shaders.js",
       "version": "0.2",
-      "status": "prototype"
+      "status": "software fragment shader"
     },
     {
       "name": "textures",
       "file": "cloudplay-gpu-textures.js",
       "version": "0.2",
-      "status": "prototype"
+      "status": "RAM texture store"
     },
     {
       "name": "geometry",
       "file": "cloudplay-gpu-geometry.js",
-      "status": "existing dependency"
+      "version": "0.1",
+      "status": "indexed meshes"
     },
     {
       "name": "pipeline",
       "file": "cloudplay-gpu-pipeline.js",
-      "status": "existing dependency"
+      "version": "0.2",
+      "status": "near-plane clipping"
     },
     {
       "name": "runtime",
       "file": "cloudplay-gpu-runtime.js",
       "version": "0.1",
       "status": "experimental command queue"
+    },
+    {
+      "name": "server-vulkan-check",
+      "file": "gpu-worker/main.py",
+      "version": "0.2",
+      "status": "Lavapipe software Vulkan detection"
     }
   ],
   "next": [
-    "automated graphics tests",
-    "tile-based multithreaded rasterizer",
-    "remote renderer process",
-    "authenticated remote command API",
-    "framebuffer streaming",
-    "native Mesa/Lavapipe integration",
-    "commercial game compatibility testing"
+    "multi-worker tile renderer",
+    "native LLVM JIT backend",
+    "Lavapipe server verification",
+    "Wine/Proton and DXVK compatibility tests",
+    "remote framebuffer and low-latency streaming",
+    "per-game compatibility testing"
   ]
-}\n
+}
