@@ -6,7 +6,9 @@ or claim games can run before a real renderer and streaming stack are installed.
 """
 import base64
 import hmac
+import hashlib
 import json
+import secrets
 import os
 import platform
 import shutil
@@ -127,21 +129,44 @@ def virtual_profile():
 MANAGER_STATE_PATH = os.environ.get("CLOUDPLAY_MANAGER_STATE", "/tmp/cloudplay-manager-state.json")
 MANAGER_LOCK = threading.Lock()
 MANAGER_NODES = []
+MANAGER_TASKS = []
+MANAGER_MACHINES = []
 
 def load_manager_nodes():
-    global MANAGER_NODES
+    global MANAGER_NODES, MANAGER_TASKS, MANAGER_MACHINES
     try:
         with open(MANAGER_STATE_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
-        MANAGER_NODES = data[:100] if isinstance(data, list) else []
+        if isinstance(data, dict):
+            MANAGER_NODES = data.get("nodes", [])[:100]
+            MANAGER_TASKS = data.get("tasks", [])[:200]
+            MANAGER_MACHINES = data.get("machines", [])[:100]
+        elif isinstance(data, list):
+            MANAGER_NODES = data[:100]
     except (OSError, json.JSONDecodeError):
-        MANAGER_NODES = []
+        MANAGER_NODES, MANAGER_TASKS, MANAGER_MACHINES = [], [], []
 
 def save_manager_nodes():
     temp_path = MANAGER_STATE_PATH + ".tmp"
     with open(temp_path, "w", encoding="utf-8") as f:
-        json.dump(MANAGER_NODES, f, ensure_ascii=False, indent=2)
+        json.dump({"nodes":MANAGER_NODES,"tasks":MANAGER_TASKS,
+                   "machines":MANAGER_MACHINES}, f, ensure_ascii=False, indent=2)
     os.replace(temp_path, MANAGER_STATE_PATH)
+
+def find_agent_node(handler):
+    header = handler.headers.get("Authorization", "")
+    if not header.startswith("Bearer "):
+        return None
+    digest = hashlib.sha256(header[7:].encode("utf-8")).hexdigest()
+    with MANAGER_LOCK:
+        for node in MANAGER_NODES:
+            saved = node.get("agent_token_hash", "")
+            if saved and hmac.compare_digest(saved, digest):
+                return node
+    return None
+
+def machine_public(machine):
+    return {k:v for k,v in machine.items() if k != "container_id"}
 
 def manager_admin_enabled():
     return bool(os.environ.get("CLOUDPLAY_ACCESS_USER") and os.environ.get("CLOUDPLAY_ACCESS_PASSWORD"))
@@ -171,12 +196,12 @@ def manager_overview():
     return {
         "service":"CloudPlay Cloud Manager","version":"0.1.0",
         "admin_enabled":manager_admin_enabled(),"nodes_registered":len(nodes),
-        "nodes":nodes,"images":manager_images(),
+        "nodes":[{k:v for k,v in n.items() if k != "agent_token_hash"} for n in nodes],\n        "machines":[machine_public(m) for m in MANAGER_MACHINES],"images":manager_images(),
         "host":{"platform":platform.platform(),"architecture":platform.machine(),
                 "cpu_cores_visible":os.cpu_count(),"memory":memory_info()},
         "gpu":gpu_info(),
         "capabilities":{"node_registry":True,"image_catalog":True,
-            "real_vm_provisioning":False,"persistent_storage":False,
+            "real_vm_provisioning":False,"linux_container_provisioning":True,"persistent_storage":False,
             "remote_command_execution":False,"cloudplay_gpu_native_bridge":False,
             "game_streaming":False},
         "limitations":[
@@ -260,6 +285,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, {"ok": True, "nodes": list(MANAGER_NODES)})
         if self.path == "/api/cloudplay/v1/images":
             return self.send_json(200, {"ok": True, "images": manager_images()})
+        if self.path == "/api/cloudplay/v1/machines":
+            with MANAGER_LOCK:
+                return self.send_json(200, {"ok":True,"machines":[machine_public(m) for m in MANAGER_MACHINES]})
+        if self.path == "/api/cloudplay/v1/agent/poll":
+            node = find_agent_node(self)
+            if not node:
+                return self.send_json(401, {"ok":False,"error":"Token de agente inválido."})
+            with MANAGER_LOCK:
+                node["last_seen"] = datetime.now(timezone.utc).isoformat()
+                node["agent_status"] = "online"
+                task = next((t for t in MANAGER_TASKS if t.get("node_id")==node["id"] and t.get("status")=="queued"),None)
+                if task:
+                    task["status"]="running"
+                    task["started_at"]=datetime.now(timezone.utc).isoformat()
+                save_manager_nodes()
+                return self.send_json(200, {"ok":True,"node_id":node["id"],"task":task})
         return self.send_json(404, {
             "ok": False, "error": "Ruta no encontrada",
             "available_routes": [
@@ -270,60 +311,120 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_json_body(self):
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if length < 2 or length > 8192:
-                return None
-            data = json.loads(self.rfile.read(length).decode("utf-8"))
-            return data if isinstance(data, dict) else None
-        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            length=int(self.headers.get("Content-Length","0"))
+            if length<2 or length>8192: return None
+            data=json.loads(self.rfile.read(length).decode("utf-8"))
+            return data if isinstance(data,dict) else None
+        except (ValueError,UnicodeDecodeError,json.JSONDecodeError):
             return None
 
+
     def do_POST(self):
+        if self.path == "/api/cloudplay/v1/agent/report":
+            node = find_agent_node(self)
+            if not node:
+                return self.send_json(401, {"ok":False,"error":"Token de agente inválido."})
+            data = self.read_json_body()
+            if not data or not data.get("task_id"):
+                return self.send_json(400, {"ok":False,"error":"Falta task_id."})
+            with MANAGER_LOCK:
+                task = next((t for t in MANAGER_TASKS if t.get("id")==data["task_id"] and t.get("node_id")==node["id"]),None)
+                if not task:
+                    return self.send_json(404, {"ok":False,"error":"Tarea no encontrada."})
+                task["status"]="completed" if data.get("ok") else "failed"
+                task["finished_at"]=datetime.now(timezone.utc).isoformat()
+                machine=next((m for m in MANAGER_MACHINES if m.get("id")==task.get("machine_id")),None)
+                if machine:
+                    machine["status"]=data.get("machine_status","running" if data.get("ok") else "failed")
+                    if data.get("container_id"): machine["container_id"]=str(data["container_id"])[:128]
+                    if data.get("error"): machine["error"]=str(data["error"])[:300]
+                node["agent_status"]="online"
+                node["last_seen"]=datetime.now(timezone.utc).isoformat()
+                save_manager_nodes()
+            return self.send_json(200, {"ok":True})
+
+        if self.path == "/api/cloudplay/v1/machines":
+            if not manager_admin_enabled():
+                return self.send_json(503, {"ok":False,"error":"Administración deshabilitada."})
+            if not manager_authorized(self):
+                return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas o faltantes."})
+            data=self.read_json_body()
+            if not data: return self.send_json(400, {"ok":False,"error":"JSON inválido."})
+            name=str(data.get("name","")).strip()
+            node_id=str(data.get("node_id","")).strip()
+            image=str(data.get("image","alpine-3.21")).strip()
+            if not 2 <= len(name) <= 40 or image != "alpine-3.21":
+                return self.send_json(400, {"ok":False,"error":"Nombre inválido o imagen no permitida. Solo alpine-3.21 está habilitada."})
+            with MANAGER_LOCK:
+                node=next((n for n in MANAGER_NODES if n.get("id")==node_id),None)
+                if not node: return self.send_json(404, {"ok":False,"error":"Primero registrá un nodo Linux."})
+                if node.get("agent_status")!="online":
+                    return self.send_json(409, {"ok":False,"error":"Agente desconectado. Instalá CloudPlay Node Agent en un host Linux."})
+                if len(MANAGER_MACHINES)>=20: return self.send_json(409, {"ok":False,"error":"Límite de 20 instancias."})
+                mid=str(uuid.uuid4()); tid=str(uuid.uuid4())
+                machine={"id":mid,"name":name,"node_id":node_id,"image":image,"status":"queued",
+                         "created_at":datetime.now(timezone.utc).isoformat(),"cpu_limit":1.0,
+                         "memory_limit_mb":512,"container_id":None}
+                MANAGER_MACHINES.append(machine)
+                MANAGER_TASKS.append({"id":tid,"machine_id":mid,"node_id":node_id,"action":"create",
+                                      "image":image,"name":name,"status":"queued"})
+                save_manager_nodes()
+            return self.send_json(202, {"ok":True,"machine":machine,"notice":"Solicitud enviada al agente Linux."})
+
         if self.path != "/api/cloudplay/v1/nodes":
             return self.send_json(404, {"ok":False,"error":"Ruta no encontrada"})
         if not manager_admin_enabled():
-            return self.send_json(503, {"ok":False,"error":"Configurá CLOUDPLAY_ACCESS_USER y CLOUDPLAY_ACCESS_PASSWORD para habilitar la administración."})
+            return self.send_json(503, {"ok":False,"error":"Configurá CLOUDPLAY_ACCESS_USER y CLOUDPLAY_ACCESS_PASSWORD."})
         if not manager_authorized(self):
             return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas o faltantes."})
-        data = self.read_json_body()
-        if not data:
-            return self.send_json(400, {"ok":False,"error":"JSON inválido."})
-        name = str(data.get("name","")).strip()
-        os_image = str(data.get("os","ubuntu-22.04")).strip()
-        node_type = str(data.get("type","linux")).strip()
-        region = str(data.get("region","sin-asignar")).strip()
-        profile = str(data.get("profile","basic-cpu")).strip()
-        if not 2 <= len(name) <= 48:
-            return self.send_json(400, {"ok":False,"error":"El nombre debe tener entre 2 y 48 caracteres."})
+        data=self.read_json_body()
+        if not data: return self.send_json(400, {"ok":False,"error":"JSON inválido."})
+        name=str(data.get("name","")).strip()
+        os_image=str(data.get("os","ubuntu-22.04")).strip()
+        node_type=str(data.get("type","linux")).strip()
+        region=str(data.get("region","sin-asignar")).strip()
+        profile=str(data.get("profile","basic-cpu")).strip()
+        if not 2<=len(name)<=48: return self.send_json(400, {"ok":False,"error":"Nombre inválido."})
         if os_image not in ("ubuntu-22.04","debian-12","windows-11") or node_type not in ("linux","windows","gpu"):
-            return self.send_json(400, {"ok":False,"error":"Sistema o tipo de nodo no válido."})
-        if len(region) > 48 or len(profile) > 48:
-            return self.send_json(400, {"ok":False,"error":"Región o perfil demasiado largo."})
+            return self.send_json(400, {"ok":False,"error":"Sistema o tipo no válido."})
         with MANAGER_LOCK:
-            if len(MANAGER_NODES) >= 30:
-                return self.send_json(409, {"ok":False,"error":"Límite de 30 registros alcanzado."})
-            node = {"id":str(uuid.uuid4()),"name":name,"os":os_image,"type":node_type,
-                    "region":region,"profile":profile,"status":"registered",
-                    "created_at":datetime.now(timezone.utc).isoformat(),"provisioned":False}
-            MANAGER_NODES.append(node)
-            save_manager_nodes()
-        return self.send_json(201, {"ok":True,"node":node,
-            "notice":"Registro creado; no se aprovisionó ninguna máquina."})
+            if len(MANAGER_NODES)>=30: return self.send_json(409, {"ok":False,"error":"Límite de nodos alcanzado."})
+            token=secrets.token_urlsafe(32)
+            node={"id":str(uuid.uuid4()),"name":name,"os":os_image,"type":node_type,"region":region,
+                  "profile":profile,"status":"registered","agent_status":"offline",
+                  "agent_token_hash":hashlib.sha256(token.encode()).hexdigest(),"last_seen":None,
+                  "created_at":datetime.now(timezone.utc).isoformat(),"provisioned":False}
+            MANAGER_NODES.append(node); save_manager_nodes()
+        public={k:v for k,v in node.items() if k!="agent_token_hash"}
+        return self.send_json(201, {"ok":True,"node":public,"agent_token":token,
+                                   "notice":"Token visible una sola vez. El agente todavía debe conectarse."})
 
     def do_DELETE(self):
-        prefix = "/api/cloudplay/v1/nodes/"
-        if not self.path.startswith(prefix):
-            return self.send_json(404, {"ok":False,"error":"Ruta no encontrada"})
-        if not manager_admin_enabled():
-            return self.send_json(503, {"ok":False,"error":"Administración deshabilitada."})
-        if not manager_authorized(self):
-            return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas o faltantes."})
-        node_id = self.path[len(prefix):].strip("/")
+        machine_prefix="/api/cloudplay/v1/machines/"
+        if self.path.startswith(machine_prefix):
+            if not manager_admin_enabled(): return self.send_json(503, {"ok":False,"error":"Administración deshabilitada."})
+            if not manager_authorized(self): return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas."})
+            mid=self.path[len(machine_prefix):].strip("/")
+            with MANAGER_LOCK:
+                machine=next((m for m in MANAGER_MACHINES if m.get("id")==mid),None)
+                if not machine: return self.send_json(404, {"ok":False,"error":"Máquina no encontrada."})
+                node=next((n for n in MANAGER_NODES if n.get("id")==machine.get("node_id")),None)
+                if not node or node.get("agent_status")!="online" or not machine.get("container_id"):
+                    return self.send_json(409, {"ok":False,"error":"Agente desconectado o máquina sin contenedor."})
+                tid=str(uuid.uuid4())
+                MANAGER_TASKS.append({"id":tid,"machine_id":mid,"node_id":node["id"],"action":"delete",
+                                      "container_id":machine["container_id"],"status":"queued"})
+                machine["status"]="deleting"; save_manager_nodes()
+            return self.send_json(202, {"ok":True,"task_id":tid})
+        prefix="/api/cloudplay/v1/nodes/"
+        if not self.path.startswith(prefix): return self.send_json(404, {"ok":False,"error":"Ruta no encontrada"})
+        if not manager_admin_enabled(): return self.send_json(503, {"ok":False,"error":"Administración deshabilitada."})
+        if not manager_authorized(self): return self.send_json(401, {"ok":False,"error":"Credenciales incorrectas."})
+        node_id=self.path[len(prefix):].strip("/")
         with MANAGER_LOCK:
-            before = len(MANAGER_NODES)
-            MANAGER_NODES[:] = [n for n in MANAGER_NODES if n.get("id") != node_id]
-            if len(MANAGER_NODES) == before:
-                return self.send_json(404, {"ok":False,"error":"Nodo no encontrado."})
+            before=len(MANAGER_NODES)
+            MANAGER_NODES[:]=[n for n in MANAGER_NODES if n.get("id")!=node_id]
+            if len(MANAGER_NODES)==before: return self.send_json(404, {"ok":False,"error":"Nodo no encontrado."})
             save_manager_nodes()
         return self.send_json(200, {"ok":True,"deleted":node_id})
 
