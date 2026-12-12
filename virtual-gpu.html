@@ -27,20 +27,21 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <div class="actions"><button id="gpu-start">Iniciar motor</button><button id="gpu-stop" class="secondary">Detener</button><button id="memory-test" class="secondary">Probar memoria</button></div>
 </section>
 
-<section class="panel" id="play-zone">
+
+<section class="panel" id="software-gpu">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-    <div><h2 style="margin:0">CloudPlay Arcade</h2><p class="fine">Juego de prueba ejecutado en el navegador</p></div>
-    <div class="stats" style="display:flex;gap:8px"><div class="stat"><small>Puntos</small><strong id="game-score">0</strong></div><div class="stat"><small>Récord</small><strong id="game-best">0</strong></div><div class="stat"><small>FPS</small><strong id="game-fps">0</strong></div></div>
+    <div><h2 style="margin:0">Núcleo CloudPlay GPU</h2><p class="fine">Prototipo de arquitectura gráfica por software</p></div>
+    <span id="core-status" class="status" data-tone="warn">Núcleo sin iniciar</span>
   </div>
-  <canvas id="game-canvas" width="960" height="540" aria-label="Juego arcade CloudPlay"></canvas>
-  <div class="actions"><button id="game-start">Jugar / Reiniciar</button><button id="game-pause" class="secondary">Pausar</button><button id="game-fullscreen" class="secondary">Pantalla completa</button></div>
-  <p class="fine">PC: WASD o flechas para moverte, espacio para impulso. Android: usá los controles táctiles.</p>
-  <div id="touch-controls" style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:space-between;align-items:center;max-width:260px;margin:14px auto">
-    <span></span><button data-key="ArrowUp" aria-label="Arriba">▲</button><span></span>
-    <button data-key="ArrowLeft" aria-label="Izquierda">◀</button><button data-key="Space" aria-label="Impulso">✦</button><button data-key="ArrowRight" aria-label="Derecha">▶</button>
-    <span></span><button data-key="ArrowDown" aria-label="Abajo">▼</button><span></span>
+  <canvas id="core-canvas" width="640" height="360" aria-label="Render del núcleo gráfico CloudPlay"></canvas>
+  <div class="actions"><button id="core-start">Iniciar núcleo</button><button id="core-stop" class="secondary">Detener núcleo</button></div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><small>Procesador</small><strong id="core-processor">CPU · rasterizador software</strong></div>
+    <div class="stat"><small>Memoria gráfica reservada</small><strong id="core-memory">0 MB</strong></div>
+    <div class="stat"><small>Triángulos procesados</small><strong id="core-triangles">0</strong></div>
+    <div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
   </div>
-  <p class="note">Este es un juego arcade web de demostración. No ejecuta juegos de Windows ni usa una GPU remota de Render.</p>
+  <p class="note">Este es nuestro primer núcleo programable por software. Usa la CPU y RAM del dispositivo; todavía no es un controlador compatible con juegos comerciales ni una GPU física.</p>
 </section>
 <section class="panel"><h2 style="margin-top:0">Diagnóstico del adaptador</h2><div class="stats">
 <div class="stat"><small>API seleccionada</small><strong id="gpu-status-copy">WebGPU / WebGL</strong></div>
@@ -50,6 +51,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 </div><p id="memory-status" class="fine">La prueba de memoria todavía no se ejecutó.</p></section>
 <section class="panel"><h2 style="margin-top:0">Qué es y qué no es</h2><p>Este motor puede dibujar usando la GPU real disponible en el navegador del dispositivo, si existe y el navegador la habilita. Si el navegador usa renderizado por software, el trabajo puede recaer en la CPU.</p><p class="note">La memoria de prueba es RAM del navegador, no VRAM. Este proyecto todavía no ejecuta juegos de PC, no crea una GPU NVIDIA y no asigna recursos de GPU al servidor de Render.</p><p class="fine">WebGPU requiere un contexto seguro (HTTPS) y no está disponible en todos los navegadores. WebGL es la alternativa de compatibilidad.</p></section>
 </main>
+<script src="/cloudplay-gpu-core.js"></script>
 <script src="/virtual-gpu.js"></script>
 <script>
 document.getElementById('gpu-start').addEventListener('click',()=>document.getElementById('gpu-status-copy').textContent='WebGPU o WebGL según disponibilidad');
