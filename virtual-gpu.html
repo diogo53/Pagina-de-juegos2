@@ -21,6 +21,15 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <header><div class="brand">☁ Cloud<span>Play</span> / Virtual GPU</div><a href="/">← Volver</a></header>
 <main>
 <section class="intro"><div class="eyebrow">MOTOR GRÁFICO EXPERIMENTAL</div><h1>CloudPlay Virtual GPU</h1><p>Un motor web que intenta usar el adaptador gráfico disponible en el dispositivo que abre esta página. Si no hay WebGPU, prueba WebGL. No instala ni inventa una tarjeta gráfica en el servidor.</p></section>
+<section class="panel" id="internet-bridge">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Conexión CloudPlay por internet</h2><span id="net-state" class="status" data-tone="warn">Conectando…</span></div>
+<div class="stats" style="margin-top:14px">
+<div class="stat"><small>Servidor CloudPlay</small><strong id="net-server">Comprobando…</strong></div>
+<div class="stat"><small>Latencia al servidor</small><strong id="net-latency">—</strong></div>
+<div class="stat"><small>GPU del host remoto</small><strong id="net-gpu">Consultando…</strong></div>
+<div class="stat"><small>Vulkan remoto</small><strong id="net-vulkan">Consultando…</strong></div>
+</div><p id="net-detail" class="fine">La conexión permite intercambiar estado entre el navegador, CloudPlay y Epic. No transmite todavía los gráficos de juegos.</p>
+</section>
 <section class="panel">
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Consola gráfica</h2><span id="gpu-status" class="status" data-tone="neutral">Sin iniciar</span></div>
 <canvas id="gpu-canvas" width="960" height="540" aria-label="Vista de prueba gráfica"></canvas>
@@ -74,5 +83,11 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <script src="/virtual-gpu.js"></script>
 <script>
 document.getElementById('gpu-start').addEventListener('click',()=>document.getElementById('gpu-status-copy').textContent='WebGPU o WebGL según disponibilidad');
+</script>
+<script>
+(()=>{const base='https://cloudplay-gpu-check.onrender.com';const el=id=>document.getElementById(id);let busy=false;
+async function ping(){if(busy)return;busy=true;const t=performance.now();try{const r=await fetch(base+'/api/cloudplay/bridge/status',{cache:'no-store',mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const ms=Math.round(performance.now()-t);el('net-state').textContent='Conectado';el('net-state').dataset.tone='good';el('net-server').textContent='Online';el('net-latency').textContent=ms+' ms';const g=d.gaming||{};el('net-gpu').textContent=g.checks&&g.checks.hardware_gpu?'GPU física detectada':'Sin GPU física';el('net-vulkan').textContent=g.checks&&g.checks.vulkan_hardware?'Acelerado':'No disponible';el('net-detail').textContent='Último contacto: '+new Date(d.server_time).toLocaleTimeString()+' · Diagnóstico remoto actualizado automáticamente.';}catch(e){el('net-state').textContent='Sin conexión';el('net-state').dataset.tone='bad';el('net-server').textContent='No responde';el('net-latency').textContent='—';el('net-gpu').textContent='Desconocido';el('net-vulkan').textContent='Desconocido';el('net-detail').textContent='No se pudo contactar al servidor. Puede estar iniciando, suspendido o sin conexión.';}finally{busy=false;}}
+ping();setInterval(ping,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping();});
+})();
 </script>
 </body></html>
