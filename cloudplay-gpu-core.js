@@ -11,7 +11,7 @@
   const set=(id,v)=>{const el=$(id);if(el)el.textContent=String(v);};
   const mesh=window.CloudPlayGeometry.get("cube");
   const colors=[[45,145,245],[65,185,255],[65,115,230],[90,155,245],[40,190,190],[65,220,205],[120,115,245],[155,140,255],[35,130,210],[75,175,235],[45,165,190],[80,205,220]];
-  const bgR=7,bgG=12,bgB=24;
+  const bgR=7,bgG=12,bgB=24;\n  const shaded=[0,0,0,255];
   function vertexAt(i){const p=i*3;return [mesh.vertices[p],mesh.vertices[p+1],mesh.vertices[p+2]];}
   function uvAt(i){const p=i*2;return [mesh.uvs[p],mesh.uvs[p+1]];}
   function allocate(){framebuffer=new Uint8ClampedArray(W*H*4);depth=new Float32Array(W*H);image=new ImageData(framebuffer,W,H);updateMemory();}
@@ -92,5 +92,5 @@
   $("core-stop").addEventListener("click",()=>{running=false;cancelAnimationFrame(raf);status.textContent="Núcleo detenido";status.dataset.tone="neutral";});
   window.addEventListener("cloudplay-texture-updated",updateMemory);
   ctx.fillStyle="#071020";ctx.fillRect(0,0,W,H);ctx.fillStyle="#9aabc7";ctx.font="16px system-ui";ctx.textAlign="center";ctx.fillText("Iniciá el núcleo para renderizar",W/2,H/2);
-  window.CloudPlayCore={updateMemory,version:"0.6",pipeline:window.CloudPlayPipeline.version,renderer:"optimized-cpu"};
+  window.CloudPlayCore={updateMemory,version:"0.7",pipeline:window.CloudPlayPipeline.version,renderer:"optimized-cpu"};
 })();
