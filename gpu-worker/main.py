@@ -225,17 +225,26 @@ def manager_overview():
     }
 
 def epic_info():
-    heroic = shutil.which("heroic")
+    launcher = shutil.which("EpicGamesLauncher")
+    try:
+        check = subprocess.run(
+            ["pgrep", "-af", "EpicGamesLauncher"],
+            capture_output=True, text=True, timeout=2, check=False,
+        )
+        running = check.returncode == 0 and bool(check.stdout.strip())
+    except (subprocess.SubprocessError, OSError):
+        running = False
     return {
-        "launcher": "Heroic Games Launcher",
-        "installed": bool(heroic),
+        "launcher": "Epic Games Launcher oficial (Linux Preview)",
+        "installed": bool(launcher),
+        "running": running,
+        "display": bool(os.environ.get("DISPLAY")),
         "login_required": True,
-        "interactive_desktop_enabled": bool(os.environ.get("VNC_PASSWORD")),
         "game_launch_ready": False,
         "reason": (
-            "Heroic launcher is installed. Epic sign-in and a compatible "
-            "Wine/Proton runner still need interactive setup. This host has "
-            "no dedicated GPU and remote desktop input is disabled."
+            "El launcher puede abrirse en el escritorio remoto. La GPU CloudPlay "
+            "todavía no es un driver compatible con juegos; además hacen falta "
+            "un host con aceleración gráfica real y compatibilidad del juego."
         ),
     }
 
