@@ -29,24 +29,18 @@ iframe{width:100%;height:100%;border:0;background:#050a12}
  <div><strong id="state">Comprobando servidor…</strong><small id="detail">El puente seguirá comprobando la conexión.</small></div>
  <div class="actions"><button id="retry" class="primary">Reconectar pantalla</button><button id="open">Abrir pantalla aparte</button></div>
 </section>
-<div class="screen"><iframe id="remote" title="Escritorio Linux CloudPlay" src="https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&resize=remote"></iframe></div>
+<div class="screen" style="display:grid;place-items:center;text-align:center;padding:24px"><div><div style="font-size:42px">🖥️</div><h2 style="margin:8px 0">Pantalla Linux protegida</h2><p style="color:var(--muted);max-width:420px">Abrí la pantalla en una pestaña segura. El navegador te pedirá las credenciales del servidor si todavía no iniciaste sesión.</p><button id="secure-open" class="primary">Iniciar pantalla Linux</button></div></div>
 <p class="note">El puente conserva esta página aunque la conexión remota se corte. Reintenta al detectar que el servidor vuelve. No puede impedir que el proveedor suspenda o reinicie la máquina. Si aparece el inicio de sesión, usá tus credenciales habituales.</p>
 </main>
 <script>
 (() => {
  const base='https://cloudplay-gpu-check.onrender.com';
- const frame=document.getElementById('remote');
  const dot=document.getElementById('dot');
  const state=document.getElementById('state');
  const detail=document.getElementById('detail');
  const retry=document.getElementById('retry');
- let wasOnline=null, busy=false, lastFrameReload=0;
- function loadFrame(){
-   const now=Date.now();
-   if(now-lastFrameReload<5000)return;
-   lastFrameReload=now;
-   frame.src=base+'/vnc.html?autoconnect=true&resize=remote&bridge='+now;
- }
+ let busy=false;
+ function loadFrame(){window.open(base+'/vnc.html?autoconnect=true&resize=remote','_blank','noopener');}
  async function check(){
    if(busy)return;
    busy=true;
@@ -60,19 +54,17 @@ iframe{width:100%;height:100%;border:0;background:#050a12}
      dot.style.background='#54d99a';dot.style.color='#54d99a';
      state.textContent='Servidor conectado';
      detail.textContent='La API responde. Si la pantalla no aparece, tocá “Reconectar pantalla”.';
-     if(wasOnline===false)loadFrame();
-     wasOnline=true;
    }catch(e){
      dot.style.background='#e2b85c';dot.style.color='#e2b85c';
      state.textContent='Servidor sin respuesta';
      detail.textContent='El puente sigue activo y volverá a comprobar en unos segundos.';
-     wasOnline=false;
    }finally{
      clearTimeout(timer);busy=false;
    }
  }
  retry.addEventListener('click',()=>{loadFrame();check()});
- document.getElementById('open').addEventListener('click',()=>window.open(base+'/vnc.html?autoconnect=true&resize=remote','_blank','noopener'));
+ document.getElementById('open').addEventListener('click',loadFrame);
+ document.getElementById('secure-open').addEventListener('click',loadFrame);
  check();
  setInterval(check,10000);
 })();
