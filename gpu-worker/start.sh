@@ -42,7 +42,7 @@ websockify 6080 127.0.0.1:5900 &
 PORT=8081 python3 /app/main.py &
 nginx -g 'daemon off;' &
 sleep 3
-google-chrome-stable --no-sandbox --disable-dev-shm-usage --disable-background-networking --disable-default-apps --disable-extensions --disable-sync --disable-translate --no-first-run --no-default-browser-check --disable-session-crashed-bubble --renderer-process-limit=2 --js-flags="--max-old-space-size=192" --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --kiosk "https://cloudplay-tpxp.onrender.com/desktop.html" >> /tmp/cloudplay-chrome.log 2>&1 &
+# No iniciar el navegador en modo kiosco: VNC debe mostrar el escritorio Linux real.
 sleep 8
 dbus-run-session -- sh -c 'export DISPLAY=:0; exec EpicGamesLauncher' >> /tmp/cloudplay-epic.log 2>&1 &
 wait
