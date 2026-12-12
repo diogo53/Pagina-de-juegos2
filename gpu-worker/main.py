@@ -362,6 +362,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {"ok": True, "graphics": graphics_info()})
         if self.path == "/api/gaming/readiness":
             return self.send_json(200, {"ok": True, "gaming": gaming_readiness()})
+        if self.path == "/api/cloudplay/bridge/status":
+            return self.send_json(200, {
+                "ok": True,
+                "service": "CloudPlay Internet Bridge",
+                "server_time": datetime.now(timezone.utc).isoformat(),
+                "gaming": gaming_readiness(),
+            })
         if self.path == "/api/cloudplay/v1/overview":
             return self.send_json(200, {"ok": True, **manager_overview()})
         if self.path == "/api/cloudplay/v1/nodes":
