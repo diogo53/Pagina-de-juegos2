@@ -1,0 +1,11 @@
+{
+  "profile_name": "CloudPlay Virtual Gaming Profile",
+  "mode": "virtual_target_only",
+  "status": "design_only_not_allocated",
+  "cpu": {"model": "4 vCPU x86_64", "status": "target"},
+  "ram": {"size_gb": 16, "status": "target"},
+  "gpu": {"model": "NVIDIA T4", "vram_gb": 16, "status": "target_not_present"},
+  "storage": {"size_gb": 100, "status": "target"},
+  "display": {"width": 1280, "height": 720, "desktop": "Openbox/X11"},
+  "notice": "Perfil virtual de CloudPlay. No representa hardware instalado ni recursos reservados. El servidor anfitrión sigue aportando únicamente sus recursos reales."
+}
