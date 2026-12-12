@@ -196,7 +196,8 @@ def manager_overview():
     return {
         "service":"CloudPlay Cloud Manager","version":"0.1.0",
         "admin_enabled":manager_admin_enabled(),"nodes_registered":len(nodes),
-        "nodes":[{k:v for k,v in n.items() if k != "agent_token_hash"} for n in nodes],\n        "machines":[machine_public(m) for m in MANAGER_MACHINES],"images":manager_images(),
+        "nodes":[{k:v for k,v in n.items() if k != "agent_token_hash"} for n in nodes],
+        "machines":[machine_public(m) for m in MANAGER_MACHINES],"images":manager_images(),
         "host":{"platform":platform.platform(),"architecture":platform.machine(),
                 "cpu_cores_visible":os.cpu_count(),"memory":memory_info()},
         "gpu":gpu_info(),
