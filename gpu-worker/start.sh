@@ -2,6 +2,12 @@
 set -eu
 : "${PORT:=10000}"
 export DISPLAY=:0
+# Prefer Mesa CPU Vulkan if available; software rendering only.
+export LIBGL_ALWAYS_SOFTWARE=1
+if [ -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json ]; then
+  export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+  export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+fi
 Xvfb :0 -screen 0 1280x720x24 -ac +extension GLX +render -noreset &
 # Wait until Xvfb has created its display socket before starting desktop/VNC.
 for attempt in $(seq 1 30); do
