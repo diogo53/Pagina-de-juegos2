@@ -1,6 +1,6 @@
 {
   "project": "CloudPlay Virtual GPU",
-  "build": "0.1",
+  "build": "0.2",
   "description": "Modular CPU software rasterizer prototype. Not a native GPU driver or commercial-game runtime.",
   "runtime": "Browser JavaScript using CPU and RAM",
   "hardwareGpu": false,
@@ -33,13 +33,21 @@
       "name": "pipeline",
       "file": "cloudplay-gpu-pipeline.js",
       "status": "existing dependency"
+    },
+    {
+      "name": "runtime",
+      "file": "cloudplay-gpu-runtime.js",
+      "version": "0.1",
+      "status": "experimental command queue"
     }
   ],
   "next": [
-    "remote command API",
-    "server-side renderer process",
+    "automated graphics tests",
+    "tile-based multithreaded rasterizer",
+    "remote renderer process",
+    "authenticated remote command API",
     "framebuffer streaming",
-    "native graphics API compatibility layer",
-    "game compatibility testing"
+    "native Mesa/Lavapipe integration",
+    "commercial game compatibility testing"
   ]
-}
+}\n
