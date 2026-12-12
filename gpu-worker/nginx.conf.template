@@ -5,6 +5,10 @@ server {
     error_log /dev/stderr info;
     root /usr/share/novnc;
     index vnc.html;
+    location = /vnc.html {
+        if ($arg_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
+        try_files $uri =404;
+    }
     location = /api/epic/launch {
         auth_basic off;
         proxy_pass http://127.0.0.1:8081/api/epic/launch;
@@ -22,9 +26,8 @@ server {
         proxy_pass http://127.0.0.1:8081/health;
     }
     location /websockify {
-        # The browser WebSocket API cannot attach the HTTP Basic Auth header.
-        # Keep the VNC protocol password enabled in x11vnc as the second gate.
-        auth_basic off;
+        # The private link token also protects the WebSocket connection.
+        if ($arg_key != "${CLOUDPLAY_ACCESS_TOKEN}") { return 403; }
         proxy_pass http://127.0.0.1:6080/websockify;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
