@@ -24,7 +24,7 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:0 0 5px}.sub{color:
 <h1>Pantalla de la PC en la nube</h1><p class="sub">Este es el ancla visual: acá se mostrará la imagen que transmita la computadora remota.</p>
 <section class="screen-shell">
  <div class="screen" id="screen">
-  <div class="waiting" id="waiting"><div class="monitor-icon">▣</div><h2>Esperando señal de la PC</h2><p>La pantalla aparecerá acá cuando conectemos una máquina real y su sistema de transmisión.</p></div>
+  <div class="waiting" id="waiting"><div class="monitor-icon">▣</div><h2>CloudPlay · Linux</h2><p>Panel visual conectado al servidor Linux. Los datos de abajo se actualizan desde el equipo real; todavía no es una captura del escritorio.</p><div style="margin:18px auto 0;max-width:340px;text-align:left;background:#091321;border:1px solid #294362;border-radius:10px;padding:12px;color:#9bd4ff;font:12px/1.8 ui-monospace,monospace"><div><span style="color:#62e0dc">cloudplay@linux</span>:~$ system-status</div><div id="terminalOutput">Conectando con el servidor...</div><div style="color:#62e0dc">█</div></div></div>
   <video id="stream" autoplay playsinline controls></video>
  </div>
  <div class="screen-footer"><span><i class="pip" id="led"></i><span id="screenState">Sin transmisión conectada</span></span><span>Vista de pantalla · 16:9</span></div>
@@ -34,6 +34,10 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:0 0 5px}.sub{color:
   <div class="detail"><span>Servicio detector</span><strong id="serviceState">Sin comprobar</strong></div>
   <div class="detail"><span>GPU detectada</span><strong id="gpuName">Pendiente</strong></div>
   <div class="detail"><span>Memoria gráfica</span><strong id="vram">—</strong></div>
+  <div class="detail"><span>Sistema</span><strong id="osName">—</strong></div>
+  <div class="detail"><span>Arquitectura</span><strong id="arch">—</strong></div>
+  <div class="detail"><span>CPU visible</span><strong id="cpu">—</strong></div>
+  <div class="detail"><span>RAM total</span><strong id="ram">—</strong></div>
   <div class="detail"><span>Streaming</span><strong id="streamState">No conectado</strong></div>
   <div class="actions"><button id="check">Comprobar servidor</button><a href="/gpu.html"><button type="button">Panel GPU</button></a></div>
  </section>
@@ -46,14 +50,23 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:0 0 5px}.sub{color:
 <script>
 const API='https://cloudplay-gpu-check.onrender.com';
 const $=id=>document.getElementById(id);
-$('check').addEventListener('click',async()=>{
- $('serviceState').textContent='Comprobando…';$('gpuName').textContent='Consultando…';
+async function refreshLinux(){
+ $('serviceState').textContent='Comprobando…';
  try{
-  const r=await fetch(API+'/api/gpu',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json();$('serviceState').textContent='En línea';
-  $('gpuName').textContent=d.gpu_name||d.name||'No detectada';
-  $('vram').textContent=d.vram_total||d.memory_total||'No disponible';
- }catch(e){$('serviceState').textContent='No responde';$('gpuName').textContent='Sin datos';}
-});
+  const r=await fetch(API+'/api/hardware',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json(),h=d.host||{},m=h.memory||{},g=d.gpu||{},dev=(g.devices||[])[0];
+  $('serviceState').textContent='En línea';
+  $('osName').textContent=(h.platform||'Linux').split('-')[0];
+  $('arch').textContent=h.architecture||'—';$('cpu').textContent=h.cpu_cores_visible??'—';
+  $('ram').textContent=m.total_mb?Math.round(m.total_mb/1024)+' GB':'—';
+  $('gpuName').textContent=dev?dev.name:'No detectada';
+  $('vram').textContent=dev?(dev.memory_total_mb+' MB'):'—';
+  $('streamState').textContent=d.streaming_ready?'Disponible':'Pendiente';
+  $('terminalOutput').innerHTML='Sistema: '+(h.platform||'Linux')+'<br>CPU: '+(h.cpu_cores_visible??'—')+' núcleos visibles<br>RAM: '+(m.total_mb?Math.round(m.total_mb/1024)+' GB':'sin dato')+'<br>GPU: '+(dev?dev.name:'no detectada')+'<br>Video en vivo: '+(d.streaming_ready?'listo':'todavía no configurado');
+  $('screenState').textContent='Servidor Linux conectado · telemetría activa';$('led').style.background='#62e0a4';
+ }catch(e){$('serviceState').textContent='No responde';$('gpuName').textContent='Sin datos';$('terminalOutput').textContent='No se pudo conectar con el servicio Linux.';$('screenState').textContent='Sin conexión con Linux';$('led').style.background='#d8a84e';}
+}
+$('check').addEventListener('click',refreshLinux);
+refreshLinux();setInterval(refreshLinux,15000);
 </script>
 </body></html>
