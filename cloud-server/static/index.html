@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>CloudPlay · Servidor</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08111f;--panel:#111f33;--line:#263b58;--muted:#9db0ca;--blue:#69a7ff;--green:#54d6a0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#18345b 0,transparent 38%),var(--bg);color:#f3f7ff;font:15px system-ui, sans-serif}
+    main{max-width:1050px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-size:24px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--blue)}.muted{color:var(--muted)}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#10243a}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(28px,5vw,42px);margin:34px 0 8px}.sub{color:var(--muted);max-width:650px;line-height:1.6}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:24px}
+    .card{background:linear-gradient(145deg,#142640,#0e1a2b);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:132px}
+    .label{color:var(--muted);font-size:13px}.value{font-size:25px;font-weight:750;margin-top:12px;overflow-wrap:anywhere}.unit{font-size:13px;color:var(--muted);font-weight:500}
+    .wide{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    button{border:0;border-radius:12px;padding:12px 17px;background:var(--blue);color:#071321;font-weight:750;font-size:14px}
+    button.secondary{background:#1b2d46;color:#eaf2ff;border:1px solid var(--line)}button:disabled{opacity:.6}
+    .note{border-left:3px solid var(--blue);padding:12px 14px;background:#102038;border-radius:0 12px 12px 0;color:#c6d5e9;line-height:1.55;margin-top:20px}
+    footer{margin-top:30px;color:var(--muted);font-size:12px}
+    @media(max-width:520px){main{padding:20px 14px 40px}.value{font-size:22px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">CLOUD<span>PLAY</span> <span style="color:#9db0ca;font-size:13px;font-weight:600">SERVER</span></div>
+    <div class="status"><i class="dot"></i><span id="serviceState">Consultando servidor…</span></div>
+  </div>
+  <h1>Panel del servidor</h1>
+  <p class="sub">Centro de control inicial de CloudPlay. Consulta el estado del servidor y los recursos de hardware que el proveedor realmente le asignó.</p>
+  <div class="grid">
+    <section class="card"><div class="label">CPU · núcleos visibles</div><div class="value" id="cpu">—</div></section>
+    <section class="card"><div class="label">Memoria RAM total</div><div class="value" id="ram">—</div></section>
+    <section class="card"><div class="label">Almacenamiento total</div><div class="value" id="disk">—</div></section>
+    <section class="card"><div class="label">GPU detectada</div><div class="value" id="gpu">—</div></section>
+    <section class="card wide"><div class="label">Información del host</div><div class="value" style="font-size:17px" id="host">Esperando datos…</div><p class="muted" id="architecture"></p></section>
+  </div>
+  <div class="actions">
+    <button id="refresh">Actualizar hardware</button>
+    <button class="secondary" id="health">Comprobar conexión</button>
+  </div>
+  <div class="note"><strong>Importante:</strong> este panel consulta el hardware real del servidor donde se despliegue. No crea una GPU ni inicia juegos por sí solo. Los controles de encendido/apagado se agregarán cuando exista una máquina virtual real conectada y una API segura para administrarla.</div>
+  <footer>CloudPlay · Base del servidor v0.1.0</footer>
+</main>
+<script>
+async function loadHardware(){
+  const btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='Consultando…';
+  try{
+    const [s,h]=await Promise.all([fetch('/api/status'),fetch('/api/hardware')]);
+    if(!s.ok||!h.ok)throw new Error('API no disponible');
+    const status=await s.json(),hw=await h.json();
+    document.getElementById('serviceState').textContent='Servidor online';
+    document.getElementById('cpu').textContent=(hw.cpu_count??'—')+' núcleos';
+    document.getElementById('ram').textContent=(hw.ram_total_mb??'—')+' MB';
+    document.getElementById('disk').textContent=(hw.disk_total_gb??'—')+' GB';
+    document.getElementById('gpu').textContent=hw.gpu?.available?hw.gpu.name:'No detectada';
+    document.getElementById('host').textContent=status.hostname+' · '+status.platform;
+    document.getElementById('architecture').textContent='Arquitectura: '+status.architecture+' · RAM disponible: '+hw.ram_available_mb+' MB · Disco libre: '+hw.disk_free_gb+' GB';
+  }catch(e){document.getElementById('serviceState').textContent='Sin conexión con API';document.getElementById('host').textContent='No se pudieron cargar los datos';}
+  finally{btn.disabled=false;btn.textContent='Actualizar hardware';}
+}
+document.getElementById('refresh').addEventListener('click',loadHardware);
+document.getElementById('health').addEventListener('click',async()=>{try{const r=await fetch('/health');alert(r.ok?'Conexión correcta con CloudPlay Server':'Servidor no disponible')}catch(e){alert('No se pudo conectar al servidor')}});
+loadHardware();
+</script>
+</body>
+</html>
