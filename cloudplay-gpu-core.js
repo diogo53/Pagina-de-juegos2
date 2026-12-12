@@ -11,7 +11,7 @@ const set=(id,v)=>{const e=$(id);if(e)e.textContent=String(v);};
 const colors=[[45,145,245],[65,185,255],[65,115,230],[90,155,245],[40,190,190],[65,220,205],[120,115,245],[155,140,255],[35,130,210],[75,175,235],[45,165,190],[80,205,220]],shade=new Float32Array(4),tex=window.CloudPlayTextures,sh=window.CloudPlayShaders,pipe=window.CloudPlayPipeline,sample=tex.sampleFast||tex.sample;
 function uvAt(i){const p=i*2;return [mesh.uvs[p],mesh.uvs[p+1]];}
 function allocate(){fb=new Uint8ClampedArray(W*H*4);depth=new Float32Array(W*H);image=new ImageData(fb,W,H);updateMemory();}
-function updateMemory(){const g=window.CloudPlayGeometry.stats(),tb=tex.memoryBytes();set("core-memory",((fb?.byteLength||0)+(depth?.byteLength||0)+tb+g.bytes)/1048576 .toFixed?.(2) );set("texture-memory",(tb/1024).toFixed(1)+" KB");set("texture-count",tex.count());set("geometry-vertices",g.vertices);set("geometry-meshes",g.meshes);}
+function updateMemory(){const g=window.CloudPlayGeometry.stats(),tb=tex.memoryBytes();set("core-memory",(((fb?.byteLength||0)+(depth?.byteLength||0)+tb+g.bytes)/1048576).toFixed(2)+" MB");set("texture-memory",(tb/1024).toFixed(1)+" KB");set("texture-count",tex.count());set("geometry-vertices",g.vertices);set("geometry-meshes",g.meshes);}
 function edge(a,b,x,y){return (x-a.x)*(b.y-a.y)-(y-a.y)*(b.x-a.x);}
 function normal(a,b,c){const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];return [uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx];}
 function rasterTile(t,x0,x1,y0,y1){
