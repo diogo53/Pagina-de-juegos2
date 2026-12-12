@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>CloudPlay GPU · Panel gráfico</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--line:#263958;--muted:#9aabc7;--blue:#69a7ff;--cyan:#62e0dc;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#19345d 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px clamp(16px,5vw,64px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;background:#080d19dd}
+.brand{font-size:22px;font-weight:850}.brand span{color:var(--blue)}a{color:#9bc6ff;text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1050px;margin:auto;padding:32px 18px 64px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:10px 0}p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.card{background:linear-gradient(145deg,#14233b,#0e1829);border:1px solid var(--line);border-radius:18px;padding:20px}
+.label{font-size:12px;color:var(--muted)}.value{font-size:24px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:#9b742b22;border:1px solid #9b742b66;color:#f3d38c;font-size:12px}
+.status.ok{background:#1e9b7022;border-color:#1e9b7066;color:#8ce2bd}.status.bad{background:#b64b4b22;border-color:#b64b4b66;color:#ffaaaa}
+button,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px 13px;background:#0b1423;color:var(--white)}
+button{background:linear-gradient(110deg,#4f91ed,#6576f5);border:0;font-weight:750;cursor:pointer}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.controls input{flex:1;min-width:230px}
+.notice{border-left:3px solid var(--cyan);padding:12px 15px;background:#12273a;border-radius:0 12px 12px 0;color:#c5d8ee;margin-top:20px}
+.small{font-size:12px;color:var(--muted)}.device{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><div class="brand">☁ Cloud<span>Play</span> GPU</div><a href="/">← Volver a CloudPlay</a></header>
+<main>
+<div class="eyebrow">Centro de hardware</div>
+<h1>Panel de GPU</h1>
+<p>Este panel consulta el hardware que el servidor tiene conectado. No inventa componentes ni reserva una GPU por sí solo.</p>
+<div><span id="status" class="status">● Sin comprobar</span></div>
+<section class="grid">
+ <div class="card"><div class="label">Tarjeta gráfica detectada</div><div id="gpuName" class="value">—</div><div id="gpuVendor" class="small">Esperando conexión</div></div>
+ <div class="card"><div class="label">Memoria de video total</div><div id="vram" class="value">—</div><div class="small">VRAM informada por el controlador</div></div>
+ <div class="card"><div class="label">Uso de GPU</div><div id="usage" class="value">—</div><div class="small">Porcentaje informado por NVIDIA</div></div>
+ <div class="card"><div class="label">CPU del servidor</div><div id="cpu" class="value">—</div><div class="small">Núcleos visibles para el proceso</div></div>
+</section>
+<div class="card">
+ <b>Conexión al servidor GPU</b>
+ <p class="small">Dirección del servicio que ejecuta el detector de hardware.</p>
+ <div class="controls"><input id="server" type="url" value="https://cloudplay-gpu-check.onrender.com" aria-label="Dirección del servidor"><button id="check">Comprobar GPU</button></div>
+ <div id="detail" class="small" style="margin-top:14px">Todavía no se realizó ninguna prueba.</div>
+ <div id="devices"></div>
+</div>
+<div class="notice"><b>Importante:</b> el panel web no puede crear una GPU virtual ni aumentar la VRAM. Para usar juegos necesitamos que el proveedor conecte una GPU física al servidor y después implementar el renderizado y la transmisión de video.</div>
+</main><footer>CloudPlay · Panel de diagnóstico gráfico</footer>
+<script>
+const $=id=>document.getElementById(id);
+function setStatus(text,kind=""){ $("status").textContent="● "+text; $("status").className="status "+kind; }
+async function checkGPU(){
+ const base=$("server").value.trim().replace(/\/+$/,"");
+ if(!/^https?:\/\//i.test(base)){setStatus("Dirección inválida","bad");$("detail").textContent="Ingresá una dirección que empiece con https:// o http://.";return;}
+ $("check").disabled=true;$("check").textContent="Consultando…";setStatus("Conectando…");
+ $("detail").textContent="Consultando el servidor y su hardware…";$("devices").innerHTML="";
+ try{
+  const health=await fetch(base+"/health",{cache:"no-store"});
+  if(!health.ok)throw new Error("El servidor respondió HTTP "+health.status);
+  const response=await fetch(base+"/api/gpu",{cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudo consultar /api/gpu (HTTP "+response.status+").");
+  const data=await response.json();const gpu=data.gpu||{};
+  $("cpu").textContent=data.host?.cpu_cores_visible??"No informado";
+  if(gpu.available&&gpu.devices?.length){
+   setStatus("GPU real detectada","ok");
+   const first=gpu.devices[0];$("gpuName").textContent=first.name||"NVIDIA";
+   $("gpuVendor").textContent=gpu.vendor||"GPU";$("vram").textContent=first.memory_total_mb?first.memory_total_mb+" MB":"No informado";
+   $("usage").textContent=first.utilization_percent!=null?first.utilization_percent+"%":"No informado";
+   $("detail").textContent=gpu.message||"Se detectó hardware gráfico.";
+   $("devices").innerHTML=gpu.devices.map((d,i)=>'<div class="device"><b>GPU '+i+': '+escapeHtml(d.name)+'</b><div class="small">VRAM libre: '+escapeHtml(d.memory_free_mb??"—")+' MB · Uso: '+escapeHtml(d.utilization_percent??"—")+'%</div></div>').join("");
+  }else{
+   setStatus("Servidor conectado · sin GPU detectada","bad");
+   $("gpuName").textContent="No detectada";$("gpuVendor").textContent="No hay NVIDIA visible";
+   $("vram").textContent="—";$("usage").textContent="—";
+   $("detail").textContent=gpu.message||"El servidor respondió, pero no informó una GPU real.";
+  }
+ }catch(error){setStatus("No se pudo conectar","bad");$("gpuName").textContent="—";$("gpuVendor").textContent="";$("vram").textContent="—";$("usage").textContent="—";$("detail").textContent=error.message+" Revisá que el servicio esté activo y permita conexiones desde esta página.";}
+ finally{$("check").disabled=false;$("check").textContent="Comprobar GPU";}
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("check").addEventListener("click",checkGPU);
+checkGPU();
+</script></body></html>
