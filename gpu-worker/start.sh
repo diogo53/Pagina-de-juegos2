@@ -48,7 +48,22 @@ if [ -z "${CLOUDPLAY_ACCESS_TOKEN:-}" ]; then
   exit 1
 fi
 PORT="$PORT" CLOUDPLAY_ACCESS_TOKEN="$CLOUDPLAY_ACCESS_TOKEN" envsubst '$PORT $CLOUDPLAY_ACCESS_TOKEN' < /app/nginx.conf.template > /etc/nginx/sites-available/default
-# El enlace privado actúa como llave de acceso; no se solicita Basic Auth ni contraseña VNC.
+# El enlace privado autoriza la primera visita; luego se usa una cookie HttpOnly.
+# Se limpia la llave de la barra de direcciones después de que nginx la valida.
+python3 - <<'PY'
+p = "/usr/share/novnc/vnc.html"
+try:
+    with open(p, "r", encoding="utf-8") as f:
+        page = f.read()
+    cleanup = '<script id="cloudplay-key-cleanup">if(location.search.includes("key=")){const u=new URL(location.href);u.searchParams.delete("key");history.replaceState(null,"",u.pathname+u.search+u.hash);}</script>'
+    if "</body>" in page and "cloudplay-key-cleanup" not in page:
+        page = page.replace("</body>", cleanup + "</body>")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(page)
+except OSError as exc:
+    print("CloudPlay: no se pudo instalar limpieza de URL:", exc, flush=True)
+PY
+# No se expone Basic Auth ni se elimina la llave privada.
 x11vnc -display :0 -auth /dev/null -forever -shared -nopw -rfbport 5900 -quiet &
 websockify 6080 127.0.0.1:5900 &
 PORT=8081 python3 /app/main.py &
