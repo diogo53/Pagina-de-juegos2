@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>CloudPlay 100 · Laboratorio</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111c2e;--line:#263a58;--muted:#9aacc5;--blue:#6eafff;--green:#54d6a2;--amber:#f1c36d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#17345a 0,transparent 42%),var(--bg);color:#edf4ff;font:15px system-ui,Arial,sans-serif}main{max-width:980px;margin:auto;padding:22px 16px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:19px;letter-spacing:.5px}.pill{border:1px solid #34537c;color:#a9ceff;padding:6px 11px;border-radius:30px;font-size:11px;letter-spacing:.7px}h1{font-size:clamp(32px,7vw,52px);line-height:1.04;margin:38px 0 10px}p{color:var(--muted);line-height:1.6}.lead{max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:24px 0}.card{background:linear-gradient(145deg,#14243b,#0e1726);border:1px solid var(--line);border-radius:17px;padding:18px}.eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.big{font-size:30px;font-weight:800;margin:9px 0 3px}.muted{color:var(--muted);font-size:12px}.bar{height:8px;border-radius:20px;background:#283953;margin:14px 0 8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#458df4,#55d9aa)}.status{display:flex;align-items:center;gap:8px}.dot{height:9px;width:9px;border-radius:50%;background:var(--amber)}.dot.ok{background:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}a.btn{display:inline-block;text-decoration:none;background:#2875d2;color:white;padding:11px 15px;border-radius:10px;font-weight:700}a.btn.secondary{background:#1a2a43;border:1px solid #344d70}.section{margin-top:28px}.section h2{font-size:20px}.rows{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #25364f}.row:last-child{border:0}.row b{font-size:14px}.row span{color:var(--muted);font-size:12px;text-align:right}.notice{padding:15px;border:1px solid #6a552c;background:#282316;color:#f3d99d;border-radius:13px;line-height:1.55}.links a{color:#9cc8ff}.footer{font-size:12px;color:var(--muted);margin-top:30px}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">☁ CLOUDPLAY <span style="color:#76b7ff">100</span></div><span class="pill">LABORATORIO · BUILD 0.1</span></header>
+<h1>Una nube. <span style="color:#77b8ff">Un escritorio.</span><br>Un proyecto propio.</h1>
+<p class="lead">Panel de arquitectura para conectar el escritorio Linux, el motor gráfico por software y el almacenamiento externo. Esta versión organiza los componentes y muestra qué está disponible de verdad.</p>
+<div class="grid">
+<section class="card"><div class="eyebrow">Almacenamiento objetivo</div><div class="big">100 GB</div><div class="muted">Capacidad deseada · todavía no provisionada</div><div class="bar"><i></i></div><div class="muted">0 GB confirmados como disco persistente</div></section>
+<section class="card"><div class="eyebrow">Memoria de la máquina</div><div class="big">512 MB</div><div class="muted">Límite de referencia del servicio Render Free</div><div class="bar"><i style="width:8%"></i></div><div class="muted">No se puede ampliar por código</div></section>
+<section class="card"><div class="eyebrow">Aceleración gráfica</div><div class="big">CPU</div><div class="muted">Rasterizador propio por software</div><div class="bar"><i style="width:16%"></i></div><div class="muted">No es una GPU física ni acelera juegos comerciales</div></section>
+</div>
+<div class="notice"><b>Estado honesto del proyecto:</b> el panel y los componentes web pueden ser gratuitos. Los 100 GB, la RAM adicional y una GPU real necesitan recursos externos que los ofrezcan. No se simulan como si ya estuvieran instalados.</div>
+<section class="section card"><h2>Componentes del proyecto</h2><div class="rows">
+<div class="row"><b>Panel CloudPlay 100</b><span class="status"><i class="dot ok"></i> Este panel disponible</span></div>
+<div class="row"><b>Escritorio remoto Linux</b><span>Conectar y verificar sesión</span></div>
+<div class="row"><b>Motor gráfico por software</b><span>Pruebas CPU / rasterización</span></div>
+<div class="row"><b>Disco persistente de 100 GB</b><span>Proveedor externo pendiente</span></div>
+<div class="row"><b>GPU de nube</b><span>Proveedor compatible pendiente</span></div>
+</div></section>
+<section class="section"><h2>Abrir los módulos existentes</h2><div class="actions">
+<a class="btn" href="/bridge.html">Puente remoto</a>
+<a class="btn secondary" href="/desktop.html">Estado del escritorio</a>
+<a class="btn secondary" href="/cloud-gpu.html">Laboratorio gráfico</a>
+<a class="btn secondary" href="/epic.html">Centro Epic</a>
+</div></section>
+<section class="section card"><h2>Opciones gratuitas investigadas</h2><div class="rows">
+<div class="row"><b>Render Free</b><span>Web y panel; 512 MB RAM, disco efímero, sin disco persistente.</span></div>
+<div class="row"><b>Google Cloud Free Tier</b><span>VM e2-micro y disco estándar limitado; no incluye GPU gratis.</span></div>
+<div class="row"><b>Cloudflare R2</b><span>10 GB-month gratuitos; no alcanza para 100 GB.</span></div>
+<div class="row"><b>Kaggle / Colab</b><span>GPU de notebook por sesiones y cuotas; no es un servidor de juegos permanente.</span></div>
+</div></section>
+<section class="section links"><h2>Documentación oficial</h2><p><a href="https://render.com/docs/free" target="_blank" rel="noopener">Render Free</a> · <a href="https://render.com/pricing" target="_blank" rel="noopener">Precios Render</a> · <a href="https://docs.cloud.google.com/free/docs/free-cloud-features" target="_blank" rel="noopener">Google Cloud Free Tier</a> · <a href="https://developers.cloudflare.com/r2/pricing/" target="_blank" rel="noopener">Cloudflare R2</a> · <a href="https://www.kaggle.com/docs/efficient-gpu-usage" target="_blank" rel="noopener">Kaggle GPU</a></p></section>
+<div class="footer">CloudPlay 100 · Prototipo de administración. No almacena contraseñas ni credenciales de Epic.</div>
+</main></body></html>
