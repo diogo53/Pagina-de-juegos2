@@ -79,7 +79,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <script src="/cloudplay-gpu-textures.js"></script>
 <script src="/cloudplay-gpu-geometry.js"></script>
 <script src="/cloudplay-gpu-pipeline.js"></script>
-<script src="/cloudplay-gpu-core.js"></script>
+<script src="/cloudplay-gpu-core.js"></script>\n<script src="/cloudplay-gpu-runtime.js"></script>
 <script>
 document.getElementById('download-config').addEventListener('click',()=>{
  const config={project:'CloudPlay Virtual GPU',build:'0.1',engine:'CPU software rasterizer',core:'0.8',shaders:'0.2',textures:'0.2',hardwareGpu:false,commercialGameCompatibility:false,modules:['cloudplay-gpu-core.js','cloudplay-gpu-shaders.js','cloudplay-gpu-textures.js','cloudplay-gpu-geometry.js','cloudplay-gpu-pipeline.js']};
