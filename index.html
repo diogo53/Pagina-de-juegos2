@@ -3,27 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CloudPlay</title>
+<meta name="theme-color" content="#080d19">
+<title>CloudPlay — Juegos en la nube</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#080d1b;color:#f5f7ff}header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b45} .logo{font-size:25px;font-weight:800;color:#70a7ff}main{max-width:1100px;margin:auto;padding:48px 22px}.hero{padding:42px;border:1px solid #26385e;border-radius:24px;background:linear-gradient(120deg,#142c55,#10182e)}h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px}.muted{color:#aab8d4}.notice{margin:24px 0;padding:14px 18px;border-radius:12px;background:#332b19;color:#f5d99a}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}.tools input{flex:1;min-width:190px;padding:13px;border:1px solid #334365;border-radius:12px;background:#101a30;color:white}.filters button,.game button{border:1px solid #35476c;background:#17233d;color:white;border-radius:10px;padding:10px 14px;cursor:pointer}.filters button.active{background:#2859a5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.game{padding:20px;border:1px solid #263653;border-radius:18px;background:#101a2d}.game h3{margin:0 0 8px}.game button{margin-top:12px;opacity:.65;cursor:not-allowed}footer{padding:30px;text-align:center;color:#8493b2}
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--panel2:#15233b;--line:#263958;--muted:#9aabc7;--blue:#69a7ff;--cyan:#62e0dc;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#19345d 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{color:inherit}.app{min-height:100vh}.topbar{height:76px;padding:0 clamp(18px,5vw,68px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d19cc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:850;letter-spacing:-.8px}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#6cb7ff,#6c7cff);display:grid;place-items:center;color:#071326;font-size:22px}.brand span{color:var(--blue)}.top-right{display:flex;align-items:center;gap:12px}.status-pill{font-size:12px;color:#f4d38b;background:#8b641c30;border:1px solid #a67a2e66;border-radius:99px;padding:7px 11px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#243a5c;color:#b9d5ff;font-weight:700}
+main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{min-height:270px;display:flex;align-items:center;position:relative;overflow:hidden;border:1px solid #4770a45c;border-radius:26px;padding:clamp(26px,5vw,54px);background:linear-gradient(105deg,#172f54 0%,#14233e 56%,#1a2b4b 100%);box-shadow:0 24px 70px #0003}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}.hero:before{width:340px;height:340px;right:8%;top:-150px;background:radial-gradient(circle,#6caeff50,transparent 68%)}.hero:after{width:260px;height:260px;right:0;bottom:-190px;background:#3de0d51a}.hero-copy{max-width:650px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:2.4px;color:#8dbdff;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(34px,5.3vw,58px);line-height:1.04;letter-spacing:-2px;margin:13px 0}.hero p{color:#b9c9e2;max-width:510px;margin:0 0 22px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap}.primary,.secondary{border-radius:11px;padding:11px 17px;font-weight:750;border:1px solid transparent}.primary{background:linear-gradient(120deg,#78baff,#7c91ff);color:#071326}.secondary{background:#ffffff0d;border-color:#ffffff26;color:#e8f1ff}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.server-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(110deg,#101d30,#101a2a);margin:22px 0 30px}.server-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#8b641c24;color:#f0c56c;font-size:20px}.server-copy{flex:1}.server-copy strong{display:block;font-size:14px}.server-copy small{color:var(--muted)}.server-state{font-size:12px;color:#f0c56c;border:1px solid #8b641c66;border-radius:99px;padding:6px 10px;white-space:nowrap}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:17px 0}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--line);border-radius:12px;background:#0d1728;color:var(--white);outline:none}.search input:focus{border-color:#659df0;box-shadow:0 0 0 3px #659df022}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:23px;color:#92a8c9}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{padding:9px 13px;border-radius:10px;border:1px solid transparent;background:transparent;color:#9eafca;cursor:pointer}.filter.active{background:#20385d;border-color:#3c6196;color:#d9eaff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.game{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#14223a,#0e1727);transition:transform .18s,border-color .18s}.game:hover{transform:translateY(-3px);border-color:#4b6e9c}.cover{height:132px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:55px}.cover:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff18;border-radius:50%;right:-30px;top:-95px}.cover:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff14;border-radius:50%;left:-50px;bottom:-105px}.cover span{position:relative;z-index:1;filter:drop-shadow(0 8px 12px #0007)}.c1{background:linear-gradient(130deg,#214a77,#3c6c96)}.c2{background:linear-gradient(130deg,#6b422b,#c17b3b)}.c3{background:linear-gradient(130deg,#255a4b,#77a56b)}.c4{background:linear-gradient(130deg,#432b62,#a65c87)}.c5{background:linear-gradient(130deg,#496b45,#b0a56a)}.c6{background:linear-gradient(130deg,#5b4732,#a88a54)}.game-info{padding:15px}.game-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.game h3{font-size:15px;margin:0}.tag{font-size:10px;color:#a8c8f7;background:#29446b66;border-radius:6px;padding:4px 7px;white-space:nowrap}.game p{font-size:12px;color:var(--muted);margin:7px 0 13px}.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.play{font-size:12px;font-weight:750;border:1px solid #ffffff1d;border-radius:9px;padding:8px 11px;background:#ffffff0a;color:#8f9db5;cursor:not-allowed}.favorite{border:0;background:transparent;color:#8093b3;font-size:19px;cursor:pointer;padding:4px 7px}.favorite.on{color:#ffcf73}.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.footer{margin-top:50px;padding-top:22px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#71839f;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:245px}}
+@media(max-width:560px){.topbar{height:65px}.status-pill{font-size:10px}.hero{padding:25px 22px;min-height:260px}.hero h1{letter-spacing:-1.3px}.grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:100px;font-size:42px}.game-info{padding:11px}.game h3{font-size:13px}.tag{display:none}.game p{font-size:11px}.play{padding:7px 8px;font-size:11px}.section-head{margin-top:28px}.server-card{align-items:flex-start}.server-state{font-size:10px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.cover{height:120px}}
 </style>
 </head>
 <body>
-<header><div class="logo">☁ CloudPlay</div><span class="muted">Juegos en la nube</span></header>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">☁</div>Cloud<span>Play</span></div>
+ <div class="top-right"><div class="status-pill">● Acceso anticipado</div><div class="avatar">CP</div></div>
+</header>
 <main>
-<section class="hero"><p class="muted">TU PRÓXIMA PARTIDA EMPIEZA ACÁ</p><h1>Jugá sin límites.</h1><p class="muted">Tu biblioteca de juegos, en un solo lugar.</p></section>
-<div class="notice">🚧 CloudPlay está en desarrollo. Todavía no hay servidores GPU conectados, por eso los juegos aún no se pueden iniciar.</div>
-<div class="tools"><input id="search" placeholder="Buscar un juego..." aria-label="Buscar un juego"><div class="filters"><button class="active" data-cat="Todos">Todos</button> <button data-cat="Acción">Acción</button> <button data-cat="Aventura">Aventura</button></div></div>
-<section class="grid" id="games">
-<article class="game" data-name="Fortnite" data-cat="Acción"><h3>Fortnite</h3><p class="muted">Acción · Battle Royale</p><button disabled>Próximamente</button></article>
-<article class="game" data-name="Rocket League" data-cat="Acción"><h3>Rocket League</h3><p class="muted">Acción · Deportes</p><button disabled>Próximamente</button></article>
-<article class="game" data-name="Minecraft" data-cat="Aventura"><h3>Minecraft</h3><p class="muted">Aventura · Sandbox</p><button disabled>Próximamente</button></article>
-<article class="game" data-name="The Binding of Isaac" data-cat="Acción"><h3>The Binding of Isaac</h3><p class="muted">Acción · Roguelike</p><button disabled>Próximamente</button></article>
-<article class="game" data-name="Stardew Valley" data-cat="Aventura"><h3>Stardew Valley</h3><p class="muted">Aventura · Simulación</p><button disabled>Próximamente</button></article>
-<article class="game" data-name="Age of Empires" data-cat="Acción"><h3>Age of Empires</h3><p class="muted">Estrategia</p><button disabled>Próximamente</button></article>
-</section>
-</main><footer>CloudPlay · Proyecto en desarrollo</footer>
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">Tu espacio de juego</div>
+   <h1>Tu biblioteca.<br>Un mundo de posibilidades.</h1>
+   <p>Estamos construyendo una nueva forma de jugar desde tus dispositivos. Explorá el catálogo y seguí el desarrollo de CloudPlay.</p>
+   <div class="hero-actions"><button class="primary" onclick="document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})">Explorar juegos ↓</button><button class="secondary" onclick="document.querySelector('#estado').scrollIntoView({behavior:'smooth'})">Estado del proyecto</button></div>
+  </div>
+ </section>
+ <section class="server-card" id="estado">
+  <div class="server-icon">⌁</div>
+  <div class="server-copy"><strong>Servidor de juego</strong><small>La interfaz está online. Aún falta conectar una máquina con GPU y el sistema de streaming.</small></div>
+  <div class="server-state">En desarrollo</div>
+ </section>
+ <div class="section-head" id="catalogo"><div><h2>Biblioteca de juegos</h2><p>Elegí qué te gustaría jugar cuando CloudPlay esté listo.</p></div></div>
+ <div class="toolbar">
+  <label class="search"><input id="search" type="search" placeholder="Buscar juegos..." aria-label="Buscar juegos"></label>
+  <div class="filters" role="group" aria-label="Filtrar juegos">
+   <button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Acción">Acción</button><button class="filter" data-filter="Aventura">Aventura</button><button class="filter" data-filter="Estrategia">Estrategia</button>
+  </div>
+ </div>
+ <section class="grid" id="games">
+  <article class="game" data-name="Fortnite" data-category="Acción"><div class="cover c1"><span>🪂</span></div><div class="game-info"><div class="game-title"><h3>Fortnite</h3><span class="tag">Battle Royale</span></div><p>Acción · Multijugador</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+  <article class="game" data-name="Rocket League" data-category="Acción"><div class="cover c2"><span>🚗</span></div><div class="game-info"><div class="game-title"><h3>Rocket League</h3><span class="tag">Deportes</span></div><p>Acción · Competitivo</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+  <article class="game" data-name="Minecraft" data-category="Aventura"><div class="cover c3"><span>🌳</span></div><div class="game-info"><div class="game-title"><h3>Minecraft</h3><span class="tag">Sandbox</span></div><p>Aventura · Creatividad</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+  <article class="game" data-name="The Binding of Isaac" data-category="Acción"><div class="cover c4"><span>🗝️</span></div><div class="game-info"><div class="game-title"><h3>The Binding of Isaac</h3><span class="tag">Roguelike</span></div><p>Acción · Indie</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+  <article class="game" data-name="Stardew Valley" data-category="Aventura"><div class="cover c5"><span>🌻</span></div><div class="game-info"><div class="game-title"><h3>Stardew Valley</h3><span class="tag">Simulación</span></div><p>Aventura · Relax</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+  <article class="game" data-name="Age of Empires" data-category="Estrategia"><div class="cover c6"><span>🏰</span></div><div class="game-info"><div class="game-title"><h3>Age of Empires</h3><span class="tag">RTS</span></div><p>Estrategia · Historia</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
+ </section>
+ <div class="empty" id="empty">No encontramos juegos con esa búsqueda.</div>
+ <footer class="footer"><span>☁ CloudPlay · Proyecto independiente en desarrollo</span><span>Interfaz online · Streaming todavía no disponible</span></footer>
+</main>
+</div>
 <script>
-const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.game')],filters=[...document.querySelectorAll('[data-cat]')];let cat='Todos';function update(){cards.forEach(c=>c.hidden=!(c.dataset.name.toLowerCase().includes(search.value.toLowerCase())&&(cat==='Todos'||c.dataset.cat===cat)))}search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;filters.forEach(x=>x.classList.toggle('active',x===b));update()}));
+const search=document.querySelector('#search');
+const cards=[...document.querySelectorAll('.game')];
+const filters=[...document.querySelectorAll('[data-filter]')];
+let category='Todos';
+function render(){
+ const term=search.value.trim().toLocaleLowerCase('es');
+ let visible=0;
+ cards.forEach(card=>{
+  const matchesName=card.dataset.name.toLocaleLowerCase('es').includes(term);
+  const matchesCategory=category==='Todos'||card.dataset.category===category;
+  card.hidden=!(matchesName&&matchesCategory);
+  if(!card.hidden)visible++;
+ });
+ document.querySelector('#empty').style.display=visible?'none':'block';
+}
+search.addEventListener('input',render);
+filters.forEach(button=>button.addEventListener('click',()=>{
+ category=button.dataset.filter;
+ filters.forEach(item=>item.classList.toggle('active',item===button));
+ render();
+}));
+document.querySelectorAll('.favorite').forEach(button=>button.addEventListener('click',()=>{
+ const active=button.getAttribute('aria-pressed')!=='true';
+ button.setAttribute('aria-pressed',String(active));
+ button.classList.toggle('on',active);
+ button.textContent=active?'★':'☆';
+}));
 </script>
-</body></html>
+</body>
+</html>
