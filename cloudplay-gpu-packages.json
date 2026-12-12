@@ -1,0 +1,45 @@
+{
+  "project": "CloudPlay Virtual GPU",
+  "build": "0.1",
+  "description": "Modular CPU software rasterizer prototype. Not a native GPU driver or commercial-game runtime.",
+  "runtime": "Browser JavaScript using CPU and RAM",
+  "hardwareGpu": false,
+  "commercialGameCompatibility": false,
+  "modules": [
+    {
+      "name": "core",
+      "file": "cloudplay-gpu-core.js",
+      "version": "0.8",
+      "status": "prototype"
+    },
+    {
+      "name": "shaders",
+      "file": "cloudplay-gpu-shaders.js",
+      "version": "0.2",
+      "status": "prototype"
+    },
+    {
+      "name": "textures",
+      "file": "cloudplay-gpu-textures.js",
+      "version": "0.2",
+      "status": "prototype"
+    },
+    {
+      "name": "geometry",
+      "file": "cloudplay-gpu-geometry.js",
+      "status": "existing dependency"
+    },
+    {
+      "name": "pipeline",
+      "file": "cloudplay-gpu-pipeline.js",
+      "status": "existing dependency"
+    }
+  ],
+  "next": [
+    "remote command API",
+    "server-side renderer process",
+    "framebuffer streaming",
+    "native graphics API compatibility layer",
+    "game compatibility testing"
+  ]
+}
