@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudPlay</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#080d1b;color:#f5f7ff}header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b45} .logo{font-size:25px;font-weight:800;color:#70a7ff}main{max-width:1100px;margin:auto;padding:48px 22px}.hero{padding:42px;border:1px solid #26385e;border-radius:24px;background:linear-gradient(120deg,#142c55,#10182e)}h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px}.muted{color:#aab8d4}.notice{margin:24px 0;padding:14px 18px;border-radius:12px;background:#332b19;color:#f5d99a}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}.tools input{flex:1;min-width:190px;padding:13px;border:1px solid #334365;border-radius:12px;background:#101a30;color:white}.filters button,.game button{border:1px solid #35476c;background:#17233d;color:white;border-radius:10px;padding:10px 14px;cursor:pointer}.filters button.active{background:#2859a5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.game{padding:20px;border:1px solid #263653;border-radius:18px;background:#101a2d}.game h3{margin:0 0 8px}.game button{margin-top:12px;opacity:.65;cursor:not-allowed}footer{padding:30px;text-align:center;color:#8493b2}
+</style>
+</head>
+<body>
+<header><div class="logo">☁ CloudPlay</div><span class="muted">Juegos en la nube</span></header>
+<main>
+<section class="hero"><p class="muted">TU PRÓXIMA PARTIDA EMPIEZA ACÁ</p><h1>Jugá sin límites.</h1><p class="muted">Tu biblioteca de juegos, en un solo lugar.</p></section>
+<div class="notice">🚧 CloudPlay está en desarrollo. Todavía no hay servidores GPU conectados, por eso los juegos aún no se pueden iniciar.</div>
+<div class="tools"><input id="search" placeholder="Buscar un juego..." aria-label="Buscar un juego"><div class="filters"><button class="active" data-cat="Todos">Todos</button> <button data-cat="Acción">Acción</button> <button data-cat="Aventura">Aventura</button></div></div>
+<section class="grid" id="games">
+<article class="game" data-name="Fortnite" data-cat="Acción"><h3>Fortnite</h3><p class="muted">Acción · Battle Royale</p><button disabled>Próximamente</button></article>
+<article class="game" data-name="Rocket League" data-cat="Acción"><h3>Rocket League</h3><p class="muted">Acción · Deportes</p><button disabled>Próximamente</button></article>
+<article class="game" data-name="Minecraft" data-cat="Aventura"><h3>Minecraft</h3><p class="muted">Aventura · Sandbox</p><button disabled>Próximamente</button></article>
+<article class="game" data-name="The Binding of Isaac" data-cat="Acción"><h3>The Binding of Isaac</h3><p class="muted">Acción · Roguelike</p><button disabled>Próximamente</button></article>
+<article class="game" data-name="Stardew Valley" data-cat="Aventura"><h3>Stardew Valley</h3><p class="muted">Aventura · Simulación</p><button disabled>Próximamente</button></article>
+<article class="game" data-name="Age of Empires" data-cat="Acción"><h3>Age of Empires</h3><p class="muted">Estrategia</p><button disabled>Próximamente</button></article>
+</section>
+</main><footer>CloudPlay · Proyecto en desarrollo</footer>
+<script>
+const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.game')],filters=[...document.querySelectorAll('[data-cat]')];let cat='Todos';function update(){cards.forEach(c=>c.hidden=!(c.dataset.name.toLowerCase().includes(search.value.toLowerCase())&&(cat==='Todos'||c.dataset.cat===cat)))}search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;filters.forEach(x=>x.classList.toggle('active',x===b));update()}));
+</script>
+</body></html>
