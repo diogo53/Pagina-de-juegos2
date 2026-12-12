@@ -24,7 +24,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <body>
 <header><div class="brand">☁ Cloud<span>Play</span> · Virtual GPU Lab</div><a href="/">Volver a CloudPlay</a></header>
 <main>
-<section class="hero"><div class="eyebrow">PROYECTO INDEPENDIENTE · BUILD 0.1</div><h1>Nuestra GPU virtual en la nube</h1><p>Laboratorio separado para construir el motor gráfico CloudPlay por módulos. El núcleo actual es un rasterizador por software que procesa geometría, texturas y píxeles con CPU y RAM. Esta página será la base para sumar más componentes antes de conectarlos al escritorio y a los juegos.</p></section>
+<section class="hero"><div class="eyebrow">PROYECTO INDEPENDIENTE · BUILD 0.3</div><h1>Nuestra GPU virtual en la nube</h1><p>Laboratorio separado para construir el motor gráfico CloudPlay por módulos. El núcleo actual es un rasterizador por software que procesa geometría, texturas y píxeles con CPU y RAM. Esta página será la base para sumar más componentes antes de conectarlos al escritorio y a los juegos.</p></section>
 <section class="panel">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Estado del motor</h2><span id="core-status" class="status" data-tone="warn">Preparado · detenido</span></div>
 <canvas id="core-canvas" width="640" height="360" aria-label="Vista de renderizado de la GPU virtual"></canvas>
@@ -34,11 +34,28 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <div class="stat"><small>Triángulos</small><strong id="core-triangles">0</strong></div>
 <div class="stat"><small>Cuadros renderizados</small><strong id="core-frames">0</strong></div>
 <div class="stat"><small>RAM usada por motor</small><strong id="core-memory">0 MB</strong></div>
+<div class="stat"><small>Tiles activos</small><strong id="core-tiles">0</strong></div>
 <div class="stat"><small>Vértices</small><strong id="geometry-vertices">8</strong></div>
 <div class="stat"><small>Modelos</small><strong id="geometry-meshes">1</strong></div>
 <div class="stat"><small>Memoria de texturas</small><strong id="texture-memory">0 KB</strong></div>
 <div class="stat"><small>Texturas cargadas</small><strong id="texture-count">0</strong></div>
 </div>
+</section>
+<section class="panel">
+<h2>Motor por bloques · Tile renderer 0.9</h2>
+<p class="fine">El rasterizador divide la imagen en bloques de 32 × 32 píxeles, agrupa triángulos por bloque y procesa cada bloque por separado. Esta versión sigue en un solo hilo; es una base para paralelizar más adelante.</p>
+<div class="stats"><div class="stat"><small>Organización</small><strong>32 × 32 px</strong></div><div class="stat"><small>Clasificación</small><strong>Por tiles</strong></div><div class="stat"><small>Depth buffer</small><strong>Activo</strong></div><div class="stat"><small>Hilos de CPU</small><strong>1 · actual</strong></div></div>
+</section>
+<section class="panel">
+<h2>Compatibilidad con videojuegos de PC</h2>
+<p class="fine">La ruta Linux usa Wine/Proton para compatibilidad, DXVK para traducir Direct3D 8/9/10/11 a Vulkan y vkd3d-proton para Direct3D 12. Lavapipe permite Vulkan por software en CPU, pero no promete buen rendimiento.</p>
+<div class="packages">
+<div class="pkg"><h3>Wine / Proton</h3><p>Compatibilidad para ejecutar juegos de Windows en Linux. Cada juego requiere pruebas.</p><a href="https://github.com/ValveSoftware/Proton" target="_blank" rel="noopener">Documentación de Proton</a></div>
+<div class="pkg"><h3>DXVK</h3><p>Traduce Direct3D 8–11 a Vulkan; no es un controlador ni una solución universal.</p><a href="https://github.com/doitsujin/DXVK" target="_blank" rel="noopener">Proyecto DXVK</a></div>
+<div class="pkg"><h3>Lavapipe / Mesa</h3><p>Implementación Vulkan por software. Puede permitir pruebas sin GPU dedicada, con límites de velocidad.</p><a href="https://docs.mesa3d.org/drivers/lavapipe.html" target="_blank" rel="noopener">Documentación Mesa</a></div>
+<div class="pkg"><h3>Streaming</h3><p>Sunshine/Moonlight separan el host de juegos del cliente que recibe vídeo y controles.</p><a href="https://docs.lizardbyte.dev/projects/sunshine/latest/" target="_blank" rel="noopener">Documentación Sunshine</a></div>
+</div>
+<p class="warning">La web no convierte el motor CloudPlay en un controlador Vulkan. Lavapipe es una alternativa real de software que podemos evaluar; algunos juegos pueden ser muy lentos o incompatibles, especialmente con anti-cheat.</p>
 </section>
 <section class="panel">
 <h2>Memoria de texturas</h2>
@@ -51,7 +68,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071020
 <h2>Paquetes del proyecto</h2>
 <p class="fine">Descargá los módulos fuente por separado. Son los componentes actuales del motor, no instaladores de controladores ni una GPU física.</p>
 <div class="packages">
-<div class="pkg"><h3>Núcleo rasterizador</h3><p>Transformación, clipping, búfer de profundidad y dibujo de triángulos.</p><a href="/cloudplay-gpu-core.js" download>Descargar cloudplay-gpu-core.js</a></div>
+<div class="pkg"><h3>Núcleo rasterizador</h3><p>Transformación, clipping, búfer de profundidad y rasterización por bloques.</p><a href="/cloudplay-gpu-core.js" download>Descargar cloudplay-gpu-core.js</a></div>
 <div class="pkg"><h3>Biblioteca de shaders</h3><p>Etapas de vértices e iluminación de fragmentos.</p><a href="/cloudplay-gpu-shaders.js" download>Descargar cloudplay-gpu-shaders.js</a></div>
 <div class="pkg"><h3>Memoria de texturas</h3><p>Carga, muestreo y almacenamiento de texturas en RAM.</p><a href="/cloudplay-gpu-textures.js" download>Descargar cloudplay-gpu-textures.js</a></div>
 <div class="pkg"><h3>Geometría</h3><p>Mallas y datos de vértices utilizados por el núcleo.</p><a href="/cloudplay-gpu-geometry.js" download>Descargar cloudplay-gpu-geometry.js</a></div>
