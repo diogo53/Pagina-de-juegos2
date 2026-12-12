@@ -4,7 +4,7 @@
 (() => {
   const $=id=>document.getElementById(id);
   const canvas=$("core-canvas");
-  if(!canvas||!window.CloudPlayTextures||!window.CloudPlayShaders||!window.CloudPlayGeometry)return;
+  if(!canvas||!window.CloudPlayTextures||!window.CloudPlayShaders||!window.CloudPlayGeometry||!window.CloudPlayPipeline)return;
   const ctx=canvas.getContext("2d",{alpha:false}),W=canvas.width,H=canvas.height,status=$("core-status");
   let running=false,raf=0,last=0,angle=0,framebuffer=null,depth=null,image=null,frames=0,triangles=0,fpsFrames=0,fpsStart=0;
   const set=(id,v)=>{const el=$(id);if(el)el.textContent=String(v);};
@@ -27,8 +27,8 @@
     return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   }
   function raster(a,b,c,ua,ub,uc,base,normal){
-    const minX=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x))),maxX=Math.min(W-1,Math.ceil(Math.max(a.x,b.x,c.x)));
-    const minY=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y))),maxY=Math.min(H-1,Math.ceil(Math.max(a.y,b.y,c.y)));
+    const box=window.CloudPlayPipeline.bounds(a,b,c,W,H);if(!box.visible)return;
+    const {minX,maxX,minY,maxY}=box;
     const area=edge(a,b,c.x,c.y);if(Math.abs(area)<.001)return;
     for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
       const px=x+.5,py=y+.5,w0=edge(b,c,px,py)/area,w1=edge(c,a,px,py)/area,w2=1-w0-w1;
@@ -55,8 +55,12 @@
       const ia=mesh.indices[i],ib=mesh.indices[i+1],ic=mesh.indices[i+2];
       const a=projected[ia],b=projected[ib],c=projected[ic];
       // Keep both face windings until clipping and culling are implemented.
-      if(a.z<=0.1||b.z<=0.1||c.z<=0.1)continue;
-      raster(a,b,c,uvAt(ia),uvAt(ib),uvAt(ic),colors[(i/3)%colors.length],normalOf(a.view,b.view,c.view));
+      const clipped=window.CloudPlayPipeline.clipTriangle(a,b,c,uvAt(ia),uvAt(ib),uvAt(ic));
+      for(const tri of clipped){
+        const [v0,v1,v2]=tri;
+        const normal=normalOf(v0.p.view,v1.p.view,v2.p.view);
+        raster(v0.p,v1.p,v2.p,v0.uv,v1.uv,v2.uv,colors[(i/3)%colors.length],normal);
+      }
     }
     ctx.putImageData(image,0,0);frames++;fpsFrames++;
     if(!fpsStart)fpsStart=t;
@@ -68,5 +72,5 @@
   $("core-stop").addEventListener("click",()=>{running=false;cancelAnimationFrame(raf);status.textContent="Núcleo detenido";status.dataset.tone="neutral";});
   window.addEventListener("cloudplay-texture-updated",updateMemory);
   ctx.fillStyle="#071020";ctx.fillRect(0,0,W,H);ctx.fillStyle="#9aabc7";ctx.font="16px system-ui";ctx.textAlign="center";ctx.fillText("Iniciá el núcleo para renderizar",W/2,H/2);
-  window.CloudPlayCore={updateMemory,version:"0.4"};
+  window.CloudPlayCore={updateMemory,version:"0.5",pipeline:window.CloudPlayPipeline.version};
 })();
