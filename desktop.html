@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07142f"><title>CloudPlay Desktop</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#fff}
+body{background:#06132f}
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 48%,#0877ed 0,#0647bb 25%,transparent 52%),radial-gradient(ellipse at 70% 30%,#153cc4 0,#071b58 48%,transparent 72%),linear-gradient(135deg,#02091e,#061a4d 55%,#020817)}
+.wall:before{content:"";position:absolute;width:85vw;height:85vw;max-width:1100px;max-height:1100px;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-22deg);border-radius:48% 52% 62% 38%;background:conic-gradient(from 20deg,#062c91,#0879ef,#03165b,#075de0,#06184e,#0879ef,#062c91);filter:blur(2px);box-shadow:inset 20px 25px 90px #5bc9ff66,0 0 100px #006dff55}
+.wall:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#35baff22 48%,transparent 63%),radial-gradient(ellipse at center,transparent 40%,#0008)}
+.brand{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 5px 25px #001b57}
+.logo{font-size:clamp(52px,9vw,110px);font-weight:800;letter-spacing:-5px}.logo span{color:#24bfff}.tag{font-size:clamp(14px,2.2vw,25px);color:#dbeaff}
+.icons{position:absolute;left:22px;top:20px;display:grid;gap:24px}.ico{width:82px;text-align:center;color:#f4f8ff;font-size:12px;text-shadow:0 2px 5px #000}.ico b{display:grid;place-items:center;font-size:30px;margin:auto auto 5px;width:48px;height:48px;border-radius:13px;background:#ffffff18;border:1px solid #ffffff35;backdrop-filter:blur(12px)}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:62px;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;background:#07142dc9;border-top:1px solid #ffffff35;backdrop-filter:blur(24px)}
+.start{height:44px;min-width:48px;border:0;border-radius:10px;background:#ffffff15;color:#fff;font-size:25px;cursor:pointer}.search{height:40px;width:min(310px,34vw);border-radius:22px;background:#ffffff18;border:1px solid #ffffff30;display:flex;align-items:center;padding:0 15px;color:#dceaff;font-size:14px}
+.pin{height:42px;width:42px;border:0;border-radius:10px;background:#ffffff10;color:white;font-size:22px;cursor:pointer}.clock{position:absolute;right:18px;text-align:right;font-size:12px;line-height:1.35}
+.menu{display:none;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));padding:20px;border-radius:18px;background:#101e38ed;border:1px solid #ffffff35;box-shadow:0 20px 70px #0009;backdrop-filter:blur(24px)}
+.menu.open{display:block}.menu h2{font-size:17px;margin:0 0 14px}.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app{padding:14px 8px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff0b;color:white;text-align:center;cursor:pointer}.app strong{display:block;font-size:24px;margin-bottom:5px}.app span{font-size:12px}.menufoot{display:flex;justify-content:flex-end;margin-top:16px}.launch{padding:11px 18px;border:0;border-radius:10px;background:linear-gradient(120deg,#55baff,#6e91ff);color:#07142d;font-weight:800;cursor:pointer}
+@media(max-width:540px){.icons{left:10px;top:12px;gap:14px}.ico{width:66px;font-size:10px}.ico b{width:40px;height:40px;font-size:24px}.taskbar{justify-content:flex-start}.search{width:36vw}.clock{font-size:10px;right:8px}.pin:nth-of-type(n+4){display:none}}
+</style></head>
+<body><div class="wall"></div>
+<div class="icons"><div class="ico"><b>🖥️</b>Mi PC</div><div class="ico"><b>🗑️</b>Papelera</div><div class="ico"><b>🌐</b>Navegador</div><div class="ico"><b>☁️</b>CloudPlay</div></div>
+<div class="brand"><div class="logo">Cloud<span>Play</span></div><div class="tag">Juega · Crea · Disfruta</div></div>
+<div class="menu" id="menu"><h2>Aplicaciones</h2><div class="apps">
+<button class="app" data-go="/virtual-gpu.html"><strong>🎮</strong><span>CloudPlay GPU</span></button>
+<button class="app" data-go="/monitor.html"><strong>🖥️</strong><span>Mi PC</span></button>
+<button class="app" data-go="/cloudplay-manager.html"><strong>☁️</strong><span>Cloud Manager</span></button>
+</div><div class="menufoot"><button class="launch" id="launch">Iniciar CloudPlay GPU →</button></div></div>
+<div class="taskbar"><button class="start" id="start" aria-label="Iniciar">⊞</button><div class="search">⌕ &nbsp; Buscar aquí...</div><button class="pin" data-go="/virtual-gpu.html">🎮</button><button class="pin" data-go="/monitor.html">🖥️</button><button class="pin" data-go="/cloudplay-manager.html">☁️</button><div class="clock"><span id="time"></span><br><span id="date"></span></div></div>
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('start').addEventListener('click',()=>menu.classList.toggle('open'));
+document.getElementById('launch').addEventListener('click',()=>location.href='/virtual-gpu.html?cloudplay_linux=1');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>location.href=b.dataset.go));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target.id!=='start')menu.classList.remove('open')});
+function tick(){const d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('es-AR')}tick();setInterval(tick,15000);
+</script></body></html>
