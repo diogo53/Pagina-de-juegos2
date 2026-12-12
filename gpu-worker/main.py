@@ -338,6 +338,26 @@ class Handler(BaseHTTPRequestHandler):
 
 
     def do_POST(self):
+        if self.path == "/api/epic/launch":
+            launcher = shutil.which("EpicGamesLauncher")
+            if not launcher:
+                return self.send_json(503, {"ok": False, "error": "Epic Games Launcher no está instalado en este servidor."})
+            try:
+                check = subprocess.run(["pgrep", "-x", "EpicGamesLauncher"], capture_output=True, timeout=2, check=False)
+                if check.returncode == 0:
+                    return self.send_json(200, {"ok": True, "status": "already_running", "message": "Epic ya está abierto en el escritorio."})
+                log = open("/tmp/cloudplay-epic.log", "a", encoding="utf-8")
+                subprocess.Popen(
+                    ["dbus-run-session", "--", launcher],
+                    env={**os.environ, "DISPLAY": ":0"},
+                    stdout=log, stderr=subprocess.STDOUT,
+                    start_new_session=True, close_fds=True,
+                )
+                log.close()
+                return self.send_json(202, {"ok": True, "status": "launching", "message": "Se inició Epic en el escritorio Linux."})
+            except (OSError, subprocess.SubprocessError) as exc:
+                return self.send_json(500, {"ok": False, "error": "No se pudo iniciar Epic.", "detail": str(exc)[:240]})
+
         if self.path == "/api/cloudplay/v1/agent/report":
             node = find_agent_node(self)
             if not node:
