@@ -25,9 +25,10 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:0 0 5px}.sub{color:
 <section class="screen-shell">
  <div class="screen" id="screen">
   <div class="waiting" id="waiting"><div class="monitor-icon">▣</div><h2>CloudPlay · Linux</h2><p>Panel visual conectado al servidor Linux. Los datos de abajo se actualizan desde el equipo real; todavía no es una captura del escritorio.</p><div style="margin:18px auto 0;max-width:340px;text-align:left;background:#091321;border:1px solid #294362;border-radius:10px;padding:12px;color:#9bd4ff;font:12px/1.8 ui-monospace,monospace"><div><span style="color:#62e0dc">cloudplay@linux</span>:~$ system-status</div><div id="terminalOutput">Conectando con el servidor...</div><div style="color:#62e0dc">█</div></div></div>
+  <iframe id="linuxDesktop" title="Escritorio Linux CloudPlay" src="https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&resize=scale&view_only=true&host=cloudplay-gpu-check.onrender.com&port=443&encrypt=true&path=websockify" style="width:100%;height:100%;border:0;background:#05080e;display:block" allow="clipboard-read; clipboard-write"></iframe>
   <video id="stream" autoplay playsinline controls></video>
  </div>
- <div class="screen-footer"><span><i class="pip" id="led"></i><span id="screenState">Sin transmisión conectada</span></span><span>Vista de pantalla · 16:9</span></div>
+ <div class="screen-footer"><span><i class="pip" id="led"></i><span id="screenState">Sin transmisión conectada</span></span><span>Escritorio Linux · solo visualización</span></div>
 </section>
 <div class="layout">
  <section class="panel"><h3>Conexión del equipo</h3>
@@ -42,7 +43,7 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px;margin:0 0 5px}.sub{color:
   <div class="actions"><button id="check">Comprobar servidor</button><a href="/gpu.html"><button type="button">Panel GPU</button></a></div>
  </section>
  <section class="panel"><h3>Señal de pantalla</h3>
-  <p style="color:#9aabc7;font-size:13px;margin:0">Cuando tengamos un servidor compatible, conectaremos aquí el flujo de video. Esta página ya tiene preparado el espacio de visualización, pero todavía no recibe imágenes del escritorio.</p>
+  <p style="color:#9aabc7;font-size:13px;margin:0">El monitor intenta abrir el escritorio gráfico Linux del servidor. Está configurado en modo de solo visualización para que nadie pueda controlar públicamente el equipo.</p><p style="margin:12px 0 0;font-size:13px"><a href="https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&resize=scale&view_only=true&host=cloudplay-gpu-check.onrender.com&port=443&encrypt=true&path=websockify" target="_blank" rel="noopener">Abrir escritorio Linux en otra pestaña ↗</a></p>
   <div class="note">Importante: el servidor actual de Render es un servicio Linux de detección. No es una PC Windows y todavía no transmite el escritorio ni ejecuta juegos.</div>
  </section>
 </div>
