@@ -48,6 +48,20 @@ main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{m
 .cloud-link:hover{text-decoration:underline}
 @media(max-width:560px){.cloud-options{grid-template-columns:1fr}}
 
+
+/* Constructor de PC CloudPlay */
+.pc-builder{margin:38px 0 30px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111f34,#0c1524)}
+.pc-builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.pc-part{padding:15px;border:1px solid #2b4161;border-radius:14px;background:#0c1728}
+.pc-part label{display:block;color:#c9d9f2;font-weight:700;font-size:13px;margin-bottom:8px}
+.pc-part select{width:100%;padding:10px;border-radius:9px;border:1px solid #405879;background:#14243a;color:#eef5ff}
+.pc-part small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+.pc-summary{margin-top:15px;padding:15px;border-radius:13px;background:#0a1422;border:1px solid #314968}
+.pc-summary strong{display:block;margin-bottom:6px}
+.pc-summary p{margin:0;color:#a9bad4;font-size:12px}
+.pc-warning{margin-top:12px;color:#f0ca82;font-size:12px}
+@media(max-width:560px){.pc-builder{padding:16px}.pc-builder-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -118,6 +132,20 @@ main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{m
  </section>
  <div class="empty" id="empty">No encontramos juegos con esa búsqueda.</div>
 
+
+ <section class="pc-builder" id="mi-pc">
+  <div class="controller-heading"><h2>Mi PC en la nube</h2><span class="preview-label">Constructor de componentes</span></div>
+  <p class="controller-note">Armá la configuración que queremos conseguir para CloudPlay. Las piezas elegidas son objetivos de configuración: no se instalan hasta que conectemos un proveedor que las tenga disponibles.</p>
+  <div class="pc-builder-grid">
+   <div class="pc-part"><label for="pc-cpu">Procesador (CPU)</label><select id="pc-cpu"><option value="2 OCPU ARM (base gratuita Oracle)">2 OCPU ARM — base gratuita</option><option value="4 vCPU x86">4 vCPU x86 — objetivo</option><option value="8 vCPU x86">8 vCPU x86 — objetivo</option></select><small>Oracle Always Free ofrece hasta 2 OCPU ARM en su forma gratuita.</small></div>
+   <div class="pc-part"><label for="pc-ram">Memoria RAM</label><select id="pc-ram"><option value="12 GB (base gratuita Oracle)">12 GB — base gratuita</option><option value="16 GB">16 GB — objetivo</option><option value="32 GB">32 GB — objetivo</option></select><small>La cantidad real depende de la máquina asignada.</small></div>
+   <div class="pc-part"><label for="pc-gpu">Tarjeta gráfica (GPU)</label><select id="pc-gpu"><option value="Ninguna — todavía sin GPU">Ninguna — todavía sin GPU</option><option value="NVIDIA T4 16 GB — objetivo">NVIDIA T4 16 GB — objetivo</option><option value="NVIDIA L4 24 GB — objetivo">NVIDIA L4 24 GB — objetivo</option><option value="NVIDIA A10 24 GB — objetivo">NVIDIA A10 24 GB — objetivo</option></select><small>Las GPU son modelos que podríamos buscar en un proveedor; no están incluidas en la capa gratuita de Oracle.</small></div>
+   <div class="pc-part"><label for="pc-disk">Almacenamiento</label><select id="pc-disk"><option value="50 GB">50 GB</option><option value="100 GB">100 GB</option><option value="200 GB">200 GB</option></select><small>El almacenamiento real también depende del plan y sus límites.</small></div>
+  </div>
+  <div class="pc-summary" aria-live="polite"><strong>Configuración deseada</strong><p id="pc-summary-text">2 OCPU ARM · 12 GB RAM · Sin GPU · 50 GB</p></div>
+  <div class="pc-warning">Estado: configuración guardada en esta página como diseño. Todavía no es una PC encendida ni tiene componentes asignados.</div>
+ </section>
+
  <section class="controller-section" id="controles">
   <div class="controller-heading"><h2>Controles táctiles</h2><span class="preview-label">Vista previa interactiva</span></div>
   <p class="controller-note">Probá los joysticks desde tu celular. Estos controles se conectarán al juego cuando esté listo el sistema de streaming.</p>
@@ -164,6 +192,14 @@ document.querySelectorAll('.favorite').forEach(button=>button.addEventListener('
  button.classList.toggle('on',active);
  button.textContent=active?'★':'☆';
 }));
+
+
+/* Constructor visual: muestra la configuración deseada, no aprovisiona hardware */
+const pcFields=['pc-cpu','pc-ram','pc-gpu','pc-disk'].map(id=>document.getElementById(id));
+const pcSummary=document.getElementById('pc-summary-text');
+function updatePcSummary(){pcSummary.textContent=pcFields.map(field=>field.value).join(' · ');}
+pcFields.forEach(field=>field.addEventListener('change',updatePcSummary));
+updatePcSummary();
 
 /* Joysticks virtuales: emiten eventos cloudplay:input para la futura conexión al streaming */
 const controllerReadout=document.querySelector('#controllerReadout');
