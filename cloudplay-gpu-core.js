@@ -18,7 +18,7 @@
     depth=new Float32Array(W*H);
     image=new ImageData(framebuffer,W,H);
     vram={color:framebuffer.byteLength,depth:depth.byteLength};
-    set("core-memory",((vram.color+vram.depth)/1048576).toFixed(2)+" MB");
+    set("core-memory",((vram.color+vram.depth)/1048576).toFixed(2)+" MB");\n    set("core-shader",window.CloudPlayShaders.version);
   }
   const vertices=[
     [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
@@ -35,16 +35,16 @@
     [35,130,210],[75,175,235],[45,165,190],[80,205,220]
   ];
   function transform(v,a){
-    const [x,y,z]=v, c=Math.cos(a),s=Math.sin(a);
-    const x1=x*c-z*s,z1=x*s+z*c;
-    const y2=y*Math.cos(a*.73)-z1*Math.sin(a*.73);
-    const z2=y*Math.sin(a*.73)+z1*Math.cos(a*.73)+4.2;
-    const f=310/z2;
-    return [W/2+x1*f,H/2-y2*f,z2];
+    const out=window.CloudPlayShaders.vertex(v,a);
+    return [out.screen[0],out.screen[1],out.depth];
+  }
+  function faceNormal(a,b,c){
+    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   }
   function edge(a,b,x,y){return (x-a[0])*(b[1]-a[1])-(y-a[1])*(b[0]-a[0]);}
   // Raster stage: barycentric coverage + per-pixel depth test.
-  function rasterTriangle(a,b,c,color){
+  function rasterTriangle(a,b,c,color,normal){
     const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));
     const maxX=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0])));
     const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));
@@ -57,7 +57,9 @@
       const z=w0*a[2]+w1*b[2]+w2*c[2],idx=y*W+x;
       if(z>=depth[idx])continue;
       depth[idx]=z;
-      const p=idx*4;framebuffer[p]=color[0];framebuffer[p+1]=color[1];framebuffer[p+2]=color[2];framebuffer[p+3]=255;
+      const uv=[(x+.5)/W,(y+.5)/H];
+      const shaded=window.CloudPlayShaders.fragment({base:color,uv,normal,depth:z});
+      const p=idx*4;framebuffer[p]=shaded[0];framebuffer[p+1]=shaded[1];framebuffer[p+2]=shaded[2];framebuffer[p+3]=shaded[3];
     }
     stats.triangles++;
   }
@@ -70,7 +72,7 @@
       const f=faces[i],a=projected[f[0]],b=projected[f[1]],c=projected[f[2]];
       // Back-face culling: only front-facing triangles enter the rasterizer.
       if(edge(a,b,c[0],c[1])<0)continue;
-      rasterTriangle(a,b,c,colors[i]);
+      const sourceFace=faces[i];\n      const normal=faceNormal(vertices[sourceFace[0]],vertices[sourceFace[1]],vertices[sourceFace[2]]);\n      rasterTriangle(a,b,c,colors[i],normal);
     }
     ctx.putImageData(image,0,0);
     stats.frames++;set("core-triangles",stats.triangles);set("core-frames",stats.frames);
