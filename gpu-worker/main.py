@@ -346,15 +346,41 @@ class Handler(BaseHTTPRequestHandler):
                 check = subprocess.run(["pgrep", "-x", "EpicGamesLauncher"], capture_output=True, timeout=2, check=False)
                 if check.returncode == 0:
                     return self.send_json(200, {"ok": True, "status": "already_running", "message": "Epic ya está abierto en el escritorio."})
-                log = open("/tmp/cloudplay-epic.log", "a", encoding="utf-8")
-                subprocess.Popen(
-                    ["dbus-run-session", "--", launcher],
-                    env={**os.environ, "DISPLAY": ":0"},
-                    stdout=log, stderr=subprocess.STDOUT,
-                    start_new_session=True, close_fds=True,
-                )
-                log.close()
-                return self.send_json(202, {"ok": True, "status": "launching", "message": "Se inició Epic en el escritorio Linux."})
+                with open("/tmp/cloudplay-epic.log", "a", encoding="utf-8") as log:
+                    log.write("\\n--- CloudPlay: nuevo intento de inicio de Epic ---\\n")
+                    log.flush()
+                    process = subprocess.Popen(
+                        ["dbus-run-session", "--", launcher],
+                        env={
+                            **os.environ,
+                            "DISPLAY": ":0",
+                            "LIBGL_ALWAYS_SOFTWARE": "1",
+                            "QTWEBENGINE_DISABLE_SANDBOX": "1",
+                            "QTWEBENGINE_CHROMIUM_FLAGS": "--no-sandbox",
+                        },
+                        stdout=log, stderr=subprocess.STDOUT,
+                        start_new_session=True, close_fds=True,
+                    )
+                import time
+                time.sleep(4)
+                if process.poll() is not None:
+                    try:
+                        with open("/tmp/cloudplay-epic.log", "r", encoding="utf-8", errors="replace") as log:
+                            details = log.read()[-1800:]
+                    except OSError:
+                        details = "El proceso de Epic terminó sin dejar un registro."
+                    print("CloudPlay Epic launch failed:", details[-800:], flush=True)
+                    return self.send_json(500, {
+                        "ok": False,
+                        "error": "Epic se cerró al intentar abrirse.",
+                        "detail": details[-1200:],
+                    })
+                print("CloudPlay Epic process started; pid=" + str(process.pid), flush=True)
+                return self.send_json(202, {
+                    "ok": True, "status": "launching",
+                    "message": "Epic sigue ejecutándose en el escritorio Linux.",
+                    "pid": process.pid,
+                })
             except (OSError, subprocess.SubprocessError) as exc:
                 return self.send_json(500, {"ok": False, "error": "No se pudo iniciar Epic.", "detail": str(exc)[:240]})
 
