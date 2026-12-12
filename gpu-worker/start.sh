@@ -37,19 +37,13 @@ chmod +x /root/Desktop/CloudPlay-GPU.desktop
 # Keep DISPLAY set inside the private D-Bus session so XFCE attaches to Xvfb :0.
 dbus-run-session -- sh -c 'export DISPLAY=:0; exec xfce4-session' &
 
-PORT="$PORT" envsubst '$PORT' < /app/nginx.conf.template > /etc/nginx/sites-available/default
-if [ -n "${VNC_PASSWORD:-}" ] && [ -n "${CLOUDPLAY_ACCESS_USER:-}" ] && [ -n "${CLOUDPLAY_ACCESS_PASSWORD:-}" ]; then
-  x11vnc -storepasswd "$VNC_PASSWORD" /tmp/cloudplay-vnc.pass >/dev/null
-  chmod 600 /tmp/cloudplay-vnc.pass
-  htpasswd -bcB /etc/nginx/.htpasswd "$CLOUDPLAY_ACCESS_USER" "$CLOUDPLAY_ACCESS_PASSWORD" >/dev/null
-  chown root:www-data /etc/nginx/.htpasswd
-  chmod 640 /etc/nginx/.htpasswd
-  sed -i 's|server_name _;|server_name _; auth_basic "CloudPlay"; auth_basic_user_file /etc/nginx/.htpasswd;|' /etc/nginx/sites-available/default
-  x11vnc -display :0 -auth /dev/null -forever -shared -rfbauth /tmp/cloudplay-vnc.pass -rfbport 5900 -quiet &
-else
-  echo "Faltan CLOUDPLAY_ACCESS_USER, CLOUDPLAY_ACCESS_PASSWORD o VNC_PASSWORD: escritorio en modo solo lectura."
-  x11vnc -display :0 -auth /dev/null -forever -shared -viewonly -nopw -rfbport 5900 -quiet &
+if [ -z "${CLOUDPLAY_ACCESS_TOKEN:-}" ]; then
+  echo "Falta CLOUDPLAY_ACCESS_TOKEN: no se inicia el escritorio remoto sin acceso privado."
+  exit 1
 fi
+PORT="$PORT" CLOUDPLAY_ACCESS_TOKEN="$CLOUDPLAY_ACCESS_TOKEN" envsubst '$PORT $CLOUDPLAY_ACCESS_TOKEN' < /app/nginx.conf.template > /etc/nginx/sites-available/default
+# El enlace privado actúa como llave de acceso; no se solicita Basic Auth ni contraseña VNC.
+x11vnc -display :0 -auth /dev/null -forever -shared -nopw -rfbport 5900 -quiet &
 websockify 6080 127.0.0.1:5900 &
 PORT=8081 python3 /app/main.py &
 nginx -g 'daemon off;' &
