@@ -140,4 +140,67 @@
   });
   setInfo("gpu-adapter", "Todavía no se inició");
   setInfo("gpu-limits", "—");
+
+  // CloudPlay Arcade: juego 2D jugable, con controles táctiles y teclado.
+  (() => {
+    const canvas = document.getElementById("game-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("game-score");
+    const bestEl = document.getElementById("game-best");
+    const fpsEl = document.getElementById("game-fps");
+    const keys = new Set();
+    let player, stars, orbs, score, running=false, paused=false, last=0, fpsFrames=0, fpsTime=0, fps=0, best=0, lastSpawn=0;
+    try { best = Number(localStorage.getItem("cloudplay_arcade_best") || 0); } catch (_) {}
+    bestEl.textContent = best;
+    const W=960,H=540;
+    function reset() {
+      player={x:W/2,y:H-78,r:17,speed:300,shield:1};
+      stars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,z:0.5+Math.random()*2}));
+      orbs=[];score=0;lastSpawn=0;scoreEl.textContent="0";running=true;paused=false;last=0;
+    }
+    function spawn() {
+      const r=12+Math.random()*15;
+      orbs.push({x:35+Math.random()*(W-70),y:-r,r,v:90+Math.random()*100,phase:Math.random()*6.28});
+    }
+    function draw() {
+      const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#07152b");g.addColorStop(1,"#101b35");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#d7eaff";
+      for(const s of stars){ctx.globalAlpha=.35+s.z*.25;ctx.fillRect(s.x,s.y,1.5*s.z,1.5*s.z);}ctx.globalAlpha=1;
+      for(const o of orbs){ctx.save();ctx.shadowBlur=20;ctx.shadowColor="#61c7ff";ctx.fillStyle="#70d8ff";ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#e5f8ff";ctx.lineWidth=2;ctx.stroke();ctx.restore();}
+      if(player){ctx.save();ctx.translate(player.x,player.y);ctx.shadowBlur=22;ctx.shadowColor="#72baff";ctx.fillStyle="#8bc8ff";ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(18,17);ctx.lineTo(0,10);ctx.lineTo(-18,17);ctx.closePath();ctx.fill();ctx.strokeStyle="#e8f6ff";ctx.stroke();ctx.restore();}
+      if(!running||paused){ctx.fillStyle="rgba(3,8,20,.55)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="bold 34px system-ui";ctx.fillText(paused?"PAUSADO": "CLOUDPLAY ARCADE",W/2,H/2-8);ctx.font="18px system-ui";ctx.fillStyle="#b9d6ff";ctx.fillText(paused?"Tocá continuar para seguir":"Evitá los orbes y sumá puntos",W/2,H/2+30);}
+    }
+    function tick(t) {
+      requestAnimationFrame(tick);
+      if(!running||paused){draw();return;}
+      if(!last)last=t;const dt=Math.min((t-last)/1000,.04);last=t;
+      fpsFrames++;fpsTime+=dt;if(fpsTime>=.5){fps=Math.round(fpsFrames/fpsTime);fpsFrames=0;fpsTime=0;fpsEl.textContent=fps;}
+      const dx=(keys.has("ArrowRight")||keys.has("KeyD")?1:0)-(keys.has("ArrowLeft")||keys.has("KeyA")?1:0);
+      const dy=(keys.has("ArrowDown")||keys.has("KeyS")?1:0)-(keys.has("ArrowUp")||keys.has("KeyW")?1:0);
+      const boost=keys.has("Space")?1.65:1;
+      player.x=Math.max(22,Math.min(W-22,player.x+dx*player.speed*boost*dt));
+      player.y=Math.max(28,Math.min(H-28,player.y+dy*player.speed*boost*dt));
+      lastSpawn+=dt;if(lastSpawn>Math.max(.28,1.05-score/500)){spawn();lastSpawn=0;}
+      for(const o of orbs){o.y+=o.v*dt;o.x+=Math.sin(t/500+o.phase)*22*dt;}
+      orbs=orbs.filter(o=>o.y<H+40);
+      for(const o of orbs){if(Math.hypot(o.x-player.x,o.y-player.y)<o.r+13){running=false;best=Math.max(best,score);bestEl.textContent=best;try{localStorage.setItem("cloudplay_arcade_best",String(best));}catch(_){}break;}}
+      score+=Math.round(dt*10);scoreEl.textContent=score;
+      for(const s of stars){s.y+=35*s.z*dt;if(s.y>H){s.y=0;s.x=Math.random()*W;}}
+      draw();
+    }
+    document.getElementById("game-start").addEventListener("click",reset);
+    document.getElementById("game-pause").addEventListener("click",()=>{if(running)paused=!paused;else if(player){paused=false;running=true;last=0;}});
+    document.getElementById("game-fullscreen").addEventListener("click",async()=>{try{if(canvas.requestFullscreen)await canvas.requestFullscreen();}catch(_){}});
+    window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();keys.add(e.code);});
+    window.addEventListener("keyup",e=>keys.delete(e.code));
+    window.addEventListener("blur",()=>keys.clear());
+    document.querySelectorAll("#touch-controls [data-key]").forEach(b=>{
+      const k=b.dataset.key;
+      b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture?.(e.pointerId);});
+      for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys.delete(k));
+    });
+    draw();requestAnimationFrame(tick);
+  })();
+
 })();
