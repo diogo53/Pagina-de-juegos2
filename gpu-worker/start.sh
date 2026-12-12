@@ -5,17 +5,17 @@ export DISPLAY=:0
 Xvfb :0 -screen 0 1280x720x24 -ac +extension GLX +render -noreset &
 sleep 2
 mkdir -p /root/Desktop /usr/share/applications
-cat > /usr/share/applications/heroic.desktop <<'EOF'
+cat > /usr/share/applications/epic-games-launcher.desktop <<'EOF'
 [Desktop Entry]
-Name=Epic Games (Heroic)
-Comment=Iniciar sesión y abrir juegos de Epic Games
-Exec=heroic --no-sandbox --disable-gpu
-Icon=heroic
+Name=Epic Games Launcher (Oficial)
+Comment=Epic Games Launcher Preview para Linux
+Exec=EpicGamesLauncher
+Icon=epic-games-launcher
 Terminal=false
 Type=Application
 Categories=Game;
 EOF
-cp /usr/share/applications/heroic.desktop /root/Desktop/Epic-Games.desktop
+cp /usr/share/applications/epic-games-launcher.desktop /root/Desktop/Epic-Games.desktop
 chmod +x /root/Desktop/Epic-Games.desktop
 dbus-run-session -- startxfce4 &
 
@@ -36,8 +36,6 @@ PORT=8081 python3 /app/main.py &
 nginx -g 'daemon off;' &
 sleep 3
 google-chrome-stable --no-sandbox --disable-dev-shm-usage --disable-background-networking --disable-default-apps --disable-extensions --disable-sync --disable-translate --no-first-run --no-default-browser-check --disable-session-crashed-bubble --renderer-process-limit=2 --js-flags="--max-old-space-size=192" --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --kiosk "https://cloudplay-tpxp.onrender.com/desktop.html" >> /tmp/cloudplay-chrome.log 2>&1 &
-if [ -n "${VNC_PASSWORD:-}" ] && [ -n "${CLOUDPLAY_ACCESS_USER:-}" ] && [ -n "${CLOUDPLAY_ACCESS_PASSWORD:-}" ]; then
-  sleep 8
-  heroic --no-sandbox --disable-gpu >> /tmp/cloudplay-heroic.log 2>&1 &
-fi
+sleep 8
+dbus-run-session -- EpicGamesLauncher >> /tmp/cloudplay-epic.log 2>&1 &
 wait
