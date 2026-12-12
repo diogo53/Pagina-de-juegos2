@@ -14,6 +14,26 @@ main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{m
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:245px}}
 @media(max-width:560px){.topbar{height:65px}.status-pill{font-size:10px}.hero{padding:25px 22px;min-height:260px}.hero h1{letter-spacing:-1.3px}.grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:100px;font-size:42px}.game-info{padding:11px}.game h3{font-size:13px}.tag{display:none}.game p{font-size:11px}.play{padding:7px 8px;font-size:11px}.section-head{margin-top:28px}.server-card{align-items:flex-start}.server-state{font-size:10px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.cover{height:120px}}
+
+/* Controles táctiles CloudPlay */
+.controller-section{margin-top:38px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111e32,#0c1524)}
+.controller-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
+.controller-heading h2{margin:0;font-size:20px}
+.controller-note{color:var(--muted);font-size:12px;margin:0 0 18px}
+.preview-label{font-size:11px;color:#9fc4ff;border:1px solid #426494;border-radius:99px;padding:5px 9px}
+.touch-deck{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:190px;padding:12px 4px}
+.stick-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.stick{width:116px;height:116px;border:1px solid #53739c;border-radius:50%;background:radial-gradient(circle,#1e3555,#101c30);display:grid;place-items:center;position:relative;touch-action:none;user-select:none;box-shadow:inset 0 0 22px #0008}
+.stick:before{content:"";position:absolute;width:72%;height:72%;border:1px dashed #6c8db7;border-radius:50%;opacity:.55}
+.stick-knob{width:45px;height:45px;border-radius:50%;background:linear-gradient(145deg,#8dc7ff,#526fca);border:2px solid #c2e2ff;box-shadow:0 5px 16px #0008;position:relative;z-index:1;pointer-events:none}
+.stick-label{font-size:11px;color:#a9bad4}
+.deck-center{font-size:11px;color:#6f83a3;text-align:center;max-width:95px}
+.action-pad{display:grid;grid-template-columns:repeat(2,52px);gap:10px;justify-content:center;align-items:center}
+.action-btn{width:52px;height:52px;border-radius:50%;border:1px solid #6a88b5;background:linear-gradient(145deg,#263f65,#142640);color:#e5f1ff;font-size:12px;font-weight:800;touch-action:none;user-select:none;box-shadow:0 5px 12px #0005}
+.action-btn:active,.action-btn.pressed{background:linear-gradient(145deg,#5b8bd2,#344f8a);transform:scale(.95)}
+.controller-readout{font-size:11px;color:#8196b7;text-align:center;margin-top:12px;min-height:17px}
+@media(max-width:520px){.controller-section{padding:16px 12px}.touch-deck{gap:5px;grid-template-columns:1fr 62px 1fr}.stick{width:94px;height:94px}.stick-knob{width:38px;height:38px}.action-pad{grid-template-columns:repeat(2,44px);gap:7px}.action-btn{width:44px;height:44px;font-size:10px}.deck-center{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -52,6 +72,22 @@ main{max-width:1240px;margin:auto;padding:36px clamp(18px,5vw,68px) 70px}.hero{m
   <article class="game" data-name="Age of Empires" data-category="Estrategia"><div class="cover c6"><span>🏰</span></div><div class="game-info"><div class="game-title"><h3>Age of Empires</h3><span class="tag">RTS</span></div><p>Estrategia · Historia</p><div class="game-bottom"><button class="play" disabled>Próximamente</button><button class="favorite" aria-label="Marcar favorito" aria-pressed="false">☆</button></div></div></article>
  </section>
  <div class="empty" id="empty">No encontramos juegos con esa búsqueda.</div>
+
+ <section class="controller-section" id="controles">
+  <div class="controller-heading"><h2>Controles táctiles</h2><span class="preview-label">Vista previa interactiva</span></div>
+  <p class="controller-note">Probá los joysticks desde tu celular. Estos controles se conectarán al juego cuando esté listo el sistema de streaming.</p>
+  <div class="touch-deck">
+   <div class="stick-wrap"><div class="stick" data-stick="move" aria-label="Joystick de movimiento"><div class="stick-knob"></div></div><span class="stick-label">MOVIMIENTO</span></div>
+   <div class="deck-center">CONTROLES<br> CLOUDPLAY</div>
+   <div class="stick-wrap"><div class="stick" data-stick="camera" aria-label="Joystick de cámara"><div class="stick-knob"></div></div><span class="stick-label">CÁMARA</span></div>
+  </div>
+  <div class="action-pad" aria-label="Botones de acción" style="max-width:150px;margin:0 auto">
+   <button class="action-btn" data-action="jump">SALTO</button><button class="action-btn" data-action="shoot">DISPARO</button>
+   <button class="action-btn" data-action="run">CORRER</button><button class="action-btn" data-action="action">ACCIÓN</button>
+  </div>
+  <div class="controller-readout" id="controllerReadout" aria-live="polite">Tocá y mové los joysticks para probarlos.</div>
+ </section>
+
  <footer class="footer"><span>☁ CloudPlay · Proyecto independiente en desarrollo</span><span>Interfaz online · Streaming todavía no disponible</span></footer>
 </main>
 </div>
@@ -83,6 +119,46 @@ document.querySelectorAll('.favorite').forEach(button=>button.addEventListener('
  button.classList.toggle('on',active);
  button.textContent=active?'★':'☆';
 }));
+
+/* Joysticks virtuales: emiten eventos cloudplay:input para la futura conexión al streaming */
+const controllerReadout=document.querySelector('#controllerReadout');
+const virtualState={move:{x:0,y:0},camera:{x:0,y:0},buttons:{}};
+function sendVirtualInput(){window.dispatchEvent(new CustomEvent('cloudplay:input',{detail:JSON.parse(JSON.stringify(virtualState))}));}
+document.querySelectorAll('[data-stick]').forEach(stick=>{
+ const type=stick.dataset.stick,knob=stick.querySelector('.stick-knob');
+ let pointer=null;
+ function moveStick(event){
+  if(pointer!==event.pointerId)return;
+  const rect=stick.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  const max=rect.width*.31,dx=event.clientX-cx,dy=event.clientY-cy,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;
+  const x=dx*scale,y=dy*scale;
+  knob.style.transform='translate('+x+'px,'+y+'px)';
+  virtualState[type]={x:Math.round(x/max*100)/100,y:Math.round(-y/max*100)/100};
+  controllerReadout.textContent=(type==='move'?'Movimiento':'Cámara')+' · X: '+virtualState[type].x+' · Y: '+virtualState[type].y;
+  sendVirtualInput();
+ }
+ function release(event){
+  if(pointer!==event.pointerId)return;
+  pointer=null;knob.style.transform='translate(0,0)';virtualState[type]={x:0,y:0};sendVirtualInput();
+  controllerReadout.textContent='Joystick listo. Probá otro control.';
+ }
+ stick.addEventListener('pointerdown',event=>{pointer=event.pointerId;stick.setPointerCapture(pointer);moveStick(event);});
+ stick.addEventListener('pointermove',moveStick);
+ stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
+});
+document.querySelectorAll('[data-action]').forEach(button=>{
+ const action=button.dataset.action;
+ const setPressed=(pressed)=>{
+  virtualState.buttons[action]=pressed;button.classList.toggle('pressed',pressed);
+  controllerReadout.textContent=action.toUpperCase()+(pressed?' · presionado':' · liberado');
+  sendVirtualInput();
+ };
+ button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);setPressed(true);});
+ button.addEventListener('pointerup',()=>setPressed(false));
+ button.addEventListener('pointercancel',()=>setPressed(false));
+ button.addEventListener('lostpointercapture',()=>setPressed(false));
+});
+
 </script>
 </body>
 </html>
