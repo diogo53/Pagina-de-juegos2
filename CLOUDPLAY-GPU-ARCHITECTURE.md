@@ -45,6 +45,16 @@ Cliente Android / navegador
 3. **Lavapipe:** Mesa mantiene un driver Vulkan software que se apoya en LLVMpipe. Es una ruta realista para ofrecer Vulkan en Linux sin GPU dedicada, aunque el rendimiento depende de la CPU y no garantiza compatibilidad/performance de juegos.
 4. **Command buffers:** las APIs gráficas modernas agrupan comandos y recursos antes de enviarlos. CloudPlay Runtime empieza con una cola propia pequeña; no declara compatibilidad Vulkan.
 
+## Renderizador por tiles 0.9
+El núcleo agrupa triángulos en tiles de 32×32 píxeles y procesa cada bloque por separado. La versión web sigue en un solo hilo; aún no usa Web Workers ni LLVM/JIT.
+
+## Camino de compatibilidad para videojuegos
+- Wine/Proton: compatibilidad para ejecutar juegos Windows en Linux.
+- DXVK: traduce Direct3D 8/9/10/11 a Vulkan; Direct3D 12 usa vkd3d-proton.
+- Mesa Lavapipe: Vulkan por software en CPU; permite compatibilidad de API, no rendimiento equivalente a una GPU dedicada.
+- Sunshine/Moonlight: streaming; requiere un host que renderice y codifique vídeo.
+- Anti-cheat: compatibilidad depende de cada juego y proveedor.
+
 ## Próximas etapas
 - [x] Rasterizador software inicial.
 - [x] Geometría indexada y texturas.
@@ -65,3 +75,12 @@ Software GPU no crea capacidad de cómputo gratis. El trabajo se ejecuta en CPU;
 - LLVMpipe official docs: https://docs.mesa3d.org/drivers/llvmpipe.html
 - Mesa source tree / Gallium / Lavapipe: https://docs.mesa3d.org/sourcetree.html
 - Vulkan command submission background: https://docs.mesa3d.org/drivers/radv.html
+
+
+## Fuentes técnicas consultadas
+- LLVMpipe: https://docs.mesa3d.org/drivers/llvmpipe.html
+- Mesa drivers: https://docs.mesa3d.org/systems.html
+- Lavapipe: https://docs.mesa3d.org/drivers/lavapipe.html
+- DXVK: https://github.com/doitsujin/DXVK
+- Proton: https://github.com/ValveSoftware/Proton
+- Sunshine: https://docs.lizardbyte.dev/projects/sunshine/latest/
