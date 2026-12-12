@@ -66,6 +66,16 @@ button.primary{background:linear-gradient(120deg,#7bbcff,#8d9aff);color:#071426;
    buttons.forEach(b=>b.disabled=!key);
  }
  document.getElementById('refresh').addEventListener('click',check);
- check();setInterval(check,15000);
+ // Mantiene el servicio despierto mientras el puente está abierto y visible.
+ // Render duerme los servicios Free tras 15 min sin tráfico entrante.
+ async function warmup(){
+   if(!key || document.visibilityState!=='visible')return;
+   try{await fetch(api+'/health',{cache:'no-store',keepalive:true});}catch(_){}
+ }
+ check();
+ warmup();
+ setInterval(check,15000);
+ setInterval(warmup,10*60*1000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){warmup();check();}});
 })();
 </script></body></html>
