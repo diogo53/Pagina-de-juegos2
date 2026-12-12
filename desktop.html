@@ -1,4 +1,31 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>CloudPlay — Mi PC</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 75% 10%,#1c4a7d,transparent 45%),linear-gradient(145deg,#071426,#0b1d35);color:#f4f7ff;font:16px/1.5 system-ui,Segoe UI,sans-serif}main{width:min(520px,100%);padding:30px;border:1px solid #42618a;border-radius:22px;background:#101f34ef;box-shadow:0 24px 80px #0008;text-align:center}.logo{font-size:36px;font-weight:850;letter-spacing:-1.8px}.logo span{color:#68baff}.pc{font-size:62px;margin:20px 0 4px}h1{font-size:25px;margin:8px 0}p{color:#aebed5;font-size:14px;margin:8px 0 22px}a{display:block;padding:14px 18px;border-radius:12px;background:linear-gradient(120deg,#79bdff,#8997ff);color:#071426;font-weight:800;text-decoration:none}small{display:block;color:#8499b7;font-size:11px;margin-top:16px}</style></head>
-<body><main><div class="logo">Cloud<span>Play</span></div><div class="pc">🖥️</div><h1>Tu PC en la nube</h1><p>Entrá al escritorio Linux remoto y usá las aplicaciones instaladas.</p><a href="https://cloudplay-gpu-check.onrender.com/vnc.html?autoconnect=true&resize=remote" rel="noopener">Entrar a mi PC</a><small>La sesión puede solicitar las credenciales de acceso.</small></main></body></html>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at 75% 5%,#1c4a7d,transparent 45%),linear-gradient(145deg,#071426,#0b1d35);color:#f4f7ff;font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{width:min(760px,100%);margin:5vh auto;padding:24px;border:1px solid #42618a;border-radius:22px;background:#101f34ef;box-shadow:0 24px 80px #0008}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:30px;font-weight:850;letter-spacing:-1.5px}.logo span{color:#68baff}
+h1{font-size:25px;margin:24px 0 5px}.muted{color:#aebed5;font-size:14px}.screen{margin:20px 0;padding:18px;border:1px solid #355578;border-radius:16px;background:linear-gradient(145deg,#132b46,#0c1b2e)}
+.monitor{height:190px;border:8px solid #263d59;border-radius:12px;background:linear-gradient(145deg,#142c47,#071426);display:grid;place-items:center;font-size:54px;position:relative}.monitor:after{content:"";position:absolute;width:34%;height:9px;background:#263d59;bottom:-23px;border-radius:0 0 8px 8px}.monitor:before{content:"";position:absolute;width:48%;height:7px;background:#263d59;bottom:-30px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.item{padding:12px;border:1px solid #344d6b;border-radius:10px;background:#0d1b2c}.item strong{display:block;font-size:13px}.item small{color:#aebed5}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d5a94a;margin-right:8px}
+a,button{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,#79bdff,#8997ff);color:#071426;font-weight:800;text-decoration:none;cursor:pointer}.secondary{background:#263d59;color:#f4f7ff;border:1px solid #49698d}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{margin-top:16px;padding:13px;border:1px solid #66532e;border-radius:10px;background:#332a19;color:#f4dfb7;font-size:13px}
+@media(max-width:560px){main{margin:0;padding:18px;border-radius:0;min-height:100vh}.grid{grid-template-columns:1fr}.monitor{height:150px}}
+</style></head>
+<body><main>
+<header><div class="logo">Cloud<span>Play</span></div><span class="muted">PC remota · Linux</span></header>
+<h1>Tu PC en la nube</h1><div class="muted">Diagnóstico en vivo del escritorio remoto y sus servicios.</div>
+<section class="screen"><div class="monitor">🖥️</div><div style="text-align:center;margin-top:35px"><strong id="overall"><span class="dot"></span>Comprobando escritorio…</strong><div class="muted" id="summary">Conectando con CloudPlay Graphics Manager.</div></div></section>
+<div class="grid">
+ <div class="item"><strong id="display">Pantalla virtual: comprobando</strong><small>Xvfb / DISPLAY</small></div>
+ <div class="item"><strong id="desktop">Escritorio Linux: comprobando</strong><small>Sesión XFCE</small></div>
+ <div class="item"><strong id="vnc">Servidor VNC: comprobando</strong><small>Captura del escritorio</small></div>
+ <div class="item"><strong id="websocket">Conexión web: comprobando</strong><small>WebSocket / websockify</small></div>
+</div>
+<div class="actions"><a href="/epic.html">Abrir Epic Games</a><button class="secondary" id="refresh">Actualizar estado</button></div>
+<div class="notice">El acceso visual remoto sigue protegido por una llave privada. Esta página comprueba el servidor, pero no expone esa llave ni elimina la protección.</div>
+</main>
+<script>
+(()=>{const api='https://cloudplay-gpu-check.onrender.com';const keys={display:'display',desktop:'desktop',vnc:'vnc',websocket:'websocket'};
+function set(id,ok){const el=document.getElementById(id);el.textContent=(ok?'✓ ':'• ')+el.textContent.split(':')[0]+': '+(ok?'activo':'no detectado');el.style.color=ok?'#64dfa8':'#f1bd69'}
+async function refresh(){const overall=document.getElementById('overall'),summary=document.getElementById('summary');overall.textContent='Comprobando escritorio…';try{const r=await fetch(api+'/api/desktop/status',{cache:'no-store'});const d=await r.json();if(!r.ok||!d.desktop)throw Error('Diagnóstico no disponible');for(const [k,id] of Object.entries(keys)){const labels={display:'Pantalla virtual',desktop:'Escritorio Linux',vnc:'Servidor VNC',websocket:'Conexión web'};document.getElementById(id).textContent=labels[k]+': '+(d.desktop[k]?'activo':'no detectado');document.getElementById(id).style.color=d.desktop[k]?'#64dfa8':'#f1bd69'}overall.innerHTML='<span class="dot" style="background:'+(d.ready?'#39c98a':'#d5a94a')+'"></span>'+(d.ready?'Servicios de pantalla activos':'Faltan servicios de pantalla');summary.textContent=d.note||'Estado actualizado.'}catch(e){overall.textContent='No se pudo consultar el servidor';summary.textContent='Puede estar despertando por inactividad. Esperá un minuto y actualizá.'}}
+document.getElementById('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,20000)})();
+</script></body></html>
