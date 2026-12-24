@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#790f29">
+<meta name="description" content="Una carta de Navidad para una amiga muy especial. ❤️">
+<title>Para mi mejor amiga ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#9d2945 0%,#4a1022 48%,#17060d 100%);font-family:Georgia,serif;color:#fff;overflow-x:hidden}
+.wrap{width:100%;max-width:560px;text-align:center;position:relative;z-index:2}
+h1{color:#ffe4a8;font-size:clamp(27px,7vw,37px);margin:0 0 8px;text-shadow:0 2px 14px #0005}
+.subtitle{color:#f8dce0;margin:0}
+.garland{font-size:20px;letter-spacing:5px;color:#ffe5a8;margin:12px 0 0}
+.twinkles{font-size:22px;letter-spacing:12px;margin:20px 0 0;color:#ffdfa0}
+.scene{height:270px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.envelope{position:relative;width:min(310px,82vw);height:185px;border-radius:9px;background:linear-gradient(145deg,#c52d50,#84152f);box-shadow:0 22px 45px #0008;isolation:isolate}
+.envelope:before{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(35deg,#9a1835 0 49%,transparent 50%),linear-gradient(-35deg,#b82445 0 49%,transparent 50%);z-index:3;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#e04b68,#b51f42);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s cubic-bezier(.2,.75,.25,1);z-index:5}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;z-index:6;left:50%;top:69px;transform:translateX(-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffdf9c,#bd7e3c);font-size:23px;transition:opacity .35s}
+.envelope.open .seal{opacity:0}
+.envelope-front-label{position:absolute;z-index:7;left:10px;right:10px;bottom:13px;text-align:center;color:#ffe9c0;font-size:16px;font-weight:bold;text-shadow:0 2px 5px #57091d;pointer-events:none;transition:opacity .25s}
+.envelope.open .envelope-front-label{opacity:0}
+.paper{position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);width:88%;height:155px;border-radius:6px;background:#fff5e6;color:#682239;overflow:hidden;padding:18px}
+.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 24px));height:min(84dvh,780px);max-height:calc(100dvh - 24px);transform:translate(-50%,-50%);background:linear-gradient(145deg,#c9274b,#86132e);color:#fff4e8;border:2px solid #f4d28c;border-radius:16px;padding:24px 20px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 35px #0009;animation:appear .28s ease-out}
+@keyframes appear{from{opacity:.7;transform:translate(-50%,-48%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.message{line-height:1.8;font-size:16px;text-align:left}
+.message h2{text-align:center;color:#ffe1a0;font-size:clamp(23px,6vw,29px);margin:8px 0 20px}
+.message p{margin:0 0 17px}
+.message .sign{text-align:center;font-weight:bold;color:#ffe1a0;font-size:18px;margin-top:24px}
+.close{position:sticky;top:-10px;float:right;margin:-10px -8px 5px 12px;border:0;border-radius:50%;width:38px;height:38px;background:#ffe1a0;color:#85162f;font-size:21px;cursor:pointer;z-index:2}
+button.open-btn{border:0;border-radius:30px;padding:15px 27px;background:linear-gradient(135deg,#ffe1a0,#c58b4d);color:#541326;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 22px #0005}
+.backdrop{position:fixed;inset:0;background:#10040bd9;opacity:0;visibility:hidden;transition:opacity .4s;z-index:20}
+.backdrop.show{opacity:1;visibility:visible}
+body.reading-mode{overflow:hidden}
+body.reading-mode .wrap{visibility:hidden}
+.festive{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.festive span{position:absolute;top:-12vh;opacity:.78;animation:fall 15s linear infinite;color:#ffe1a0;font-size:24px}
+.festive span:nth-child(1){left:8%;animation-delay:-3s}.festive span:nth-child(2){left:25%;animation-delay:-10s}.festive span:nth-child(3){left:48%;animation-delay:-6s}.festive span:nth-child(4){left:70%;animation-delay:-12s}.festive span:nth-child(5){left:91%;animation-delay:-8s}
+@keyframes fall{to{transform:translate3d(35px,115vh,0) rotate(300deg);opacity:0}}
+.tree{font-size:25px;letter-spacing:7px;margin-top:8px}
+@media(max-width:430px){.scene{height:245px}.paper.reading{height:84vh;padding:22px 19px}.message{font-size:15px;line-height:1.75}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="festive" aria-hidden="true"><span>♥</span><span>❄</span><span>♡</span><span>✦</span><span>♥</span></div>
+<div class="backdrop" id="backdrop"></div>
+<main class="wrap">
+<h1>🎄 Feliz Navidad, mejor amiga ❤️</h1>
+<p class="subtitle">Preparé algo especial para vos...</p>
+<div class="garland">🎄 ✨ 🎀 ✨ 🎄</div>
+<div class="twinkles">✦ ✨ ♥ ✨ ✦</div>
+<div class="scene">
+<div class="envelope" id="envelope">
+<div class="paper" id="paper">
+<button class="close" aria-label="Cerrar carta" onclick="closeLetter()">×</button>
+<article class="message">
+<h2>Para mi mejor amiga ❤️</h2>
+<p>Quiero que sepas lo importante que sos para mí. A veces quizás no encuentro la manera de expresar todo lo que significás en mi vida, pero hoy quiero recordártelo.</p>
+<p>Gracias por cada momento, por las risas, las conversaciones, los consejos y por todas esas pequeñas cosas que hacen que tu amistad sea tan especial.</p>
+<p>No sé qué nos tendrá preparado la vida, ni cuántos momentos buenos o difíciles nos tocará atravesar, pero sí sé que valoro muchísimo tenerte conmigo. No quiero que pienses que sos una persona más, porque para mí ocupás un lugar que nadie puede reemplazar.</p>
+<p>Quizás a veces no sea el mejor amigo, quizás cometa errores o no sepa demostrar lo mucho que te aprecio, pero nunca quiero que dudes de que tu amistad me hace feliz.</p>
+<p>Esta Navidad deseo que seas muy feliz, que puedas cumplir tus sueños y que nunca te falten motivos para sonreír. Ojalá podamos seguir compartiendo muchísimos momentos, creando recuerdos y acompañándonos como siempre.</p>
+<p>Gracias por llegar a mi vida y convertirte en alguien tan importante para mí. De verdad, no cambiaría nuestra amistad por nada.</p>
+<p class="sign">Te quiero muchísimo, mejor amiga. ❤️<br>¡Feliz Navidad! 🎄</p>
+</article>
+</div>
+<div class="flap"></div><div class="seal">♥</div>
+<div class="envelope-front-label">Para mi mejor amiga ❤️</div>
+</div>
+</div>
+<button class="open-btn" id="open" onclick="openLetter()">💌 Abrir mi carta</button>
+<p style="font-size:13px;color:#f4d9d6;margin-top:12px">Tocá el botón para descubrir tu sorpresa</p>
+<div class="tree">🎄 🎁 🎄</div>
+</main>
+<script>
+let opened=false;
+function openLetter(){
+ if(opened)return; opened=true;
+ const paper=document.getElementById('paper');
+ document.getElementById('envelope').classList.add('open');
+ document.getElementById('open').style.display='none';
+ document.body.classList.add('reading-mode');
+ document.getElementById('backdrop').classList.add('show');
+ document.body.appendChild(paper);
+ paper.classList.add('reading');
+ paper.scrollTop=0;
+}
+function closeLetter(){
+ const paper=document.getElementById('paper');
+ paper.classList.remove('reading');
+ document.getElementById('backdrop').classList.remove('show');
+ document.body.classList.remove('reading-mode');
+ document.getElementById('envelope').classList.remove('open');
+ document.getElementById('envelope').insertBefore(paper,document.getElementById('envelope').firstChild);
+ opened=false;
+ document.getElementById('open').style.display='inline-block';
+}
+document.getElementById('backdrop').addEventListener('click',closeLetter);
+</script>
+</body>
+</html>
