@@ -36,15 +36,36 @@ button.open-btn:active{transform:scale(.97)}
 button:disabled{opacity:.75;cursor:default}
 .bottom{margin-top:23px;font-size:22px;letter-spacing:7px}
 .read-note{font-size:13px;color:#f4d9d6;margin-top:12px;opacity:.85}
+.festive-decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.festive-decor span{position:absolute;top:-12vh;opacity:.78;animation:fall linear infinite;filter:drop-shadow(0 2px 5px #0005)}
+.festive-decor .heart{color:#ff9daf;font-size:clamp(17px,3vw,27px)}
+.festive-decor .flake{color:#fff1cc;font-size:clamp(17px,3vw,25px)}
+.festive-decor span:nth-child(1){left:6%;animation-duration:13s;animation-delay:-4s}
+.festive-decor span:nth-child(2){left:17%;animation-duration:17s;animation-delay:-11s}
+.festive-decor span:nth-child(3){left:29%;animation-duration:14s;animation-delay:-7s}
+.festive-decor span:nth-child(4){left:42%;animation-duration:19s;animation-delay:-14s}
+.festive-decor span:nth-child(5){left:55%;animation-duration:15s;animation-delay:-3s}
+.festive-decor span:nth-child(6){left:68%;animation-duration:18s;animation-delay:-9s}
+.festive-decor span:nth-child(7){left:81%;animation-duration:13s;animation-delay:-6s}
+.festive-decor span:nth-child(8){left:93%;animation-duration:16s;animation-delay:-12s}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}12%{opacity:.8}85%{opacity:.75}100%{transform:translate3d(35px,115vh,0) rotate(300deg);opacity:0}}
+.garland{font-size:20px;letter-spacing:5px;color:#ffe5a8;margin:12px 0 0;text-shadow:0 0 12px #ffd77b88}
+.tree{font-size:25px;letter-spacing:7px;margin-top:8px;filter:drop-shadow(0 2px 8px #0005)}
+.wrap{z-index:2}
 @media(max-width:430px){body{padding:16px}.scene{height:245px}.paper.reading{height:84vh;padding:22px 19px}.message{font-size:15px;line-height:1.75}.bottom{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="festive-decor" aria-hidden="true">
+  <span class="heart">♥</span><span class="flake">❄</span><span class="heart">♡</span><span class="flake">✦</span>
+  <span class="heart">♥</span><span class="flake">❄</span><span class="heart">♡</span><span class="flake">✧</span>
+</div>
 <div class="backdrop" id="backdrop"></div>
 <main class="wrap">
   <h1>🎄 Feliz Navidad, mi amor ❤️</h1>
   <p class="subtitle">Preparé algo especial para vos...</p>
+  <div class="garland">🎄 ✨ 🎀 ✨ 🎄</div>
   <div class="twinkles">✦ ✨ ♥ ✨ ✦</div>
   <div class="scene">
     <div class="envelope" id="envelope">
@@ -68,6 +89,7 @@ button:disabled{opacity:.75;cursor:default}
   </div>
   <button class="open-btn" id="open" onclick="openLetter()">💌 Abrir mi carta</button>
   <p class="read-note" id="note">Tocá el sobre para descubrir tu sorpresa</p>
+  <div class="tree">🎄 🎁 🎄</div>
   <div class="bottom">🎁 ✨ ❤️ ✨ 🎁</div>
 </main>
 <script>
