@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#790f29">
 <meta name="description" content="Una carta navideña hecha con mucho amor. ❤️🎄">
-<meta property="og:title" content="Una carta para vos ❤️🎄">
-<meta property="og:description" content="Abrí esta sorpresa navideña preparada especialmente para vos.">
+<meta property="og:title" content="Para vos, amor ❤️">
+<meta property="og:description" content="Una carta navideña hecha especialmente para vos. ❤️🎄">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❤️%3C/text%3E%3C/svg%3E">
-<title>Para vos, mi amor ❤️</title>
+<title>Para vos, amor ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#9d2945 0%,#4a1022 48%,#17060d 100%);font-family:Georgia,serif;color:#fff;overflow-x:hidden}
@@ -114,13 +114,14 @@ function openLetter(){
   button.textContent='Abriendo tu sorpresa... ❤️';
   note.textContent='Un momento... 💌';
   envelope.classList.add('open');
-  setTimeout(()=>paper.style.top='-55px',450);
+  setTimeout(()=>paper.style.top='-55px',350);
   setTimeout(()=>{
     document.body.classList.add('reading-mode');
     envelope.classList.add('lifted');
     backdrop.classList.add('show');
+    document.body.appendChild(paper);
     paper.classList.add('reading');
-  },950);
+  },800);
   setTimeout(()=>{
     message.classList.add('show');
     button.style.display='none';
@@ -137,6 +138,7 @@ function closeLetter(){
   message.classList.remove('show');
   envelope.classList.remove('open','lifted');
   paper.style.top='';
+  envelope.insertBefore(paper,envelope.firstChild);
   opened=false;
   const button=document.getElementById('open');
   button.disabled=false;
