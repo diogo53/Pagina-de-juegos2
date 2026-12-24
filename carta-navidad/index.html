@@ -27,13 +27,18 @@ h1{color:#ffe4a8;font-size:clamp(27px,7vw,37px);margin:0 0 8px;text-shadow:0 2px
 .envelope.open .flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .seal{opacity:0}
 .envelope.lifted{transform:translateY(35px) scale(.92);opacity:.45}
-.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 28px));height:min(82dvh,760px);max-height:calc(100dvh - 30px);transform:translate(-50%,-50%);border:1px solid #e6c88f;border-radius:15px;padding:clamp(20px,5vw,34px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 35px #0009;scrollbar-width:thin;scrollbar-color:#c38b67 #f8ead8;transition:none;will-change:auto}
+.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 24px));height: min(84dvh,780px);max-height:calc(100dvh - 24px);transform:translate(-50%,-50%);background:linear-gradient(145deg,#c9274b,#86132e);color:#fff4e8;border:2px solid #f4d28c;border-radius:16px;padding:24px 20px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 35px #0009;scrollbar-width:thin;scrollbar-color:#f1c77b #8c1731;transition:none;will-change:auto;animation:letterAppear .28s ease-out}
+@keyframes letterAppear{from{opacity:.75;transform:translate(-50%,-48%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.paper.reading .message{opacity:1;transform:none;line-height:1.75;font-size:16px;text-align:left}
+.paper.reading .message h2{color:#ffe1a0}
+.paper.reading .message .sign{color:#ffe1a0}
+.paper.reading .close{background:#ffe1a0;color:#85162f}
 body.reading-mode{overflow:hidden}
-body.reading-mode .festive-decor{display:none}
+body.reading-mode .festive-decor{display:none}\nbody.reading-mode .wrap{visibility:hidden}
 .backdrop{position:fixed;inset:0;background:#10040bd9;opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:20}
 .backdrop.show{opacity:1;visibility:visible}
 .message{opacity:0;transform:translateY(12px);transition:opacity .8s ease .25s,transform .8s ease .25s;line-height:1.8;font-size:16px;text-align:left}
-.message.show{opacity:1;transform:translateY(0)}
+.message.show{opacity:1;transform:none}
 .message h2{text-align:center;color:#a51f3d;font-size:clamp(23px,6vw,29px);margin:8px 0 20px}
 .message p{margin:0 0 17px}
 .message .sign{text-align:center;font-weight:bold;color:#a51f3d;font-size:18px;margin-top:24px}
@@ -106,27 +111,17 @@ function openLetter(){
   opened=true;
   const envelope=document.getElementById('envelope');
   const paper=document.getElementById('paper');
-  const message=document.getElementById('message');
   const backdrop=document.getElementById('backdrop');
   const button=document.getElementById('open');
-  const note=document.getElementById('note');
   button.disabled=true;
   button.textContent='Abriendo tu sorpresa... ❤️';
-  note.textContent='Un momento... 💌';
   envelope.classList.add('open');
-  setTimeout(()=>paper.style.top='-55px',350);
-  setTimeout(()=>{
-    document.body.classList.add('reading-mode');
-    envelope.classList.add('lifted');
-    backdrop.classList.add('show');
-    document.body.appendChild(paper);
-    paper.classList.add('reading');
-  },800);
-  setTimeout(()=>{
-    message.classList.add('show');
-    button.style.display='none';
-    note.style.display='none';
-  },1750);
+  document.body.classList.add('reading-mode');
+  backdrop.classList.add('show');
+  document.body.appendChild(paper);
+  paper.classList.add('reading');
+  document.getElementById('message').classList.add('show');
+  paper.scrollTop=0;
 }
 function closeLetter(){
   const paper=document.getElementById('paper');
