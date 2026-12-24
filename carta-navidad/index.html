@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#790f29">
+<meta name="description" content="Una carta navideña hecha con mucho amor. ❤️🎄">
+<meta property="og:title" content="Una carta para vos ❤️🎄">
+<meta property="og:description" content="Abrí esta sorpresa navideña preparada especialmente para vos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❤️%3C/text%3E%3C/svg%3E">
 <title>Para vos, mi amor ❤️</title>
 <style>
 *{box-sizing:border-box}
@@ -22,8 +27,10 @@ h1{color:#ffe4a8;font-size:clamp(27px,7vw,37px);margin:0 0 8px;text-shadow:0 2px
 .envelope.open .flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .seal{opacity:0}
 .envelope.lifted{transform:translateY(35px) scale(.92);opacity:.45}
-.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 28px));height:min(82vh,760px);max-height:calc(100dvh - 30px);transform:translate(-50%,-50%);border:1px solid #e6c88f;border-radius:15px;padding:clamp(20px,5vw,34px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 25px 90px #000b;scrollbar-width:thin;scrollbar-color:#c38b67 #f8ead8}
-.backdrop{position:fixed;inset:0;background:#10040bd9;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:20}
+.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 28px));height:min(82dvh,760px);max-height:calc(100dvh - 30px);transform:translate(-50%,-50%);border:1px solid #e6c88f;border-radius:15px;padding:clamp(20px,5vw,34px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 35px #0009;scrollbar-width:thin;scrollbar-color:#c38b67 #f8ead8;transition:none;will-change:auto}
+body.reading-mode{overflow:hidden}
+body.reading-mode .festive-decor{display:none}
+.backdrop{position:fixed;inset:0;background:#10040bd9;opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:20}
 .backdrop.show{opacity:1;visibility:visible}
 .message{opacity:0;transform:translateY(12px);transition:opacity .8s ease .25s,transform .8s ease .25s;line-height:1.8;font-size:16px;text-align:left}
 .message.show{opacity:1;transform:translateY(0)}
@@ -109,10 +116,11 @@ function openLetter(){
   envelope.classList.add('open');
   setTimeout(()=>paper.style.top='-55px',450);
   setTimeout(()=>{
+    document.body.classList.add('reading-mode');
     envelope.classList.add('lifted');
     backdrop.classList.add('show');
     paper.classList.add('reading');
-  },1250);
+  },950);
   setTimeout(()=>{
     message.classList.add('show');
     button.style.display='none';
@@ -124,6 +132,7 @@ function closeLetter(){
   const message=document.getElementById('message');
   const envelope=document.getElementById('envelope');
   document.getElementById('backdrop').classList.remove('show');
+  document.body.classList.remove('reading-mode');
   paper.classList.remove('reading');
   message.classList.remove('show');
   envelope.classList.remove('open','lifted');
