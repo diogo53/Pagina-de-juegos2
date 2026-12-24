@@ -1,33 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Una Navidad para nosotros ❤️</title>
+<meta name="theme-color" content="#790f29">
+<title>Para vos, mi amor ❤️</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;font-family:Georgia,serif;color:#5b1720;background:radial-gradient(circle at top,#7b1e2b,#210b13 75%)}
-.card{width:min(680px,100%);padding:clamp(24px,6vw,54px);border:3px solid #d9b66f;border-radius:22px;background:linear-gradient(145deg,#fff8e9,#f4dfbd);box-shadow:0 18px 55px #0008;text-align:center}
-h1{font-size:clamp(30px,7vw,48px);margin:0 0 10px;color:#8d1e2b}.sub{color:#9b7040;margin-bottom:25px}
-.message{font-size:18px;line-height:1.75;text-align:left;white-space:pre-wrap;padding:20px;border:1px dashed #c79b61;border-radius:14px;background:#fffaf1}
-.from{margin-top:22px;font-style:italic}button{margin-top:24px;border:0;border-radius:999px;padding:13px 24px;background:#8d1e2b;color:white;font-size:16px}
-.lights{font-size:22px;letter-spacing:8px;margin-bottom:18px}footer{margin-top:20px;color:#a17a49;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px;background:radial-gradient(circle at top,#8d1d39,#19060d 75%);font-family:Georgia,serif;color:#fff}
+.wrap{width:100%;max-width:520px;text-align:center}
+h1{color:#ffe0a0;font-size:clamp(27px,7vw,36px);margin:0 0 8px}
+.subtitle{color:#f9dce0}
+.scene{height:245px;position:relative;display:flex;align-items:center;justify-content:center;margin:18px 0 8px}
+.envelope{position:relative;width:min(290px,82vw);height:175px;background:#a91e3b;border-radius:8px;box-shadow:0 16px 38px #0008;cursor:pointer}
+.envelope:after{content:"";position:absolute;inset:0;background:#c32b4c;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform 1s ease;z-index:5}
+.envelope.open:after{transform:rotateX(180deg);z-index:1}
+.heart{position:absolute;z-index:6;left:50%;top:67px;transform:translateX(-50%);font-size:34px;transition:opacity .3s}
+.envelope.open .heart{opacity:0}
+.letter{position:absolute;z-index:2;left:50%;top:20px;transform:translateX(-50%);width:calc(100% - 32px);height:150px;overflow:hidden;background:#fff5e6;color:#702238;border-radius:8px;padding:20px 18px;text-align:left;transition:top 1.2s ease,height 1.2s ease;box-shadow:0 4px 15px #0002}
+.letter.rise{top:-78px;height:min(68vh,570px);z-index:7;overflow-y:auto}
+.message{opacity:0;transition:opacity 1s ease 1s;line-height:1.72;font-size:15px}
+.message.show{opacity:1}
+.message h2{text-align:center;color:#a51f3d;font-size:24px}
+.message .sign{text-align:center;font-weight:bold;color:#a51f3d}
+button{border:0;border-radius:30px;padding:14px 25px;background:#e2bd78;color:#571326;font-size:17px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.7}
+.bottom{margin-top:22px;font-size:22px}
+@media(max-height:720px){.scene{height:205px}.letter.rise{height:65vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="card">
-<div class="lights">✨ 🎄 ✨</div>
-<h1>Feliz Navidad ❤️</h1>
-<div class="sub">Una carta hecha con mucho amor</div>
-<section class="message" id="msg">Mi amor:
-
-En esta Navidad quiero decirte lo mucho que significás para mí. Mi mejor regalo es poder compartir momentos con vos, seguir creando recuerdos y tenerte en mi vida.
-
-Ojalá esta noche esté llena de alegría, paz y mucho amor. Gracias por cada sonrisa, por cada momento y por hacer mis días más especiales.
-
-Te deseo una hermosa Navidad. Te quiero muchísimo. ❤️</section>
-<div class="from">Con todo mi cariño ❤️</div>
-<button onclick="this.textContent='❤️ Gracias por leer ❤️'">Abrir mi dedicatoria</button>
-<footer>Con cariño, en esta Navidad 🎁</footer>
+<main class="wrap">
+<h1>🎄 Feliz Navidad, mi amor ❤️</h1>
+<p class="subtitle">Preparé algo especial para vos...</p>
+<div class="scene">
+  <div class="envelope" id="envelope">
+    <div class="letter" id="letter">
+      <div class="message" id="message">
+        <h2>Para vos, mi amor ❤️</h2>
+        <p>Mi amor:</p>
+        <p>Hoy no sé si vamos a pasar esta Navidad de la manera en que alguna vez imaginamos, si vamos a poder compartirla como nos gustaría o si las cosas que están pasando van a hacer que sea diferente. Pero, a pesar de todo eso, hay algo que tengo muy claro: lo mucho que significás para mí.</p>
+        <p>No quiero que termine este día sin recordarte lo importante que sos en mi vida. Llegaste a mi corazón de una manera muy especial y, desde que estás en mi vida, hay muchísimas cosas que tienen un significado diferente. Me hacés feliz con pequeños detalles, con tu forma de ser, con tus palabras y simplemente con saber que te tengo.</p>
+        <p>Quizás no siempre encontremos las palabras correctas, quizás tengamos días difíciles y las cosas no salgan como esperamos, pero nunca quiero que dudes de lo que siento por vos. Porque incluso cuando las circunstancias no son las mejores, mi cariño por vos sigue estando ahí.</p>
+        <p>Si pudiera pedir un deseo esta Navidad, no pediría algo material. Pediría que la vida nos permita seguir eligiéndonos, que podamos superar los momentos difíciles, cumplir nuestros sueños y compartir muchísimas Navidades más. Que nunca nos falten motivos para sonreír juntos y que, pase lo que pase, nunca olvidemos lo lindo que es tenernos.</p>
+        <p>Gracias por existir, por hacerme feliz y por ocupar un lugar tan especial en mi corazón.</p>
+        <p>Quizás esta Navidad no sea exactamente como la soñamos, pero quiero que sepas que tenerte en mi vida ya es uno de los regalos más lindos que podría recibir.</p>
+        <p class="sign">Te amo muchísimo, mi amor. ❤️<br>¡Feliz Navidad! 🎄</p>
+      </div>
+    </div>
+    <div class="heart">❤️</div>
+  </div>
+</div>
+<button id="open" onclick="openLetter()">💌 Abrir mi carta</button>
+<div class="bottom">🎁 ✨ ❤️ ✨ 🎁</div>
 </main>
+<script>
+let opened=false;
+function openLetter(){
+ if(opened)return; opened=true;
+ const env=document.getElementById('envelope');
+ const letter=document.getElementById('letter');
+ const message=document.getElementById('message');
+ const button=document.getElementById('open');
+ button.disabled=true;button.textContent='Abriendo tu carta... ❤️';
+ env.classList.add('open');
+ setTimeout(()=>letter.classList.add('rise'),650);
+ setTimeout(()=>{message.classList.add('show');button.style.display='none';},1450);
+}
+</script>
 </body>
 </html>
