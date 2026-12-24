@@ -7,67 +7,114 @@
 <title>Para vos, mi amor ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px;background:radial-gradient(circle at top,#8d1d39,#19060d 75%);font-family:Georgia,serif;color:#fff}
-.wrap{width:100%;max-width:520px;text-align:center}
-h1{color:#ffe0a0;font-size:clamp(27px,7vw,36px);margin:0 0 8px}
-.subtitle{color:#f9dce0}
-.scene{height:245px;position:relative;display:flex;align-items:center;justify-content:center;margin:18px 0 8px}
-.envelope{position:relative;width:min(290px,82vw);height:175px;background:#a91e3b;border-radius:8px;box-shadow:0 16px 38px #0008;cursor:pointer}
-.envelope:after{content:"";position:absolute;inset:0;background:#c32b4c;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform 1s ease;z-index:5}
-.envelope.open:after{transform:rotateX(180deg);z-index:1}
-.heart{position:absolute;z-index:6;left:50%;top:67px;transform:translateX(-50%);font-size:34px;transition:opacity .3s}
-.envelope.open .heart{opacity:0}
-.letter{position:absolute;z-index:2;left:50%;top:20px;transform:translateX(-50%);width:calc(100% - 32px);height:150px;overflow:hidden;background:#fff5e6;color:#702238;border-radius:8px;padding:20px 18px;text-align:left;transition:top 1.2s ease,height 1.2s ease;box-shadow:0 4px 15px #0002}
-.letter.rise{top:-78px;height:min(68vh,570px);z-index:7;overflow-y:auto}
-.message{opacity:0;transition:opacity 1s ease 1s;line-height:1.72;font-size:15px}
-.message.show{opacity:1}
-.message h2{text-align:center;color:#a51f3d;font-size:24px}
-.message .sign{text-align:center;font-weight:bold;color:#a51f3d}
-button{border:0;border-radius:30px;padding:14px 25px;background:#e2bd78;color:#571326;font-size:17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.7}
-.bottom{margin-top:22px;font-size:22px}
-@media(max-height:720px){.scene{height:205px}.letter.rise{height:65vh}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#9d2945 0%,#4a1022 48%,#17060d 100%);font-family:Georgia,serif;color:#fff;overflow-x:hidden}
+.wrap{width:100%;max-width:560px;text-align:center;position:relative}
+h1{color:#ffe4a8;font-size:clamp(27px,7vw,37px);margin:0 0 8px;text-shadow:0 2px 14px #0005}
+.subtitle{color:#f8dce0;margin:0}
+.twinkles{font-size:22px;letter-spacing:12px;margin:20px 0 0;color:#ffdfa0}
+.scene{height:270px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.envelope{position:relative;width:min(310px,82vw);height:185px;border-radius:9px;background:linear-gradient(145deg,#c52d50,#84152f);box-shadow:0 22px 45px #0008;isolation:isolate;transition:transform .8s ease,opacity .8s ease}
+.envelope:before{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(35deg,#9a1835 0 49%,transparent 50%),linear-gradient(-35deg,#b82445 0 49%,transparent 50%);z-index:3;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#e04b68,#b51f42);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s cubic-bezier(.2,.75,.25,1);z-index:5;backface-visibility:visible}
+.seal{position:absolute;z-index:6;left:50%;top:69px;transform:translateX(-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffdf9c,#bd7e3c);box-shadow:0 3px 9px #51091c88;font-size:23px;transition:opacity .35s}
+.paper{position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);width:88%;height:155px;border-radius:6px;background:#fff5e6;color:#682239;box-shadow:0 5px 18px #35051355;overflow:hidden;transition:top 1s cubic-bezier(.2,.75,.25,1),width .85s ease,height .85s ease,border-radius .6s ease,transform .85s ease; padding:18px}
+.paper-hint{font-size:13px;color:#9d6b55}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.lifted{transform:translateY(35px) scale(.92);opacity:.45}
+.paper.reading{position:fixed;z-index:30;top:50%;left:50%;width:min(620px,calc(100vw - 28px));height:min(82vh,760px);max-height:calc(100dvh - 30px);transform:translate(-50%,-50%);border:1px solid #e6c88f;border-radius:15px;padding:clamp(20px,5vw,34px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 25px 90px #000b;scrollbar-width:thin;scrollbar-color:#c38b67 #f8ead8}
+.backdrop{position:fixed;inset:0;background:#10040bd9;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .7s ease;z-index:20}
+.backdrop.show{opacity:1;visibility:visible}
+.message{opacity:0;transform:translateY(12px);transition:opacity .8s ease .25s,transform .8s ease .25s;line-height:1.8;font-size:16px;text-align:left}
+.message.show{opacity:1;transform:translateY(0)}
+.message h2{text-align:center;color:#a51f3d;font-size:clamp(23px,6vw,29px);margin:8px 0 20px}
+.message p{margin:0 0 17px}
+.message .sign{text-align:center;font-weight:bold;color:#a51f3d;font-size:18px;margin-top:24px}
+.close{position:sticky;top:-10px;float:right;margin:-10px -8px 5px 12px;border:0;border-radius:50%;width:38px;height:38px;background:#f0dfc8;color:#762039;font-size:21px;cursor:pointer;z-index:2}
+button.open-btn{border:0;border-radius:30px;padding:15px 27px;background:linear-gradient(135deg,#ffe1a0,#c58b4d);color:#541326;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 22px #0005;transition:transform .2s,filter .2s}
+button.open-btn:active{transform:scale(.97)}
+button:disabled{opacity:.75;cursor:default}
+.bottom{margin-top:23px;font-size:22px;letter-spacing:7px}
+.read-note{font-size:13px;color:#f4d9d6;margin-top:12px;opacity:.85}
+@media(max-width:430px){body{padding:16px}.scene{height:245px}.paper.reading{height:84vh;padding:22px 19px}.message{font-size:15px;line-height:1.75}.bottom{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="backdrop" id="backdrop"></div>
 <main class="wrap">
-<h1>🎄 Feliz Navidad, mi amor ❤️</h1>
-<p class="subtitle">Preparé algo especial para vos...</p>
-<div class="scene">
-  <div class="envelope" id="envelope">
-    <div class="letter" id="letter">
-      <div class="message" id="message">
-        <h2>Para vos, mi amor ❤️</h2>
-        <p>Mi amor:</p>
-        <p>Hoy no sé si vamos a pasar esta Navidad de la manera en que alguna vez imaginamos, si vamos a poder compartirla como nos gustaría o si las cosas que están pasando van a hacer que sea diferente. Pero, a pesar de todo eso, hay algo que tengo muy claro: lo mucho que significás para mí.</p>
-        <p>No quiero que termine este día sin recordarte lo importante que sos en mi vida. Llegaste a mi corazón de una manera muy especial y, desde que estás en mi vida, hay muchísimas cosas que tienen un significado diferente. Me hacés feliz con pequeños detalles, con tu forma de ser, con tus palabras y simplemente con saber que te tengo.</p>
-        <p>Quizás no siempre encontremos las palabras correctas, quizás tengamos días difíciles y las cosas no salgan como esperamos, pero nunca quiero que dudes de lo que siento por vos. Porque incluso cuando las circunstancias no son las mejores, mi cariño por vos sigue estando ahí.</p>
-        <p>Si pudiera pedir un deseo esta Navidad, no pediría algo material. Pediría que la vida nos permita seguir eligiéndonos, que podamos superar los momentos difíciles, cumplir nuestros sueños y compartir muchísimas Navidades más. Que nunca nos falten motivos para sonreír juntos y que, pase lo que pase, nunca olvidemos lo lindo que es tenernos.</p>
-        <p>Gracias por existir, por hacerme feliz y por ocupar un lugar tan especial en mi corazón.</p>
-        <p>Quizás esta Navidad no sea exactamente como la soñamos, pero quiero que sepas que tenerte en mi vida ya es uno de los regalos más lindos que podría recibir.</p>
-        <p class="sign">Te amo muchísimo, mi amor. ❤️<br>¡Feliz Navidad! 🎄</p>
+  <h1>🎄 Feliz Navidad, mi amor ❤️</h1>
+  <p class="subtitle">Preparé algo especial para vos...</p>
+  <div class="twinkles">✦ ✨ ♥ ✨ ✦</div>
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="paper" id="paper">
+        <button class="close" id="close" aria-label="Cerrar carta" onclick="closeLetter()">×</button>
+        <article class="message" id="message">
+          <h2>Para vos, mi amor ❤️</h2>
+          <p>Mi amor:</p>
+          <p>Hoy no sé si vamos a pasar esta Navidad de la manera en que alguna vez imaginamos, si vamos a poder compartirla como nos gustaría o si las cosas que están pasando van a hacer que sea diferente. Pero, a pesar de todo eso, hay algo que tengo muy claro: lo mucho que significás para mí.</p>
+          <p>No quiero que termine este día sin recordarte lo importante que sos en mi vida. Llegaste a mi corazón de una manera muy especial y, desde que estás en mi vida, hay muchísimas cosas que tienen un significado diferente. Me hacés feliz con pequeños detalles, con tu forma de ser, con tus palabras y simplemente con saber que te tengo.</p>
+          <p>Quizás no siempre encontremos las palabras correctas, quizás tengamos días difíciles y las cosas no salgan como esperamos, pero nunca quiero que dudes de lo que siento por vos. Porque incluso cuando las circunstancias no son las mejores, mi cariño por vos sigue estando ahí.</p>
+          <p>Si pudiera pedir un deseo esta Navidad, no pediría algo material. Pediría que la vida nos permita seguir eligiéndonos, que podamos superar los momentos difíciles, cumplir nuestros sueños y compartir muchísimas Navidades más. Que nunca nos falten motivos para sonreír juntos y que, pase lo que pase, nunca olvidemos lo lindo que es tenernos.</p>
+          <p>Gracias por existir, por hacerme feliz y por ocupar un lugar tan especial en mi corazón.</p>
+          <p>Quizás esta Navidad no sea exactamente como la soñamos, pero quiero que sepas que tenerte en mi vida ya es uno de los regalos más lindos que podría recibir.</p>
+          <p class="sign">Te amo muchísimo, mi amor. ❤️<br>¡Feliz Navidad! 🎄</p>
+        </article>
       </div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
     </div>
-    <div class="heart">❤️</div>
   </div>
-</div>
-<button id="open" onclick="openLetter()">💌 Abrir mi carta</button>
-<div class="bottom">🎁 ✨ ❤️ ✨ 🎁</div>
+  <button class="open-btn" id="open" onclick="openLetter()">💌 Abrir mi carta</button>
+  <p class="read-note" id="note">Tocá el sobre para descubrir tu sorpresa</p>
+  <div class="bottom">🎁 ✨ ❤️ ✨ 🎁</div>
 </main>
 <script>
 let opened=false;
 function openLetter(){
- if(opened)return; opened=true;
- const env=document.getElementById('envelope');
- const letter=document.getElementById('letter');
- const message=document.getElementById('message');
- const button=document.getElementById('open');
- button.disabled=true;button.textContent='Abriendo tu carta... ❤️';
- env.classList.add('open');
- setTimeout(()=>letter.classList.add('rise'),650);
- setTimeout(()=>{message.classList.add('show');button.style.display='none';},1450);
+  if(opened)return;
+  opened=true;
+  const envelope=document.getElementById('envelope');
+  const paper=document.getElementById('paper');
+  const message=document.getElementById('message');
+  const backdrop=document.getElementById('backdrop');
+  const button=document.getElementById('open');
+  const note=document.getElementById('note');
+  button.disabled=true;
+  button.textContent='Abriendo tu sorpresa... ❤️';
+  note.textContent='Un momento... 💌';
+  envelope.classList.add('open');
+  setTimeout(()=>paper.style.top='-55px',450);
+  setTimeout(()=>{
+    envelope.classList.add('lifted');
+    backdrop.classList.add('show');
+    paper.classList.add('reading');
+  },1250);
+  setTimeout(()=>{
+    message.classList.add('show');
+    button.style.display='none';
+    note.style.display='none';
+  },1750);
 }
+function closeLetter(){
+  const paper=document.getElementById('paper');
+  const message=document.getElementById('message');
+  const envelope=document.getElementById('envelope');
+  document.getElementById('backdrop').classList.remove('show');
+  paper.classList.remove('reading');
+  message.classList.remove('show');
+  envelope.classList.remove('open','lifted');
+  paper.style.top='';
+  opened=false;
+  const button=document.getElementById('open');
+  button.disabled=false;
+  button.style.display='inline-block';
+  button.textContent='💌 Abrir mi carta';
+  document.getElementById('note').style.display='block';
+  document.getElementById('note').textContent='Tocá el sobre para descubrir tu sorpresa';
+}
+document.getElementById('backdrop').addEventListener('click',closeLetter);
 </script>
 </body>
 </html>
