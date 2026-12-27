@@ -145,16 +145,15 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .complete-poster-art{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #d67bff;box-shadow:0 0 28px #d84dff66}
 @keyframes surpriseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-.complete-poster{width:100%;max-width:540px;margin:0 auto;line-height:1;overflow:hidden;border:2px solid #d85aff;border-radius:24px;background:linear-gradient(160deg,#1b0c31,#080512 75%);box-shadow:0 0 32px #d84dff77, inset 0 0 18px #9e35d533}
-.surprise-heading{padding:22px 14px 17px;text-align:center;background:radial-gradient(ellipse at top,#54206f88,transparent 75%)}
-.surprise-heading span{color:#f2b5f3;letter-spacing:2px;font-size:11px;font-weight:700}
-.surprise-heading h2{margin:8px 0 5px;color:#ff9be9;font:italic 700 clamp(25px,6vw,34px) Georgia,serif;text-shadow:0 0 12px #e84dff99}
-.surprise-heading p{margin:0;color:#ead8f5;font:italic 15px Georgia,serif}
-.complete-poster-art{display:block;width:100%;height:auto;max-width:none;object-fit:contain;border:0;border-radius:0;box-shadow:none;image-rendering:auto}
-.surprise-message{padding:24px 20px 28px;text-align:center;border:0;border-top:1px solid #d77bff88;border-radius:0;background:linear-gradient(180deg,#170d2c,#090615);box-shadow:inset 0 8px 22px #b43ce322;color:#f8eaff}
-.surprise-message h3{margin:0 0 17px;color:#ff9be9;font:italic 700 clamp(24px,6vw,31px) Georgia,serif;text-shadow:0 0 10px #d84dff88}
-.surprise-message p{max-width:440px;margin:0 auto 16px;color:#fff3ff;font:italic clamp(16px,4.2vw,19px)/1.65 Georgia,serif;text-shadow:0 1px 5px #05000b}
-.surprise-message strong{display:block;margin-top:10px;color:#ff9be9;font:italic 700 clamp(19px,4.8vw,23px) Georgia,serif;text-shadow:0 0 9px #d84dff88}
+.complete-poster{position:relative;width:100%;max-width:540px;margin:0 auto;line-height:1;overflow:hidden;border:2px solid #d85aff;border-radius:24px;background:#090512;box-shadow:0 0 32px #d84dff77,inset 0 0 18px #9e35d533}
+.complete-poster-art{display:block;width:100%;height:auto;max-width:none;object-fit:contain;border:0;border-radius:0;box-shadow:none}
+.surprise-overlay{position:absolute;left:8%;top:39%;width:84%;padding:clamp(10px,3vw,19px) clamp(9px,3.4vw,20px);box-sizing:border-box;text-align:center;border:1px solid #ed91ff;border-radius:18px;background:linear-gradient(155deg,rgba(13,5,28,.94),rgba(20,5,35,.91));box-shadow:0 0 20px #df55ff77,inset 0 0 16px #a337cf33;color:#fff4ff}
+.surprise-eyebrow{display:block;color:#f2b5f3;letter-spacing:1.5px;font-size:clamp(8px,2.4vw,11px);font-weight:700}
+.surprise-overlay h2{margin:7px 0 4px;color:#ff9be9;font:italic 700 clamp(19px,5vw,27px) Georgia,serif;text-shadow:0 0 10px #e84dff99}
+.surprise-subtitle{margin:0 0 10px;color:#ead8f5;font:italic clamp(10px,2.8vw,14px) Georgia,serif}
+.surprise-copy p{margin:0 0 9px;color:#fff7ff;font:italic clamp(10px,2.8vw,14px)/1.35 Georgia,serif;text-shadow:0 1px 4px #000}
+.surprise-overlay strong{display:block;margin-top:8px;color:#ff9be9;font:italic 700 clamp(13px,3.4vw,18px) Georgia,serif;text-shadow:0 0 9px #d84dff88}
+@media(min-width:600px){.surprise-overlay{top:38%;padding:18px 22px}.surprise-copy p{font-size:15px;line-height:1.45;margin-bottom:11px}}
 </style>
 </head>
 <body>
@@ -187,13 +186,16 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 </article>
 <section class="final-surprise" id="finalSurprise" aria-label="Nuestro recuerdo especial" hidden>
 <div class="complete-poster">
-<div class="surprise-heading"><span>♡ UN RECUERDO PARA VOS ♡</span><h2>Vos y yo, mi niña</h2><p>Un pedacito de nuestra historia.</p></div>
 <img class="complete-poster-art" src="poster.webp" alt="Ilustración anime romántica de una pareja abrazada bajo la luna, gatitos y recuerdos estilo polaroid"/>
-<div class="surprise-message">
-<h3>♡ Mi niña ♡</h3>
+<div class="surprise-overlay">
+<span class="surprise-eyebrow">♡ UN RECUERDO PARA VOS ♡</span>
+<h2>Vos y yo, mi niña</h2>
+<p class="surprise-subtitle">Un pedacito de nuestra historia</p>
+<div class="surprise-copy">
 <p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
 <p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
 <p>Estos 12 meses fueron increíbles, y quiero que sean solo el comienzo de muchos más a tu lado.</p>
+</div>
 <strong>Te amo mucho, mi niña ♡</strong>
 </div>
 </div>
