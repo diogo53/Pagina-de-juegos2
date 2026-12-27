@@ -36,7 +36,7 @@ h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#9865d7;text-shadow:2px 
 .open .seal{opacity:0}
 .hint{font:600 13px Arial,sans-serif;color:#8b69b3;margin-top:4px}
 .card{display:none;text-align:left;background:#fffdfd;border:2px solid #e5d4fa;border-radius:18px;padding:25px 22px;margin-top:12px;box-shadow:0 12px 35px #8b68b322;animation:appear .7s ease}
-.card.show{display:block}
+.card.show{display:block;animation:appear .9s cubic-bezier(.2,.75,.25,1) both}
 @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .card h2{text-align:center;color:#9665d2;font:900 24px Arial,sans-serif;margin:0 0 5px}
 .card .date{text-align:center;font-size:17px;margin:0 0 18px;color:#6d5483}
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
 </main>
 <script>
-const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer;
+const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
 function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<22;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
 function fullScreenHeartBurst(){
  const layer=document.getElementById('heartExplosion');layer.innerHTML='';layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
@@ -90,8 +90,8 @@ function fullScreenHeartBurst(){
  h.style.setProperty('--s',(.65+Math.random()*1.2).toFixed(2));h.style.setProperty('--r',(Math.random()*100-50)+'deg');h.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(h);}
  setTimeout(()=>{layer.classList.remove('active');layer.innerHTML='';},1800);
 }
-function openLetter(){env.classList.add('open');card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();burstHearts();clearInterval(heartTimer);heartTimer=setInterval(burstHearts,1800);setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),650);}
-function closeLetter(){env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
+function openLetter(){if(env.classList.contains('open'))return;clearTimeout(openTimer);env.classList.add('open');card.classList.remove('show');hint.textContent='Un momento… hay una sorpresa para vos 💜';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();setTimeout(burstHearts,450);clearInterval(heartTimer);openTimer=setTimeout(()=>{card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';card.scrollIntoView({behavior:'smooth',block:'start'});heartTimer=setInterval(burstHearts,1800);},1250);}
+function closeLetter(){clearTimeout(openTimer);env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
 env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});openBtn.addEventListener('click',openLetter);closeBtn.addEventListener('click',closeLetter);
 </script>
 </body></html>
