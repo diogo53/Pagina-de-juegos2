@@ -79,7 +79,22 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .final-surprise.visible{opacity:1;transform:translateY(0) scale(1)}
 .final-surprise h3{margin:8px 0 6px;font:800 clamp(20px,6vw,27px) Arial,sans-serif;color:#ff79d2;text-shadow:0 0 12px #ff39b8}
 .final-surprise p{margin:5px 0;color:#f5eaff;font-size:15px}
-.couple-art{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px #b14cff55)}
+
+.surprise-kicker{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#e9b8ff;margin:2px 0 8px}
+.couple-art{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 20px #a64dff44)}
+.twinkle{animation:starBlink 2.5s ease-in-out infinite alternate;transform-origin:center}
+.twinkle circle{animation:starBlink 1.8s ease-in-out infinite alternate}
+.glow-heart,.floaty{transform-box:fill-box;transform-origin:center;animation:heartFloat 3.2s ease-in-out infinite alternate}
+.floaty{animation-delay:-1.5s}
+@keyframes starBlink{from{opacity:.35}to{opacity:1}}
+@keyframes heartFloat{from{transform:translateY(5px) scale(.9);opacity:.65}to{transform:translateY(-8px) scale(1.08);opacity:1}}
+.surprise-caption{padding:0 8px}
+.final-surprise h3{margin:8px 0 9px;font:800 clamp(20px,6vw,27px) Arial,sans-serif;color:#ff9bdc;text-shadow:0 0 12px #ff39b8}
+.final-surprise p{margin:7px 0;color:#f5eaff;font-size:15px;line-height:1.55}
+.surprise-last{color:#d9c8ff!important}
+.surprise-sign{margin-top:13px;color:#ffb5df;font:bold italic 17px Georgia,serif}
+.surprise-sign span{color:#ff67c3}
+
 .final-spark{animation:sparkPulse 2.8s ease-in-out infinite alternate;transform-origin:center}
 @keyframes sparkPulse{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.final-surprise{transition:none}.final-spark{animation:none}}
@@ -109,32 +124,56 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <p>Te quiero muchísimo, mi niña. Feliz nuestro primer año. 💜</p>
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
 <section class="final-surprise" id="finalSurprise" aria-label="Sorpresa final">
-<svg class="couple-art" viewBox="0 0 340 220" role="img" aria-label="Ilustración romántica de una pareja anime bajo la luna">
-<defs><linearGradient id="skyGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29205f"/><stop offset="1" stop-color="#090817"/></linearGradient><linearGradient id="hairA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17152e"/><stop offset="1" stop-color="#6842a5"/></linearGradient><linearGradient id="hairB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14152d"/><stop offset="1" stop-color="#315bd0"/></linearGradient></defs>
-<circle cx="170" cy="106" r="95" fill="url(#skyGlow)"/>
-<circle cx="265" cy="48" r="25" fill="#e7d9ff" opacity=".95"/><circle cx="275" cy="40" r="25" fill="#29205f"/>
-<g fill="#fff" class="final-spark"><path d="M42 47l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M292 112l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M90 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
-<path d="M36 188Q90 143 142 176Q196 138 304 188V220H36Z" fill="#16122f"/>
-<!-- personaje izquierdo -->
-<path d="M69 183Q52 124 78 76Q89 32 139 48Q176 64 160 133L151 188Z" fill="url(#hairA)" stroke="#a66bff" stroke-width="2"/>
-<path d="M88 104Q79 69 111 57Q144 47 157 82Q165 115 145 139L105 139Q88 127 88 104Z" fill="#f3c9c9"/>
-<path d="M82 94Q68 44 112 35Q155 27 168 77Q148 61 132 65Q109 67 95 93L91 130Q77 117 82 94Z" fill="url(#hairA)" stroke="#a66bff" stroke-width="2"/>
-<path d="M111 111q7 7 14 0M136 111q5 6 10 0" fill="none" stroke="#633d83" stroke-width="2" stroke-linecap="round"/>
-<path d="M119 126q9 7 18 0" fill="none" stroke="#d46b9c" stroke-width="2" stroke-linecap="round"/>
-<path d="M64 220Q66 164 105 151L137 154Q168 172 172 220" fill="#25214e" stroke="#a66bff" stroke-width="2"/>
-<!-- personaje derecho -->
-<path d="M169 185Q158 116 185 67Q216 25 268 53Q303 84 282 166L269 190Z" fill="url(#hairB)" stroke="#5795ff" stroke-width="2"/>
-<path d="M191 106Q190 69 222 61Q254 56 269 88Q275 124 247 142L207 138Q193 127 191 106Z" fill="#f5cccc"/>
-<path d="M182 96Q177 43 224 36Q277 30 290 83Q265 62 244 69Q219 70 200 100L198 139Q180 126 182 96Z" fill="url(#hairB)" stroke="#5795ff" stroke-width="2"/>
-<path d="M208 111q7 7 14 0M237 111q5 6 10 0" fill="none" stroke="#633d83" stroke-width="2" stroke-linecap="round"/>
-<path d="M218 127q9 7 18 0" fill="none" stroke="#d46b9c" stroke-width="2" stroke-linecap="round"/>
-<path d="M165 220Q171 164 210 151L245 153Q281 170 286 220" fill="#202c61" stroke="#5795ff" stroke-width="2"/>
-<path d="M147 151q11-16 23 0q-11 12-23 0" fill="#ff78cf"/><path d="M151 151q-4-9-10-6M166 151q4-9 10-6" fill="none" stroke="#ff78cf" stroke-width="2"/>
-<g class="final-spark" fill="#ff80d8"><path d="M53 132c-9-12-25 1 0 19 25-18 9-31 0-19z"/><path d="M300 145c-7-9-19 1 0 14 19-13 7-23 0-14z"/></g>
+<div class="surprise-kicker">✦ UNA SORPRESA PARA VOS ✦</div>
+<svg class="couple-art" viewBox="0 0 360 270" role="img" aria-label="Una pareja estilo anime abrazada bajo un cielo de luna y estrellas">
+<defs>
+ <linearGradient id="nightSky" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#17133d"/><stop offset=".58" stop-color="#38235f"/><stop offset="1" stop-color="#11152f"/></linearGradient>
+ <radialGradient id="moonGlow"><stop stop-color="#fff3fc" stop-opacity=".55"/><stop offset="1" stop-color="#d8baff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pinkHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4b4d5"/><stop offset="1" stop-color="#a34e9e"/></linearGradient>
+ <linearGradient id="blueHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8dd7f7"/><stop offset="1" stop-color="#4859a8"/></linearGradient>
+ <linearGradient id="coatPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f28dc8"/><stop offset="1" stop-color="#793b82"/></linearGradient>
+ <linearGradient id="coatBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7bc8ee"/><stop offset="1" stop-color="#33427f"/></linearGradient>
+ <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect x="5" y="5" width="350" height="260" rx="25" fill="url(#nightSky)"/>
+<circle cx="276" cy="61" r="59" fill="url(#moonGlow)"/>
+<circle cx="276" cy="61" r="27" fill="#fff0f8"/>
+<circle cx="286" cy="53" r="25" fill="#29204f"/>
+<g fill="#fff4ff" class="twinkle"><path d="M58 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M208 35l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M322 113l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="113" cy="54" r="2.5"/><circle cx="179" cy="28" r="2"/><circle cx="310" cy="31" r="2"/></g>
+<path d="M5 199Q65 155 117 190Q176 146 231 188Q300 145 355 190V265H5Z" fill="#171936"/>
+<path d="M5 222Q75 184 132 219Q220 177 355 220V265H5Z" fill="#10152e"/>
+<g class="glow-heart" fill="#ff9cdb"><path d="M80 105c-12-16-34 2 0 27 34-25 12-43 0-27z"/><path d="M302 151c-8-11-23 1 0 18 23-17 8-29 0-18z"/></g>
+<!-- chica -->
+<path d="M68 260Q67 202 99 177Q123 161 153 177Q180 200 183 260Z" fill="url(#coatPink)" stroke="#ffb6df" stroke-width="2"/>
+<path d="M89 183Q70 142 81 102Q90 63 128 61Q170 63 176 107Q181 148 153 179L108 192Z" fill="url(#pinkHair)" stroke="#ffd0e9" stroke-width="2"/>
+<path d="M98 111Q98 82 128 78Q158 78 165 111Q169 147 143 161Q116 161 101 141Z" fill="#ffe0d8"/>
+<path d="M83 123Q65 77 102 52Q143 30 172 73Q181 91 169 119Q154 88 128 88Q105 88 91 119L91 157Q78 148 83 123Z" fill="url(#pinkHair)" stroke="#ffd0e9" stroke-width="2"/>
+<path d="M99 122q8 9 15 0M137 122q7 9 14 0" fill="none" stroke="#68416f" stroke-width="3" stroke-linecap="round"/>
+<path d="M116 143q12 9 23 0" fill="none" stroke="#d66f9e" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="103" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".55"/><ellipse cx="151" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".55"/>
+<path d="M85 181Q103 163 124 174Q143 161 166 183L178 260H66Z" fill="url(#coatPink)" stroke="#ffb6df" stroke-width="2"/>
+<path d="M142 184Q165 177 181 198" fill="none" stroke="#ffd1eb" stroke-width="9" stroke-linecap="round"/>
+<!-- chico -->
+<path d="M169 260Q173 199 203 176Q230 158 260 179Q287 204 291 260Z" fill="url(#coatBlue)" stroke="#a8e5ff" stroke-width="2"/>
+<path d="M185 177Q166 136 176 96Q186 55 225 52Q269 54 279 96Q287 141 255 178L211 191Z" fill="url(#blueHair)" stroke="#b9eaff" stroke-width="2"/>
+<path d="M193 107Q198 77 228 75Q258 76 267 108Q270 143 242 160Q214 160 198 140Z" fill="#ffdfd6"/>
+<path d="M177 117Q165 75 199 48Q239 22 274 61Q292 83 277 121Q257 86 230 84Q204 84 187 119L187 153Q172 141 177 117Z" fill="url(#blueHair)" stroke="#b9eaff" stroke-width="2"/>
+<path d="M199 121q8 8 15 0M238 121q7 8 14 0" fill="none" stroke="#3b477b" stroke-width="3" stroke-linecap="round"/>
+<path d="M216 143q11 8 22 0" fill="none" stroke="#d66f9e" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="204" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".5"/><ellipse cx="254" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".5"/>
+<path d="M190 183Q210 163 232 175Q255 163 277 185L290 260H174Z" fill="url(#coatBlue)" stroke="#a8e5ff" stroke-width="2"/>
+<!-- abrazo -->
+<path d="M150 193Q174 210 198 190" fill="none" stroke="#ffb8dc" stroke-width="10" stroke-linecap="round"/>
+<path d="M190 192Q169 211 150 198" fill="none" stroke="#9bdfff" stroke-width="8" stroke-linecap="round"/>
+<path d="M160 189q9-12 18 0q-9 12-18 0z" fill="#fff0fa"/>
+<g fill="#ff9bd9" class="floaty"><path d="M49 157c-7-10-21 1 0 16 21-15 7-26 0-16z"/><path d="M316 76c-6-8-17 1 0 13 17-12 6-21 0-13z"/></g>
 </svg>
-<h3>Por muchos meses más, mi niña ♡</h3>
-<p>Que esta sea una de tantas historias bonitas que nos quedan por vivir.</p>
-<p style="color:#ff9bdc;font-weight:bold">Te amo, hoy y siempre ♡</p>
+<div class="surprise-caption">
+ <h3>Por muchos meses más, mi niña ♡</h3>
+ <p>Si pudiera elegir mil veces, volvería a elegir cada momento que me trajo hasta vos.</p>
+ <p class="surprise-last">Que esta sea una de tantas historias bonitas que nos quedan por vivir.</p>
+ <div class="surprise-sign">Te amo, hoy y siempre <span>♥</span></div>
+</div>
 </section>
 </article>
 <div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
