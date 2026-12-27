@@ -15,6 +15,11 @@ h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#9865d7;text-shadow:2px 
 .subtitle{font-size:22px;margin:0 0 28px;color:#4e3a62}
 .envelope-area{height:290px;display:grid;place-items:center;perspective:1000px;position:relative}
 .heart-layer{position:absolute;inset:-35px 0 0;pointer-events:none;overflow:visible;z-index:8}
+#heartExplosion{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;display:none;background:rgba(202,166,244,.16);backdrop-filter:blur(2px)}
+#heartExplosion.active{display:block;animation:overlayFade 1.65s ease forwards}
+.big-heart{position:absolute;left:50%;top:50%;font-size:clamp(42px,10vw,100px);opacity:0;transform:translate(-50%,-50%) scale(.1);animation:bigBurst 1.5s cubic-bezier(.12,.7,.2,1) forwards;filter:drop-shadow(0 8px 12px #8b55b866);will-change:transform,opacity}
+@keyframes bigBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0)}8%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r))}}
+@keyframes overlayFade{0%,78%{opacity:1}100%{opacity:0}}
 .float-heart{position:absolute;bottom:5px;left:50%;font-size:22px;opacity:0;animation:heartFly 2.2s ease-out forwards;filter:drop-shadow(0 3px 3px #b58be755)}
 @keyframes heartFly{0%{transform:translate(-50%,0) scale(.35) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.25) rotate(var(--rot));opacity:0}}
 .envelope{width:min(90vw,350px);height:220px;position:relative;cursor:pointer;filter:drop-shadow(0 14px 15px #9c7bc533);transition:transform .3s}
@@ -48,6 +53,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 </style>
 </head>
 <body>
+<div id="heartExplosion" aria-hidden="true"></div>
 <main class="wrap">
 <div class="topline">UNA CARTITA HECHA CON MUCHO AMOR</div>
 <h1>MI NIÑO LINDO 💜</h1>
@@ -75,7 +81,16 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <script>
 const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer;
 function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<22;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
-function openLetter(){env.classList.add('open');card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';openBtn.style.display='none';closeBtn.style.display='inline-block';burstHearts();clearInterval(heartTimer);heartTimer=setInterval(burstHearts,1800);setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),450);}
+function fullScreenHeartBurst(){
+ const layer=document.getElementById('heartExplosion');layer.innerHTML='';layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
+ const symbols=['💜','💗','💖','💕','❤️','💘','💝','💞'];
+ for(let i=0;i<42;i++){const h=document.createElement('span');h.className='big-heart';h.textContent=symbols[i%symbols.length];
+ const angle=(Math.PI*2*i/42)+(Math.random()-.5)*.35;const distance= Math.max(innerWidth,innerHeight)*(.38+Math.random()*.55);
+ h.style.setProperty('--x',Math.cos(angle)*distance+'px');h.style.setProperty('--y',Math.sin(angle)*distance+'px');
+ h.style.setProperty('--s',(.65+Math.random()*1.2).toFixed(2));h.style.setProperty('--r',(Math.random()*100-50)+'deg');h.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(h);}
+ setTimeout(()=>{layer.classList.remove('active');layer.innerHTML='';},1800);
+}
+function openLetter(){env.classList.add('open');card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();burstHearts();clearInterval(heartTimer);heartTimer=setInterval(burstHearts,1800);setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),650);}
 function closeLetter(){env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
 env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});openBtn.addEventListener('click',openLetter);closeBtn.addEventListener('click',closeLetter);
 </script>
