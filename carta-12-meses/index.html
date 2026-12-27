@@ -16,6 +16,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;ba
 .drawn-garden .flower{transform-box:fill-box;transform-origin:center;animation:flowerSway 5s ease-in-out infinite alternate}
 @keyframes catSway{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-5px)}}
 @keyframes flowerSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.photo-garden{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.photo{position:absolute;margin:0;padding:7px 7px 19px;background:#fffdf8;border:1px solid #eaded3;border-radius:4px;box-shadow:0 7px 22px #775b4a30;width:clamp(76px,12vw,132px);height:clamp(94px,15vw,156px);opacity:.94;animation:photoDrift 7s ease-in-out infinite alternate}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.p1{left:2.5%;top:8%;transform:rotate(-9deg)}.p2{right:2.5%;top:13%;transform:rotate(8deg);animation-delay:-2s}
+.p3{left:2%;bottom:10%;transform:rotate(7deg);animation-delay:-3s}.p4{right:2%;bottom:8%;transform:rotate(-8deg);animation-delay:-1s}
+.flower{width:clamp(65px,10vw,112px);height:clamp(78px,12vw,132px);padding:6px 6px 17px}
+.f1{left:17%;top:3%;transform:rotate(7deg);animation-delay:-4s}.f2{right:17%;top:5%;transform:rotate(-7deg);animation-delay:-2.5s}.f3{left:44%;bottom:2%;transform:rotate(5deg);animation-delay:-5s}
+@keyframes photoDrift{from{translate:0 -4px}to{translate:0 7px}}
+@media(max-width:520px){.photo{width:76px;height:94px;padding:5px 5px 14px}.p1{left:1%;top:6%}.p2{right:1%;top:10%}.p3{left:1%;bottom:5%}.p4{right:1%;bottom:5%}.flower{width:63px;height:76px}.f1{left:20%;top:2%}.f2{right:20%;top:3%}.f3{left:43%;bottom:1%}}
 .topline{font:700 12px Arial,sans-serif;letter-spacing:3px;color:#9a75c5;margin-bottom:18px}
 h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#9865d7;text-shadow:2px 3px 0 #e1caff;margin:0 0 8px}
 .subtitle{font-size:22px;margin:0 0 28px;color:#4e3a62}
@@ -59,33 +68,15 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 </style>
 </head>
 <body>
-<svg class="drawn-garden" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
- <g id="little-cat" stroke="#9b6e69" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M-47 36 Q-75 5 -53 -25 Q-35 -52 0 -46 Q39 -52 55 -20 Q72 15 45 39 Q15 62 -20 48Z" fill="#f4d7c6"/>
-  <path d="M-38 -28 L-42 -65 L-10 -43 M18 -43 L48 -65 L43 -20" fill="#f4d7c6"/>
-  <path d="M-24 -5 Q-18 -13 -12 -5 M17 -5 Q23 -13 29 -5" fill="none"/>
-  <path d="M-5 12 Q0 17 5 12 M0 17 Q-8 27 -16 20 M0 17 Q8 27 16 20" fill="none"/>
-  <path d="M-29 14 L-65 8 M-28 22 L-62 28 M28 14 L65 8 M28 22 L62 28" fill="none" stroke-width="3"/>
-  <path d="M-48 42 Q-72 65 -94 44" fill="none" stroke-width="9"/>
- </g>
- <g id="bloom" stroke="#b77978" stroke-width="3">
-  <ellipse cx="0" cy="-19" rx="10" ry="16" fill="#f4b8b5"/><ellipse cx="18" cy="-5" rx="10" ry="16" transform="rotate(72 18 -5)" fill="#f7c9a9"/><ellipse cx="11" cy="17" rx="10" ry="16" transform="rotate(144 11 17)" fill="#f4b8b5"/><ellipse cx="-11" cy="17" rx="10" ry="16" transform="rotate(216 -11 17)" fill="#f7c9a9"/><ellipse cx="-18" cy="-5" rx="10" ry="16" transform="rotate(288 -18 -5)" fill="#f4b8b5"/><circle r="8" fill="#e8bd67"/>
- </g>
- <g id="sprig" fill="none" stroke="#9cac83" stroke-width="5" stroke-linecap="round"><path d="M0 90 Q-5 35 0 0 M0 55 Q-38 15 -48 34 Q-32 58 0 55 M0 72 Q35 32 48 48 Q34 73 0 72"/></g>
-</defs>
-<g class="cat" transform="translate(105 205) scale(.72)"><use href="#little-cat"/></g>
-<g class="cat" transform="translate(790 390) scale(.62)"><use href="#little-cat"/></g>
-<g class="cat" transform="translate(105 1190) scale(.78)"><use href="#little-cat"/></g>
-<g class="cat" transform="translate(795 1390) scale(.68)"><use href="#little-cat"/></g>
-<g class="flower" transform="translate(260 120)"><use href="#sprig"/><use href="#bloom" transform="translate(0 0)"/></g>
-<g class="flower" transform="translate(660 190) scale(.8)"><use href="#sprig"/><use href="#bloom"/></g>
-<g class="flower" transform="translate(235 720) scale(.72)"><use href="#sprig"/><use href="#bloom"/></g>
-<g class="flower" transform="translate(680 900) scale(.85)"><use href="#sprig"/><use href="#bloom"/></g>
-<g class="flower" transform="translate(300 1450) scale(.9)"><use href="#sprig"/><use href="#bloom"/></g>
-<g class="flower" transform="translate(625 1510) scale(.72)"><use href="#sprig"/><use href="#bloom"/></g>
-<g fill="#d99a9c" opacity=".8"><circle cx="420" cy="230" r="6"/><circle cx="470" cy="280" r="4"/><circle cx="360" cy="1320" r="5"/><circle cx="530" cy="1180" r="6"/></g>
-</svg>
+<div class="photo-garden" aria-hidden="true">
+ <figure class="photo polaroid p1"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo polaroid p2"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo polaroid p3"><img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo polaroid p4"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo flower f1"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo flower f2"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+ <figure class="photo flower f3"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=420&q=85" alt=""></figure>
+</div>
 <div id="heartExplosion" aria-hidden="true"></div>
 <main class="wrap">
 <div class="topline">UNA CARTITA HECHA CON MUCHO AMOR</div>
