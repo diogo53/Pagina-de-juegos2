@@ -129,6 +129,8 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .bottom-cat{display:block;width:38px;height:38px;filter:drop-shadow(0 0 8px #ff6ad7)}.bottom-cat .cat-illustration{width:100%;height:100%}
 @media(max-width:380px){.poster-cat{width:54px;height:50px}.bottom-cat{width:28px;height:28px}.memory-strip{gap:4px}.memory-art{height:54px}.memory-polaroid{padding:4px 3px 6px}.memory-polaroid b{font-size:8px}.poster-top{min-height:235px}.poster-top .couple-art{height:235px}.poster-note{font-size:12px}.poster-months{font-size:16px}.poster-bottom strong{font-size:15px}.bottom-cat{font-size:25px}}
 
+
+.complete-poster{position:relative;width:100%;max-width:500px;margin:0 auto;line-height:1}.complete-poster-art{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 26px #d84dff66;border:1px solid #b84cff}.complete-poster-copy{position:absolute;left:11%;top:40.5%;width:78%;height:34.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(3px,1.2vw,8px);padding:2px 4px;text-align:center;color:#f8eaff;overflow:hidden}.complete-poster-copy h3{margin:0 0 2px;color:#ff9be9;font:italic 700 clamp(13px,4vw,21px) Georgia,serif;text-shadow:0 0 8px #ff35c5}.complete-poster-copy p{margin:0;color:#f8eaff;font:italic clamp(7px,2.25vw,11px)/1.3 Georgia,serif;text-shadow:0 1px 4px #080016}.complete-poster-copy strong{color:#ff9be9;font:italic 700 clamp(8px,2.5vw,13px) Georgia,serif;text-shadow:0 0 8px #ff35c5}@media(min-width:600px){.complete-poster-copy{gap:9px}.complete-poster-copy p{font-size:12px;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -155,57 +157,17 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <p>Te quiero muchísimo, mi niña. Feliz nuestro primer año. 💜</p>
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
 <section class="final-surprise" id="finalSurprise" aria-label="Sorpresa final">
-<div class="poster-top"><div class="poster-note">Vos y yo...<br/>siempre ♡</div><div class="poster-months">12 Meses<br/><span>Juntos ♡</span></div><svg class="couple-art" viewBox="0 0 360 270" role="img" aria-label="Una pareja estilo anime abrazada bajo un cielo de luna y estrellas">
-<defs>
- <linearGradient id="nightSky" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#17133d"/><stop offset=".58" stop-color="#38235f"/><stop offset="1" stop-color="#11152f"/></linearGradient>
- <radialGradient id="moonGlow"><stop stop-color="#fff3fc" stop-opacity=".55"/><stop offset="1" stop-color="#d8baff" stop-opacity="0"/></radialGradient>
- <linearGradient id="pinkHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4b4d5"/><stop offset="1" stop-color="#a34e9e"/></linearGradient>
- <linearGradient id="blueHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8dd7f7"/><stop offset="1" stop-color="#4859a8"/></linearGradient>
- <linearGradient id="coatPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f28dc8"/><stop offset="1" stop-color="#793b82"/></linearGradient>
- <linearGradient id="coatBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7bc8ee"/><stop offset="1" stop-color="#33427f"/></linearGradient>
- <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
-</defs>
-<rect x="5" y="5" width="350" height="260" rx="25" fill="url(#nightSky)"/>
-<circle cx="276" cy="61" r="59" fill="url(#moonGlow)"/>
-<circle cx="276" cy="61" r="27" fill="#fff0f8"/>
-<circle cx="286" cy="53" r="25" fill="#29204f"/>
-<g fill="#fff4ff" class="twinkle"><path d="M58 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M208 35l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M322 113l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="113" cy="54" r="2.5"/><circle cx="179" cy="28" r="2"/><circle cx="310" cy="31" r="2"/></g>
-<path d="M5 199Q65 155 117 190Q176 146 231 188Q300 145 355 190V265H5Z" fill="#171936"/>
-<path d="M5 222Q75 184 132 219Q220 177 355 220V265H5Z" fill="#10152e"/>
-<g class="glow-heart" fill="#ff9cdb"><path d="M80 105c-12-16-34 2 0 27 34-25 12-43 0-27z"/><path d="M302 151c-8-11-23 1 0 18 23-17 8-29 0-18z"/></g>
-<!-- chica -->
-<path d="M68 260Q67 202 99 177Q123 161 153 177Q180 200 183 260Z" fill="url(#coatPink)" stroke="#ffb6df" stroke-width="2"/>
-<path d="M89 183Q70 142 81 102Q90 63 128 61Q170 63 176 107Q181 148 153 179L108 192Z" fill="url(#pinkHair)" stroke="#ffd0e9" stroke-width="2"/>
-<path d="M98 111Q98 82 128 78Q158 78 165 111Q169 147 143 161Q116 161 101 141Z" fill="#ffe0d8"/>
-<path d="M83 123Q65 77 102 52Q143 30 172 73Q181 91 169 119Q154 88 128 88Q105 88 91 119L91 157Q78 148 83 123Z" fill="url(#pinkHair)" stroke="#ffd0e9" stroke-width="2"/>
-<path d="M99 122q8 9 15 0M137 122q7 9 14 0" fill="none" stroke="#68416f" stroke-width="3" stroke-linecap="round"/>
-<path d="M116 143q12 9 23 0" fill="none" stroke="#d66f9e" stroke-width="2.5" stroke-linecap="round"/>
-<ellipse cx="103" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".55"/><ellipse cx="151" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".55"/>
-<path d="M85 181Q103 163 124 174Q143 161 166 183L178 260H66Z" fill="url(#coatPink)" stroke="#ffb6df" stroke-width="2"/>
-<path d="M142 184Q165 177 181 198" fill="none" stroke="#ffd1eb" stroke-width="9" stroke-linecap="round"/>
-<!-- chico -->
-<path d="M169 260Q173 199 203 176Q230 158 260 179Q287 204 291 260Z" fill="url(#coatBlue)" stroke="#a8e5ff" stroke-width="2"/>
-<path d="M185 177Q166 136 176 96Q186 55 225 52Q269 54 279 96Q287 141 255 178L211 191Z" fill="url(#blueHair)" stroke="#b9eaff" stroke-width="2"/>
-<path d="M193 107Q198 77 228 75Q258 76 267 108Q270 143 242 160Q214 160 198 140Z" fill="#ffdfd6"/>
-<path d="M177 117Q165 75 199 48Q239 22 274 61Q292 83 277 121Q257 86 230 84Q204 84 187 119L187 153Q172 141 177 117Z" fill="url(#blueHair)" stroke="#b9eaff" stroke-width="2"/>
-<path d="M199 121q8 8 15 0M238 121q7 8 14 0" fill="none" stroke="#3b477b" stroke-width="3" stroke-linecap="round"/>
-<path d="M216 143q11 8 22 0" fill="none" stroke="#d66f9e" stroke-width="2.5" stroke-linecap="round"/>
-<ellipse cx="204" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".5"/><ellipse cx="254" cy="135" rx="7" ry="4" fill="#f49ab5" opacity=".5"/>
-<path d="M190 183Q210 163 232 175Q255 163 277 185L290 260H174Z" fill="url(#coatBlue)" stroke="#a8e5ff" stroke-width="2"/>
-<!-- abrazo -->
-<path d="M150 193Q174 210 198 190" fill="none" stroke="#ffb8dc" stroke-width="10" stroke-linecap="round"/>
-<path d="M190 192Q169 211 150 198" fill="none" stroke="#9bdfff" stroke-width="8" stroke-linecap="round"/>
-<path d="M160 189q9-12 18 0q-9 12-18 0z" fill="#fff0fa"/>
-<g fill="#ff9bd9" class="floaty"><path d="M49 157c-7-10-21 1 0 16 21-15 7-26 0-16z"/><path d="M316 76c-6-8-17 1 0 13 17-12 6-21 0-13z"/></g>
-</svg><div class="poster-cat cat-left"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="cf" x2="1" y2="1"><stop stop-color="#fff9ff"/><stop offset=".55" stop-color="#e7d5ff"/><stop offset="1" stop-color="#b88ce0"/></linearGradient></defs><ellipse cx="60" cy="101" rx="37" ry="5" fill="#b84fff" opacity=".35"/><path d="M23 43L25 13Q26 6 33 12L49 27Q60 23 71 27L88 12Q95 7 96 16L98 45Q108 68 93 89Q79 105 60 105Q37 105 23 87Q12 66 23 43Z" fill="url(#cf)" stroke="#ffb6e8" stroke-width="2.5"/><path d="M30 42Q43 29 60 34Q79 29 91 43" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path d="M39 59Q46 67 53 59M67 59Q74 67 81 59" fill="none" stroke="#51416c" stroke-width="3.5" stroke-linecap="round"/><path d="M56 70Q60 66 64 70L60 74Z" fill="#e878b7"/><path d="M60 74Q54 82 48 76M60 74Q66 82 72 76" fill="none" stroke="#c56a9e" stroke-width="2" stroke-linecap="round"/><ellipse cx="39" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/><ellipse cx="81" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/></svg></div><div class="poster-cat cat-right"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="cf" x2="1" y2="1"><stop stop-color="#fff9ff"/><stop offset=".55" stop-color="#e7d5ff"/><stop offset="1" stop-color="#b88ce0"/></linearGradient></defs><ellipse cx="60" cy="101" rx="37" ry="5" fill="#b84fff" opacity=".35"/><path d="M23 43L25 13Q26 6 33 12L49 27Q60 23 71 27L88 12Q95 7 96 16L98 45Q108 68 93 89Q79 105 60 105Q37 105 23 87Q12 66 23 43Z" fill="url(#cf)" stroke="#ffb6e8" stroke-width="2.5"/><path d="M30 42Q43 29 60 34Q79 29 91 43" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path d="M39 59Q46 67 53 59M67 59Q74 67 81 59" fill="none" stroke="#51416c" stroke-width="3.5" stroke-linecap="round"/><path d="M56 70Q60 66 64 70L60 74Z" fill="#e878b7"/><path d="M60 74Q54 82 48 76M60 74Q66 82 72 76" fill="none" stroke="#c56a9e" stroke-width="2" stroke-linecap="round"/><ellipse cx="39" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/><ellipse cx="81" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/></svg></div></div>
-<div class="poster-letter"><div class="poster-title">♡ — Mi niña ♡ — ♡</div>
+<div class="complete-poster">
+<img class="complete-poster-art" src="poster.webp" alt="Ilustración anime violeta de una pareja abrazada bajo la luna, dos gatitos y cinco recuerdos estilo polaroid"/>
+<div class="complete-poster-copy">
+<h3>♡ Mi niña ♡</h3>
 <p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
 <p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
 <p>Estos 12 meses fueron increíbles, y quiero que sean solo el comienzo de muchos más a tu lado.</p>
-<div class="poster-love">Te amo mucho, mi niña ♡</div></div>
-<div class="memory-heading">📷 Nuestros recuerdos ♡</div>
-<div class="memory-strip"><div class="memory-polaroid"><div class="memory-art night"><svg viewBox="0 0 100 70"><defs><linearGradient id="a1" x2="0" y2="1"><stop stop-color="#171e55"/><stop offset="1" stop-color="#d47ac9"/></linearGradient></defs><rect width="100" height="70" fill="url(#a1)"/><circle cx="72" cy="18" r="12" fill="#fff0dd"/><path d="M0 53Q25 36 48 54T100 49V70H0" fill="#19152f"/><path d="M25 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="white"/></svg></div><b>Juntos ♡</b></div><div class="memory-polaroid"><div class="memory-art hands"><svg viewBox="0 0 100 70"><defs><linearGradient id="a2" x2="1" y2="1"><stop stop-color="#24113f"/><stop offset="1" stop-color="#c75aab"/></linearGradient></defs><rect width="100" height="70" fill="url(#a2)"/><path d="M20 70Q22 38 43 34L49 44 40 70M80 70Q78 38 57 34L51 44 60 70" fill="#ffd1dc"/><path d="M50 34C35 17 24 34 50 55C76 34 65 17 50 34" fill="#ff80ce"/></svg></div><b>Siempre ♡</b></div><div class="memory-polaroid"><div class="memory-art sunset"><svg viewBox="0 0 100 70"><defs><linearGradient id="a3" x2="0" y2="1"><stop stop-color="#f6a3c6"/><stop offset="1" stop-color="#49336f"/></linearGradient></defs><rect width="100" height="70" fill="url(#a3)"/><circle cx="50" cy="37" r="19" fill="#ffe0be"/><path d="M0 55Q28 40 50 55T100 52V70H0" fill="#211934"/></svg></div><b>12 Meses ♡</b></div><div class="memory-polaroid"><div class="memory-art kitty"><svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#8860a9"/><path d="M25 29L27 7 44 20Q50 17 56 20L74 7 76 31Q83 58 50 62Q17 58 25 29" fill="#fff0f8"/><path d="M36 38q6 6 12 0m5 0q6 6 12 0" fill="none" stroke="#59436f" stroke-width="3" stroke-linecap="round"/><path d="M47 47l3 3 3-3" fill="#e982b5"/></svg></div><b>Mi niña ♡</b></div><div class="memory-polaroid"><div class="memory-art heart"><svg viewBox="0 0 100 70"><defs><linearGradient id="a5" x2="1" y2="1"><stop stop-color="#100c2c"/><stop offset="1" stop-color="#8844a4"/></linearGradient></defs><rect width="100" height="70" fill="url(#a5)"/><path d="M50 55C8 29 29 7 50 27C71 7 92 29 50 55Z" fill="#ff86d1" stroke="#ffe0f5" stroke-width="2"/></svg></div><b>Te amo ♡</b></div></div>
-<div class="poster-bottom"><span class="bottom-cat"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="cf" x2="1" y2="1"><stop stop-color="#fff9ff"/><stop offset=".55" stop-color="#e7d5ff"/><stop offset="1" stop-color="#b88ce0"/></linearGradient></defs><ellipse cx="60" cy="101" rx="37" ry="5" fill="#b84fff" opacity=".35"/><path d="M23 43L25 13Q26 6 33 12L49 27Q60 23 71 27L88 12Q95 7 96 16L98 45Q108 68 93 89Q79 105 60 105Q37 105 23 87Q12 66 23 43Z" fill="url(#cf)" stroke="#ffb6e8" stroke-width="2.5"/><path d="M30 42Q43 29 60 34Q79 29 91 43" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path d="M39 59Q46 67 53 59M67 59Q74 67 81 59" fill="none" stroke="#51416c" stroke-width="3.5" stroke-linecap="round"/><path d="M56 70Q60 66 64 70L60 74Z" fill="#e878b7"/><path d="M60 74Q54 82 48 76M60 74Q66 82 72 76" fill="none" stroke="#c56a9e" stroke-width="2" stroke-linecap="round"/><ellipse cx="39" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/><ellipse cx="81" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/></svg></span><div><strong>Por muchos meses más, mi niña ♡</strong><small>Te amo, hoy y siempre ♡</small></div><span class="bottom-cat"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="cf" x2="1" y2="1"><stop stop-color="#fff9ff"/><stop offset=".55" stop-color="#e7d5ff"/><stop offset="1" stop-color="#b88ce0"/></linearGradient></defs><ellipse cx="60" cy="101" rx="37" ry="5" fill="#b84fff" opacity=".35"/><path d="M23 43L25 13Q26 6 33 12L49 27Q60 23 71 27L88 12Q95 7 96 16L98 45Q108 68 93 89Q79 105 60 105Q37 105 23 87Q12 66 23 43Z" fill="url(#cf)" stroke="#ffb6e8" stroke-width="2.5"/><path d="M30 42Q43 29 60 34Q79 29 91 43" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path d="M39 59Q46 67 53 59M67 59Q74 67 81 59" fill="none" stroke="#51416c" stroke-width="3.5" stroke-linecap="round"/><path d="M56 70Q60 66 64 70L60 74Z" fill="#e878b7"/><path d="M60 74Q54 82 48 76M60 74Q66 82 72 76" fill="none" stroke="#c56a9e" stroke-width="2" stroke-linecap="round"/><ellipse cx="39" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/><ellipse cx="81" cy="71" rx="7" ry="4" fill="#ff9fc9" opacity=".65"/></svg></span></div></section>
+<strong>Te amo mucho, mi niña ♡</strong>
+</div>
+</div>
+</section>
 </article>
 <div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
