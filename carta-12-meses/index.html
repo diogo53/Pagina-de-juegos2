@@ -98,6 +98,37 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .final-spark{animation:sparkPulse 2.8s ease-in-out infinite alternate;transform-origin:center}
 @keyframes sparkPulse{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.final-surprise{transition:none}.final-spark{animation:none}}
+
+/* Diseño inspirado en la ilustración de los 12 meses */
+.final-surprise{margin:32px -7px 0;padding:12px 10px 16px;border:1px solid #d85bff;background:radial-gradient(ellipse at 50% 20%,#24104d 0%,#090516 70%);box-shadow:0 0 24px #d23dff55, inset 0 0 24px #28104b;opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.final-surprise.visible{opacity:1;transform:translateY(0)}
+.poster-top{position:relative;min-height:245px;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 72% 16%,#7774ff 0 2px,transparent 3px),radial-gradient(circle at 16% 24%,#ff8bea 0 2px,transparent 3px),linear-gradient(145deg,#100a2b,#26104a 55%,#090d2c);border:1px solid #8b4cff;box-shadow:inset 0 0 35px #8d3cff55}
+.poster-top:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px);background-size:27px 27px;opacity:.38}
+.poster-top .couple-art{position:relative;z-index:1;width:100%;max-width:390px;height:245px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 0 12px #d84dff99)}
+.poster-note,.poster-months{position:absolute;z-index:2;top:14px;color:#ff9be9;font:italic 700 15px Georgia,serif;text-shadow:0 0 10px #ff3ec9}
+.poster-note{left:12px;text-align:left}.poster-months{right:12px;text-align:right;font-size:19px}.poster-months span{font-size:15px}
+.poster-cat{position:absolute;z-index:2;bottom:-4px;font-size:42px;filter:drop-shadow(0 0 8px #ff68d5)}.cat-left{left:2px}.cat-right{right:2px}
+.poster-letter{position:relative;margin:-2px 5px 0;padding:18px 15px 15px;border:2px solid #d65aff;border-radius:18px;background:rgba(5,4,19,.97);box-shadow:0 0 15px #dc4bff66,inset 0 0 22px #4c1a7b55;text-align:center}
+.poster-title{font:italic 700 clamp(25px,7vw,34px) Georgia,serif;color:#ff9be9;text-shadow:0 0 12px #ff35c5;margin-bottom:12px}
+.poster-letter p{font:italic 15px/1.45 Georgia,serif;color:#f8eaff;margin:0 auto 12px;max-width:360px}
+.poster-love{font:italic 700 20px Georgia,serif;color:#ff8bdc;text-shadow:0 0 10px #ff42c8;margin-top:12px}
+.memory-heading{margin:15px 0 10px;color:#ff91df;font:italic 700 21px Georgia,serif;text-shadow:0 0 10px #ff4cc9}
+.memory-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:5px 2px}
+.memory-polaroid{min-width:0;padding:5px 4px 7px;background:#f9eaff;border-radius:3px;box-shadow:0 3px 10px #0008;transform:rotate(-2deg);color:#26122d;font:italic 10px Georgia,serif;text-align:center}
+.memory-polaroid:nth-child(even){transform:rotate(2deg) translateY(4px)}
+.memory-art{height:65px;display:grid;place-items:center;margin-bottom:5px;border-radius:2px;font-size:28px;color:#fff;background:linear-gradient(145deg,#17103e,#6341a0)}
+.memory-art.night{background:linear-gradient(160deg,#101b52,#9a5fc6);font-size:25px}
+.memory-art.hands{background:linear-gradient(135deg,#251238,#8e4d9d);font-size:36px}
+.memory-art.sunset{background:linear-gradient(160deg,#ff9b9d,#633c86);font-size:35px}
+.memory-art.kitty{background:linear-gradient(145deg,#d8a9e8,#5d3b80);font-size:32px}
+.memory-art.heart{background:#100b24;color:#ff6bd4;font-size:44px}
+.memory-polaroid b{display:block;font-size:10px;white-space:nowrap}
+.poster-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:17px 0 2px;padding:15px 7px;border:2px solid #e85bff;border-radius:45% 45% 42% 42%;background:#10071f;box-shadow:0 0 18px #f34bff99;text-align:center}
+.poster-bottom strong{display:block;color:#ff91e2;font:italic 700 18px Georgia,serif;text-shadow:0 0 9px #ff2eb8}
+.poster-bottom small{display:block;margin-top:6px;color:#f6dcff;font:italic 14px Georgia,serif}
+.bottom-cat{font-size:32px;filter:drop-shadow(0 0 8px #ff6ad7)}
+@media(max-width:380px){.memory-strip{gap:4px}.memory-art{height:54px}.memory-polaroid{padding:4px 3px 6px}.memory-polaroid b{font-size:8px}.poster-top{min-height:210px}.poster-top .couple-art{height:210px}.poster-note{font-size:12px}.poster-months{font-size:16px}.poster-bottom strong{font-size:15px}.bottom-cat{font-size:25px}}
+
 </style>
 </head>
 <body>
@@ -124,8 +155,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <p>Te quiero muchísimo, mi niña. Feliz nuestro primer año. 💜</p>
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
 <section class="final-surprise" id="finalSurprise" aria-label="Sorpresa final">
-<div class="surprise-kicker">✦ UNA SORPRESA PARA VOS ✦</div>
-<svg class="couple-art" viewBox="0 0 360 270" role="img" aria-label="Una pareja estilo anime abrazada bajo un cielo de luna y estrellas">
+<div class="poster-top"><div class="poster-note">Vos y yo...<br/>siempre ♡</div><div class="poster-months">12 Meses<br/><span>Juntos ♡</span></div><svg class="couple-art" viewBox="0 0 360 270" role="img" aria-label="Una pareja estilo anime abrazada bajo un cielo de luna y estrellas">
 <defs>
  <linearGradient id="nightSky" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#17133d"/><stop offset=".58" stop-color="#38235f"/><stop offset="1" stop-color="#11152f"/></linearGradient>
  <radialGradient id="moonGlow"><stop stop-color="#fff3fc" stop-opacity=".55"/><stop offset="1" stop-color="#d8baff" stop-opacity="0"/></radialGradient>
@@ -167,14 +197,15 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <path d="M190 192Q169 211 150 198" fill="none" stroke="#9bdfff" stroke-width="8" stroke-linecap="round"/>
 <path d="M160 189q9-12 18 0q-9 12-18 0z" fill="#fff0fa"/>
 <g fill="#ff9bd9" class="floaty"><path d="M49 157c-7-10-21 1 0 16 21-15 7-26 0-16z"/><path d="M316 76c-6-8-17 1 0 13 17-12 6-21 0-13z"/></g>
-</svg>
-<div class="surprise-caption">
- <h3>Por muchos meses más, mi niña ♡</h3>
- <p>Si pudiera elegir mil veces, volvería a elegir cada momento que me trajo hasta vos.</p>
- <p class="surprise-last">Que esta sea una de tantas historias bonitas que nos quedan por vivir.</p>
- <div class="surprise-sign">Te amo, hoy y siempre <span>♥</span></div>
-</div>
-</section>
+</svg><span class="poster-cat cat-left">🐈‍⬛</span><span class="poster-cat cat-right">🐈</span></div>
+<div class="poster-letter"><div class="poster-title">♡ — Mi niña ♡ — ♡</div>
+<p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
+<p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
+<p>Estos 12 meses fueron increíbles, y quiero que sean solo el comienzo de muchos más a tu lado.</p>
+<div class="poster-love">Te amo mucho, mi niña ♡</div></div>
+<div class="memory-heading">📷 Nuestros recuerdos ♡</div>
+<div class="memory-strip"><div class="memory-polaroid"><div class="memory-art night">☾<br/>♡</div><b>Juntos ♡</b></div><div class="memory-polaroid"><div class="memory-art hands">♡</div><b>Siempre ♡</b></div><div class="memory-polaroid"><div class="memory-art sunset">♡</div><b>12 Meses ♡</b></div><div class="memory-polaroid"><div class="memory-art kitty">🐱</div><b>Mi niña ♡</b></div><div class="memory-polaroid"><div class="memory-art heart">♡</div><b>Te amo ♡</b></div></div>
+<div class="poster-bottom"><span class="bottom-cat">🐈‍⬛</span><div><strong>Por muchos meses más, mi niña ♡</strong><small>Te amo, hoy y siempre ♡</small></div><span class="bottom-cat">🐈</span></div></section>
 </article>
 <div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
