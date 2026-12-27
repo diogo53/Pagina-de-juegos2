@@ -144,6 +144,13 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .complete-poster{width:100%;max-width:760px;margin:0 auto;line-height:1}
 .complete-poster-art{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #d67bff;box-shadow:0 0 28px #d84dff66}
 @keyframes surpriseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.complete-poster{width:100%;max-width:540px;margin:0 auto;line-height:1}
+.complete-poster-art{display:block;width:100%;max-width:540px;height:auto;object-fit:contain;border-radius:18px 18px 0 0;border:1px solid #d67bff;box-shadow:0 0 20px #d84dff44;image-rendering:auto}
+.surprise-message{padding:22px 20px 25px;text-align:center;border:1px solid #d67bff;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(160deg,#170d2c,#090615);box-shadow:0 0 24px #d84dff44;color:#f8eaff}
+.surprise-message h3{margin:0 0 16px;color:#ff9be9;font:italic 700 clamp(23px,6vw,30px) Georgia,serif;text-shadow:0 0 9px #d84dff66}
+.surprise-message p{margin:0 0 15px;color:#f8eaff;font:italic clamp(16px,4.1vw,19px)/1.6 Georgia,serif}
+.surprise-message strong{display:block;margin-top:8px;color:#ff9be9;font:italic 700 clamp(18px,4.5vw,22px) Georgia,serif}
 </style>
 </head>
 <body>
@@ -171,13 +178,20 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
 <div class="surprise-invite">
 <p>Y todavía hay algo más para vos… ♡</p>
-<button type="button" id="showSurpriseBtn">Terminé de leer · ver nuestra sorpresa 💜</button>
+<button type="button" id="showSurpriseBtn">Sorpresa</button>
 </div>
 </article>
 <section class="final-surprise" id="finalSurprise" aria-label="Nuestro recuerdo especial" hidden>
 <div class="surprise-heading"><span>♡ UN RECUERDO PARA VOS ♡</span><h2>Vos y yo, mi niña</h2><p>Un pedacito de nuestra historia.</p></div>
 <div class="complete-poster">
 <img class="complete-poster-art" src="poster.webp" alt="Ilustración anime romántica de una pareja abrazada bajo la luna, gatitos y recuerdos estilo polaroid"/>
+<div class="surprise-message">
+<h3>♡ Mi niña ♡</h3>
+<p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
+<p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
+<p>Estos 12 meses fueron increíbles, y quiero que sean solo el comienzo de muchos más a tu lado.</p>
+<strong>Te amo mucho, mi niña ♡</strong>
+</div>
 </div>
 </section>
 </article>
@@ -185,7 +199,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
 </main>
 <script>
-const finalSurprise=document.getElementById('finalSurprise');const showSurpriseBtn=document.getElementById('showSurpriseBtn');if(finalSurprise&&showSurpriseBtn){showSurpriseBtn.addEventListener('click',()=>{finalSurprise.hidden=false;showSurpriseBtn.textContent='Nuestra sorpresa ♡';setTimeout(()=>finalSurprise.scrollIntoView({behavior:'smooth',block:'start'}),80);});}
+const finalSurprise=document.getElementById('finalSurprise');const showSurpriseBtn=document.getElementById('showSurpriseBtn');if(finalSurprise&&showSurpriseBtn){showSurpriseBtn.addEventListener('click',()=>{finalSurprise.hidden=false;showSurpriseBtn.textContent='Sorpresa';setTimeout(()=>finalSurprise.scrollIntoView({behavior:'smooth',block:'start'}),80);});}
 const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
 function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<12;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
 function fullScreenHeartBurst(){
