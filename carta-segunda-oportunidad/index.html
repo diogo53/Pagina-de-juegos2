@@ -38,8 +38,18 @@ h1{font-size:clamp(2.2rem,8vw,4.3rem);line-height:1.04;color:#fff8f6;text-shadow
 button{font:600 14px system-ui,sans-serif;border:0;border-radius:30px;padding:14px 22px;cursor:pointer;background:linear-gradient(135deg,#c87994,#a95373);color:white;box-shadow:0 7px 18px #8b4b6250;transition:transform .2s,filter .2s}
 button:hover{transform:translateY(-3px);filter:brightness(1.06)}
 button.secondary{background:#f8e7eb;color:#92536a;box-shadow:none;border:1px solid #edcbd5}
-#surprise{display:none;text-align:center;color:#a65c77;font-size:1.08rem;line-height:1.7;padding:18px 10px 0}
+#surprise{display:none;text-align:center;padding:22px 8px 0}
 #surprise.show{display:block;animation:rise .65s ease}
+.second-letter{position:relative;margin:22px auto 4px;max-width:610px;padding:clamp(24px,5vw,40px);border:1px solid #edcbd5;border-radius:18px;background:linear-gradient(145deg,#fffdfb,#fff0f3);box-shadow:0 18px 42px #9c60752b;text-align:left;overflow:hidden}
+.second-letter:before{content:"";position:absolute;inset:10px;border:1px solid #f1dce2;border-radius:12px;pointer-events:none}
+.second-letter>*{position:relative}
+.second-letter .eyebrow{text-align:center;color:#b8758b;font:11px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.second-letter h3{text-align:center;color:#a65372;font-size:clamp(1.55rem,4.5vw,2.1rem);line-height:1.2;margin:0 0 22px}
+.second-letter p{line-height:1.85;margin:0 0 16px;color:#67495a}
+.second-letter .closing{text-align:center;color:#a65372;font-style:italic;margin:22px 0 0}
+.second-letter .close-note{display:block;margin:20px auto 0;background:#f8e7eb;color:#92536a;box-shadow:none;border:1px solid #edcbd5}
+#surprise.show .second-letter{animation:letterUnfold .95s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+@keyframes letterUnfold{0%{opacity:0;transform:perspective(900px) rotateX(-22deg) translateY(-20px) scale(.96);clip-path:inset(0 0 100% 0)}70%{clip-path:inset(0 0 0 0)}100%{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(1)}}
 .footer{color:#ffedf0;font:12px system-ui,sans-serif;margin-top:28px;text-shadow:0 2px 8px #211321}
 .heart{position:fixed;z-index:10;pointer-events:none;bottom:-40px;color:#ffdce6;text-shadow:0 2px 12px #a44f75;animation:float 3.6s ease-out forwards}
 .sparkle{position:fixed;z-index:0;pointer-events:none;color:#ffe9ef;animation:twinkle 3s ease-in-out infinite}
@@ -75,7 +85,20 @@ button.secondary{background:#f8e7eb;color:#92536a;box-shadow:none;border:1px sol
   <button class="secondary" id="heartsBtn">Llenar de corazones ♡</button>
   <button class="secondary" id="againBtn">Volver a leer ↻</button>
  </div>
- <div id="surprise">No busco un comienzo perfecto, solo uno sincero… y si es con vos, me gustaría intentarlo. ♡</div>
+ <div id="surprise">
+  <article class="second-letter">
+   <div class="eyebrow">Una última cosita que quiero que sepas</div>
+   <h3>Si volvemos a encontrarnos…</h3>
+   <p>Hay algo que quizás no supe decirte como merecías: no extraño solamente tener a alguien a mi lado. Te extraño a vos, con tu forma de ser, tus ocurrencias, tus pequeños detalles y todas esas cosas que hacen que seas una persona única para mí.</p>
+   <p>También entiendo que querer volver no alcanza. Si alguna vez decidimos intentarlo otra vez, quiero que sea de una manera distinta: escuchándonos de verdad, hablando incluso cuando algo cueste, cuidando los sentimientos del otro y sin dejar que el orgullo pese más que lo que sentimos.</p>
+   <p>No quiero prometerte que nunca voy a equivocarme, porque sería decir algo que nadie puede asegurar. Quiero prometerte algo más sincero: que voy a hacerme cargo cuando me equivoque, que voy a aprender y que no voy a dar por sentado tu cariño. Quiero que puedas sentir tranquilidad, confianza y libertad para ser vos misma.</p>
+   <p>Si todavía queda en vos una pequeña parte que también quiera intentarlo, me encantaría que nos demos la oportunidad de conocernos de nuevo, sin apuros y sin exigir que todo sea perfecto. Y si necesitás tiempo, lo voy a respetar. Lo que sentís importa, incluso si tu respuesta no es la que espero.</p>
+   <p>Porque para mí volver no sería repetir la historia tal como fue. Sería escribir otra, con más madurez, más paciencia y más verdad. No quiero que vuelvas por estas palabras; quisiera que algún día puedas creerlo por lo que haga.</p>
+   <div class="divider"></div>
+   <p class="closing">Si hay un nuevo comienzo, quiero construirlo con vos, paso a paso. ♡</p>
+   <button class="close-note" id="closeSurprise">Guardar esta cartita ♡</button>
+  </article>
+ </div>
 </section>
 <div class="footer">Hecha con cariño, especialmente para vos ♡</div>
 </main>
@@ -85,9 +108,11 @@ function openLetter(){if(envelope.classList.contains('open'))return;envelope.cla
 envelope.addEventListener('click',openLetter);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
 function burst(n){const symbols=['♡','♥','✧','ღ'];for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=symbols[Math.floor(Math.random()*symbols.length)];h.style.left=Math.random()*100+'vw';h.style.animationDelay=(Math.random()*.8)+'s';h.style.fontSize=(18+Math.random()*25)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),4400)}}
-document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surprise').classList.toggle('show');burst(48)});
+const surprise=document.getElementById('surprise');
+document.getElementById('surpriseBtn').addEventListener('click',()=>{const opening=!surprise.classList.contains('show');surprise.classList.toggle('show');if(opening){burst(65);setTimeout(()=>surprise.scrollIntoView({behavior:'smooth',block:'center'}),180)}});
+document.getElementById('closeSurprise').addEventListener('click',()=>{surprise.classList.remove('show');document.getElementById('surpriseBtn').textContent='Volver a abrir la sorpresa ✨';document.getElementById('surpriseBtn').scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('heartsBtn').addEventListener('click',()=>burst(70));
-document.getElementById('againBtn').addEventListener('click',()=>{paper.classList.remove('show');envelope.classList.remove('open');hint.style.display='block';hint.textContent='Tocá el sobre para abrirlo';document.getElementById('surprise').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('againBtn').addEventListener('click',()=>{paper.classList.remove('show');envelope.classList.remove('open');hint.style.display='block';hint.textContent='Tocá el sobre para abrirlo';document.getElementById('surprise').classList.remove('show');document.getElementById('surpriseBtn').textContent='Sorpresa ✨';window.scrollTo({top:0,behavior:'smooth'})});
 for(let i=0;i<13;i++){const s=document.createElement('span');s.className='sparkle';s.textContent='✦';s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s)}
 </script>
 </body></html>
