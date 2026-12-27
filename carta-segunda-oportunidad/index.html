@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b263e">
+<title>Una segunda oportunidad ♡</title>
+<style>
+:root{--rose:#d889a0;--wine:#74465d;--paper:#fffaf6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#57394b;background:linear-gradient(145deg,rgba(33,22,42,.52),rgba(67,34,55,.68)),url("https://media.canva.com/v2/image-resize/format:PNG/height:112/quality:100/uri:ifs%3A%2F%2FM%2Fd27eabb7-23d1-417d-a5ce-19a6128f36d4/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAG7tLUWNvBro0kOTJrhHM7Sfk8OlSgQJ7uZUln5y89R7&exp=1798354106&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAMmkVi99oAE0aLwjbaYaiTTzUdmUxo_Sp46aft_G-n-W&signer=media-rpc&token=AAIAAU0AJGQyN2VhYmI3LTI3ZDEtNDE3ZC1hNWNlLTE5YTYxMjhmMzZkNAAAAAABorZB9pB3t3M6h8AFpHtF_bpgZ7OB0FX3hOaDAtZvlqA9C5xkYQ&x-canva-quality=thumbnail") center/cover fixed no-repeat;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,224,231,.16),transparent 55%)}
+main{position:relative;z-index:1;width:min(760px,100%);margin:auto;padding:clamp(28px,7vh,64px) 18px 50px;text-align:center}
+.kicker{color:#ffe9ef;letter-spacing:.22em;text-transform:uppercase;font:11px/1.4 system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,4.3rem);line-height:1.04;color:#fff8f6;text-shadow:0 4px 24px #241526;margin:12px 0}
+.subtitle{color:#fff0f1;font-size:clamp(1rem,3vw,1.2rem);margin:0 0 32px;text-shadow:0 2px 12px #241526}
+.envelope-wrap{perspective:1000px;margin:0 auto 12px;width:min(88vw,420px)}
+.envelope{position:relative;width:100%;height:260px;cursor:pointer;filter:drop-shadow(0 22px 28px #160d1c88);transition:transform .45s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:30px 0 0;background:#f7d5dd;border-radius:12px}
+.env-front{position:absolute;inset:30px 0 0;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#f9dbe1,#eab4c4)}
+.env-front:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.8%,#e9afc0 50%),linear-gradient(215deg,transparent 49.8%,#f4c6d1 50%)}
+.flap{position:absolute;top:30px;left:0;width:0;height:0;border-left: min(44vw,210px) solid transparent;border-right:min(44vw,210px) solid transparent;border-top:150px solid #dfa0b3;transform-origin:top;transition:transform .85s ease;z-index:5}
+.letter-peek{position:absolute;z-index:2;left:6%;width:88%;height:185px;bottom:18px;background:linear-gradient(#fffdfa,#fff1f2);border-radius:9px;display:grid;place-items:center;color:#a15c75;font-size:1.15rem;transition:transform 1s,bottom 1s;box-shadow:0 4px 18px #8a536233}
+.seal{position:absolute;z-index:6;top:115px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#b85f7b;color:white;font-size:34px;box-shadow:0 5px 14px #75415755;transition:opacity .35s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter-peek{transform:translateY(-150px);bottom:30px}
+.envelope.open .seal{opacity:0}
+.tap{color:#fff5f5;text-shadow:0 2px 10px #201324;font:14px system-ui,sans-serif;margin:16px 0 26px}
+.paper{display:none;text-align:left;background:rgba(255,250,246,.97);border:1px solid #f3d8df;border-radius:22px;padding:clamp(24px,6vw,46px);box-shadow:0 24px 70px #160d1c77;line-height:1.85;font-size:clamp(1rem,2.6vw,1.12rem);animation:rise .85s ease}
+.paper.show{display:block}
+.paper h2{text-align:center;color:#ad617c;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:0 0 24px}
+.paper p{margin:0 0 17px}
+.divider{width:70px;height:1px;background:#e6b9c6;margin:25px auto}
+.signature{text-align:right;color:#ad617c;font-style:italic;font-size:1.1rem;margin-top:25px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:30px;padding:14px 22px;cursor:pointer;background:linear-gradient(135deg,#c87994,#a95373);color:white;box-shadow:0 7px 18px #8b4b6250;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+button.secondary{background:#f8e7eb;color:#92536a;box-shadow:none;border:1px solid #edcbd5}
+#surprise{display:none;text-align:center;color:#a65c77;font-size:1.08rem;line-height:1.7;padding:18px 10px 0}
+#surprise.show{display:block;animation:rise .65s ease}
+.footer{color:#ffedf0;font:12px system-ui,sans-serif;margin-top:28px;text-shadow:0 2px 8px #211321}
+.heart{position:fixed;z-index:10;pointer-events:none;bottom:-40px;color:#ffdce6;text-shadow:0 2px 12px #a44f75;animation:float 3.6s ease-out forwards}
+.sparkle{position:fixed;z-index:0;pointer-events:none;color:#ffe9ef;animation:twinkle 3s ease-in-out infinite}
+@keyframes float{0%{opacity:0;transform:translateY(0) scale(.55) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-115vh) scale(1.5) rotate(35deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
+@media(max-width:460px){.envelope{height:230px}.flap{border-left-width:44vw;border-right-width:44vw;border-top-width:132px}.letter-peek{height:165px}.seal{top:105px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">Una carta desde el corazón</div>
+<h1>Una segunda oportunidad</h1>
+<p class="subtitle">Hay algo que me gustaría decirte…</p>
+<div class="envelope-wrap">
+ <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta">
+  <div class="env-back"></div><div class="letter-peek">Para vos, con todo mi cariño ♡</div><div class="env-front"></div><div class="flap"></div><div class="seal">♡</div>
+ </div>
+</div>
+<div class="tap" id="hint">Tocá el sobre para abrirlo</div>
+<section class="paper" id="paper" aria-live="polite">
+ <h2>Quiero volver a intentarlo</h2>
+ <p>No te escribo para borrar lo que pasó ni para hacer como si nada hubiera sucedido. Sé que hubo cosas que podrían haber sido diferentes, y también sé que las palabras solas no arreglan todo.</p>
+ <p>Pero si hay algo que todavía deseo, es poder demostrarte con hechos que puedo aprender de mis errores, cuidar lo que tenemos y hacer las cosas mejor.</p>
+ <p>Extraño esos momentos simples, las charlas, las risas y esa forma tan linda que teníamos de compartir el tiempo. No espero que todo vuelva a ser igual de un día para el otro; me gustaría que, si vos también lo sentís, podamos empezar despacito y construir algo más lindo.</p>
+ <p>No quiero presionarte ni pedirte una respuesta ahora. Solo quería que supieras que todavía tengo ganas de elegirte, de cuidarte y de intentarlo de verdad.</p>
+ <p>Si me das otra oportunidad, quiero que mis acciones hablen más fuerte que mis promesas.</p>
+ <div class="divider"></div>
+ <div class="signature">Con mucho cariño, para vos ♡</div>
+ <div class="actions">
+  <button id="surpriseBtn">Sorpresa ✨</button>
+  <button class="secondary" id="heartsBtn">Llenar de corazones ♡</button>
+  <button class="secondary" id="againBtn">Volver a leer ↻</button>
+ </div>
+ <div id="surprise">No busco un comienzo perfecto, solo uno sincero… y si es con vos, me gustaría intentarlo. ♡</div>
+</section>
+<div class="footer">Hecha con cariño, especialmente para vos ♡</div>
+</main>
+<script>
+const envelope=document.getElementById('envelope'),paper=document.getElementById('paper'),hint=document.getElementById('hint');
+function openLetter(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');hint.textContent='';setTimeout(()=>{paper.classList.add('show');hint.style.display='none';burst(28);paper.scrollIntoView({behavior:'smooth',block:'start'})},750)}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+function burst(n){const symbols=['♡','♥','✧','ღ'];for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=symbols[Math.floor(Math.random()*symbols.length)];h.style.left=Math.random()*100+'vw';h.style.animationDelay=(Math.random()*.8)+'s';h.style.fontSize=(18+Math.random()*25)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),4400)}}
+document.getElementById('surpriseBtn').addEventListener('click',()=>{document.getElementById('surprise').classList.toggle('show');burst(48)});
+document.getElementById('heartsBtn').addEventListener('click',()=>burst(70));
+document.getElementById('againBtn').addEventListener('click',()=>{paper.classList.remove('show');envelope.classList.remove('open');hint.style.display='block';hint.textContent='Tocá el sobre para abrirlo';document.getElementById('surprise').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})});
+for(let i=0;i<13;i++){const s=document.createElement('span');s.className='sparkle';s.textContent='✦';s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s)}
+</script>
+</body></html>
