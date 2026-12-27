@@ -131,6 +131,19 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 
 
 .complete-poster{position:relative;width:100%;max-width:500px;margin:0 auto;line-height:1}.complete-poster-art{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 26px #d84dff66;border:1px solid #b84cff}.complete-poster-copy{position:absolute;left:11%;top:40.5%;width:78%;height:34.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(3px,1.2vw,8px);padding:2px 4px;text-align:center;color:#f8eaff;overflow:hidden}.complete-poster-copy h3{margin:0 0 2px;color:#ff9be9;font:italic 700 clamp(13px,4vw,21px) Georgia,serif;text-shadow:0 0 8px #ff35c5}.complete-poster-copy p{margin:0;color:#f8eaff;font:italic clamp(7px,2.25vw,11px)/1.3 Georgia,serif;text-shadow:0 1px 4px #080016}.complete-poster-copy strong{color:#ff9be9;font:italic 700 clamp(8px,2.5vw,13px) Georgia,serif;text-shadow:0 0 8px #ff35c5}@media(min-width:600px){.complete-poster-copy{gap:9px}.complete-poster-copy p{font-size:12px;line-height:1.4}}
+
+.surprise-invite{margin:26px 0 6px;padding:22px 14px;text-align:center;border-top:1px solid #b84cff66}
+.surprise-invite p{margin:0 0 14px;color:#f4c9f1;font:italic 17px Georgia,serif}
+.surprise-invite button{display:block;width:100%;max-width:360px;margin:0 auto;padding:15px 18px;border:1px solid #e879ff;border-radius:18px;background:linear-gradient(135deg,#68218d,#a52c91);color:#fff;font-weight:700;font-size:15px;box-shadow:0 0 20px #d43aff66}
+.final-surprise{width:100%;margin:26px auto 20px;padding:18px 12px 22px;border:2px solid #d84bdf;border-radius:26px;background:linear-gradient(160deg,#170d2c,#090615 70%);box-shadow:0 0 28px #d84bdf55;animation:surpriseIn .7s ease both}
+.final-surprise[hidden]{display:none}
+.surprise-heading{text-align:center;margin:0 auto 16px}
+.surprise-heading span{color:#eaa0ed;letter-spacing:2px;font-size:11px;font-weight:700}
+.surprise-heading h2{margin:7px 0;color:#ff9be9;font:italic 700 clamp(23px,6vw,34px) Georgia,serif}
+.surprise-heading p{margin:0;color:#ead8f5;font:italic 15px Georgia,serif}
+.complete-poster{width:100%;max-width:760px;margin:0 auto;line-height:1}
+.complete-poster-art{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #d67bff;box-shadow:0 0 28px #d84dff66}
+@keyframes surpriseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -156,16 +169,15 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <p>Gracias por estos doce meses, por cada detalle y por hacerme sentir tantas cosas bonitas. Ojalá nos queden muchísimos momentos por vivir, recuerdos por crear y motivos para elegirnos cada día.</p>
 <p>Te quiero muchísimo, mi niña. Feliz nuestro primer año. 💜</p>
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
-<section class="final-surprise" id="finalSurprise" aria-label="Sorpresa final">
-<div class="complete-poster">
-<img class="complete-poster-art" src="poster.webp" alt="Ilustración anime violeta de una pareja abrazada bajo la luna, dos gatitos y cinco recuerdos estilo polaroid"/>
-<div class="complete-poster-copy">
-<h3>♡ Mi niña ♡</h3>
-<p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
-<p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
-<p>Estos 12 meses fueron increíbles, y quiero que sean solo el comienzo de muchos más a tu lado.</p>
-<strong>Te amo mucho, mi niña ♡</strong>
+<div class="surprise-invite">
+<p>Y todavía hay algo más para vos… ♡</p>
+<button type="button" id="showSurpriseBtn">Terminé de leer · ver nuestra sorpresa 💜</button>
 </div>
+</article>
+<section class="final-surprise" id="finalSurprise" aria-label="Nuestro recuerdo especial" hidden>
+<div class="surprise-heading"><span>♡ UN RECUERDO PARA VOS ♡</span><h2>Vos y yo, mi niña</h2><p>Un pedacito de nuestra historia.</p></div>
+<div class="complete-poster">
+<img class="complete-poster-art" src="poster.webp" alt="Ilustración anime romántica de una pareja abrazada bajo la luna, gatitos y recuerdos estilo polaroid"/>
 </div>
 </section>
 </article>
@@ -173,7 +185,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
 </main>
 <script>
-const finalSurprise=document.getElementById('finalSurprise');if(finalSurprise&&'IntersectionObserver'in window){const finalObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){finalSurprise.classList.add('visible');finalObserver.disconnect();}}),{threshold:.18});finalObserver.observe(finalSurprise);}else if(finalSurprise){finalSurprise.classList.add('visible');}
+const finalSurprise=document.getElementById('finalSurprise');const showSurpriseBtn=document.getElementById('showSurpriseBtn');if(finalSurprise&&showSurpriseBtn){showSurpriseBtn.addEventListener('click',()=>{finalSurprise.hidden=false;showSurpriseBtn.textContent='Nuestra sorpresa ♡';setTimeout(()=>finalSurprise.scrollIntoView({behavior:'smooth',block:'start'}),80);});}
 const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
 function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<12;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
 function fullScreenHeartBurst(){
