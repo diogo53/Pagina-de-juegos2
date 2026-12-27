@@ -55,11 +55,12 @@ h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#ff4eb5;text-shadow:2px 
 .card{display:none;position:relative;isolation:isolate;overflow:hidden;text-align:left;background:rgba(5,5,12,.91);border:2px solid #ff2da6;border-radius:18px;padding:25px 22px;margin-top:12px;box-shadow:0 12px 35px #8b68b322;animation:appear .7s ease}
 .card.show{display:block;animation:appear .9s cubic-bezier(.2,.75,.25,1) both}
 .card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:radial-gradient(circle at 12px 12px,#ff4eb5 2px,transparent 3px),radial-gradient(circle at 35px 38px,#245cff 2px,transparent 3px);background-size:58px 58px}
-.card-heart{position:absolute;z-index:0;display:block;pointer-events:none;color:#ff4eb5;opacity:.38;font-size:21px;line-height:1;animation:cardHeartFloat 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #ff2da688)}
-.card-heart:nth-child(3n){color:#4774ff;opacity:.42;animation-duration:9s}
-.card-heart:nth-child(4n){font-size:15px;opacity:.32;animation-duration:6s}
+.card-heart{position:absolute;z-index:0;display:block;pointer-events:none;color:#ff4eb5;opacity:0;font-size:22px;line-height:1;transform:scale(.45) rotate(-18deg);filter:drop-shadow(0 0 7px #ff2da688)}
+.card-heart:nth-child(3n){color:#4774ff}
+.card-heart:nth-child(4n){font-size:16px}
+.card-heart.revealed{animation:heartReveal 1.15s cubic-bezier(.2,.75,.25,1) both}
 .card>*:not(.card-heart){position:relative;z-index:1}
-@keyframes cardHeartFloat{from{transform:translateY(8px) rotate(-12deg)}to{transform:translateY(-12px) rotate(12deg)}}
+@keyframes heartReveal{0%{opacity:0;transform:scale(.35) rotate(-22deg)}55%{opacity:.48;transform:scale(1.18) rotate(9deg)}100%{opacity:.3;transform:scale(1) rotate(0)}}
 @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .card h2{text-align:center;color:#9665d2;font:900 24px Arial,sans-serif;margin:0 0 5px}
 .card .date{text-align:center;font-size:17px;margin:0 0 18px;color:#6d5483}
@@ -114,7 +115,7 @@ function fullScreenHeartBurst(){
  h.style.setProperty('--s',(.65+Math.random()*1.2).toFixed(2));h.style.setProperty('--r',(Math.random()*100-50)+'deg');h.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(h);}
  setTimeout(()=>{layer.classList.remove('active');layer.innerHTML='';},1800);
 }
-function addCardHearts(){if(card.querySelector('.card-heart'))return;for(let i=0;i<30;i++){const h=document.createElement('span');h.className='card-heart';h.textContent=i%4===0?'♡':'♥';h.style.left=(3+Math.random()*93)+'%';h.style.top=(2+Math.random()*95)+'%';h.style.animationDelay=(-Math.random()*7)+'s';card.appendChild(h);}}
+function addCardHearts(){if(card.querySelector('.card-heart'))return;const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}});},{threshold:.12});for(let i=0;i<24;i++){const h=document.createElement('span');h.className='card-heart';h.textContent=i%3===0?'♡':'♥';h.style.left=(i%2===0?4:91)+'%';h.style.top=(4+i*3.95)+'%';h.style.animationDelay=(i%4)*.08+'s';card.appendChild(h);observer.observe(h);}}
 function openLetter(){if(env.classList.contains('open'))return;clearTimeout(openTimer);env.classList.add('open');card.classList.remove('show');hint.textContent='Un momento… hay una sorpresa para vos 💜';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();setTimeout(burstHearts,450);clearInterval(heartTimer);openTimer=setTimeout(()=>{addCardHearts();card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';card.scrollIntoView({behavior:'auto',block:'start'});heartTimer=setInterval(burstHearts,3600);},1250);}
 function closeLetter(){clearTimeout(openTimer);env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
 env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});openBtn.addEventListener('click',openLetter);closeBtn.addEventListener('click',closeLetter);
