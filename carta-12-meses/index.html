@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para mi niña 💜</title>
 <style>
+html{background:#030307} .anime-bg{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:0;pointer-events:none;overflow:hidden;background:#030307}.anime-bg img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:1}.wrap{z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;padding:20px 14px;isolation:isolate}.card{background:rgba(5,5,12,.96);color:#fff;border-color:#ff2da6}.card p,.card .date{color:#f5efff}.card h2{color:#ff68c5}.hint{color:#f0b6e0}.footer{color:#d6c8ff}#heartExplosion{backdrop-filter:none!important;background:rgba(3,3,12,.12)!important}.big-heart{filter:none!important;will-change:transform,opacity}
+
 :root{--lila:#d97891;--lila2:#f8dce2;--morado:#a84f68;--tinta:#60464c}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:#030307;font-family:Georgia,serif;color:var(--tinta);overflow-x:hidden}
@@ -96,17 +98,17 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 </main>
 <script>
 const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
-function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<22;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
+function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<12;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
 function fullScreenHeartBurst(){
  const layer=document.getElementById('heartExplosion');layer.innerHTML='';layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
- const symbols=['💜','💗','💖','💕','❤️','💘','💝','💞'];
- for(let i=0;i<42;i++){const h=document.createElement('span');h.className='big-heart';h.textContent=symbols[i%symbols.length];
- const angle=(Math.PI*2*i/42)+(Math.random()-.5)*.35;const distance= Math.max(innerWidth,innerHeight)*(.38+Math.random()*.55);
+ const symbols=['💜','💗','💖','💕','❤️','💘'];
+ for(let i=0;i<20;i++){const h=document.createElement('span');h.className='big-heart';h.textContent=symbols[i%symbols.length];
+ const angle=(Math.PI*2*i/20)+(Math.random()-.5)*.35;const distance= Math.max(innerWidth,innerHeight)*(.38+Math.random()*.55);
  h.style.setProperty('--x',Math.cos(angle)*distance+'px');h.style.setProperty('--y',Math.sin(angle)*distance+'px');
  h.style.setProperty('--s',(.65+Math.random()*1.2).toFixed(2));h.style.setProperty('--r',(Math.random()*100-50)+'deg');h.style.animationDelay=(Math.random()*.12)+'s';layer.appendChild(h);}
  setTimeout(()=>{layer.classList.remove('active');layer.innerHTML='';},1800);
 }
-function openLetter(){if(env.classList.contains('open'))return;clearTimeout(openTimer);env.classList.add('open');card.classList.remove('show');hint.textContent='Un momento… hay una sorpresa para vos 💜';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();setTimeout(burstHearts,450);clearInterval(heartTimer);openTimer=setTimeout(()=>{card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';card.scrollIntoView({behavior:'smooth',block:'start'});heartTimer=setInterval(burstHearts,1800);},1250);}
+function openLetter(){if(env.classList.contains('open'))return;clearTimeout(openTimer);env.classList.add('open');card.classList.remove('show');hint.textContent='Un momento… hay una sorpresa para vos 💜';openBtn.style.display='none';closeBtn.style.display='inline-block';fullScreenHeartBurst();setTimeout(burstHearts,450);clearInterval(heartTimer);openTimer=setTimeout(()=>{card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';card.scrollIntoView({behavior:'auto',block:'start'});heartTimer=setInterval(burstHearts,3600);},1250);}
 function closeLetter(){clearTimeout(openTimer);env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
 env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});openBtn.addEventListener('click',openLetter);closeBtn.addEventListener('click',closeLetter);
 </script>
