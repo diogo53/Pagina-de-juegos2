@@ -145,15 +145,20 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .complete-poster-art{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #d67bff;box-shadow:0 0 28px #d84dff66}
 @keyframes surpriseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-.complete-poster{position:relative;width:100%;max-width:540px;margin:0 auto;line-height:1;overflow:hidden;border:2px solid #d85aff;border-radius:24px;background:#090512;box-shadow:0 0 32px #d84dff77,inset 0 0 18px #9e35d533}
+
+/* Ajuste fino del marco de la sorpresa: todo el texto queda dentro de la ilustración */
+.final-surprise{margin:22px auto 18px;padding:0;border:0;background:transparent;box-shadow:none}
+.complete-poster{position:relative;width:100%;max-width:540px;margin:0 auto;line-height:1;overflow:hidden;border:2px solid #d85aff;border-radius:25px;background:#090512;box-shadow:0 0 30px #d84dff66,inset 0 0 18px #9e35d533}
 .complete-poster-art{display:block;width:100%;height:auto;max-width:none;object-fit:contain;border:0;border-radius:0;box-shadow:none}
-.surprise-overlay{position:absolute;left:8%;top:39%;width:84%;padding:clamp(10px,3vw,19px) clamp(9px,3.4vw,20px);box-sizing:border-box;text-align:center;border:1px solid #ed91ff;border-radius:18px;background:linear-gradient(155deg,rgba(13,5,28,.94),rgba(20,5,35,.91));box-shadow:0 0 20px #df55ff77,inset 0 0 16px #a337cf33;color:#fff4ff}
-.surprise-eyebrow{display:block;color:#f2b5f3;letter-spacing:1.5px;font-size:clamp(8px,2.4vw,11px);font-weight:700}
-.surprise-overlay h2{margin:7px 0 4px;color:#ff9be9;font:italic 700 clamp(19px,5vw,27px) Georgia,serif;text-shadow:0 0 10px #e84dff99}
-.surprise-subtitle{margin:0 0 10px;color:#ead8f5;font:italic clamp(10px,2.8vw,14px) Georgia,serif}
-.surprise-copy p{margin:0 0 9px;color:#fff7ff;font:italic clamp(10px,2.8vw,14px)/1.35 Georgia,serif;text-shadow:0 1px 4px #000}
-.surprise-overlay strong{display:block;margin-top:8px;color:#ff9be9;font:italic 700 clamp(13px,3.4vw,18px) Georgia,serif;text-shadow:0 0 9px #d84dff88}
-@media(min-width:600px){.surprise-overlay{top:38%;padding:18px 22px}.surprise-copy p{font-size:15px;line-height:1.45;margin-bottom:11px}}
+.surprise-overlay{position:absolute;left:7%;top:43%;bottom:8%;width:86%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:clamp(8px,2.6vw,15px) clamp(9px,3vw,17px);text-align:center;border:1.5px solid #ed91ff;border-radius:18px;background:linear-gradient(155deg,rgba(10,3,23,.96),rgba(17,4,30,.95));box-shadow:0 0 18px #df55ff66,inset 0 0 15px #a337cf33;color:#fff4ff}
+.surprise-eyebrow{display:block;color:#f2b5f3;letter-spacing:1.2px;font-size:clamp(8px,2.1vw,10px);font-weight:700}
+.surprise-overlay h2{margin:5px 0 3px;color:#ff9be9;font:italic 700 clamp(19px,4.7vw,25px) Georgia,serif;text-shadow:0 0 10px #e84dff99}
+.surprise-subtitle{margin:0 0 8px;color:#ead8f5;font:italic clamp(10px,2.5vw,13px) Georgia,serif}
+.surprise-copy{width:100%}
+.surprise-copy p{margin:0 0 7px;color:#fff7ff;font:italic clamp(10px,2.35vw,12px)/1.28 Georgia,serif;text-shadow:0 1px 4px #000}
+.surprise-overlay strong{display:block;margin-top:4px;color:#ff9be9;font:italic 700 clamp(12px,3vw,16px) Georgia,serif;text-shadow:0 0 9px #d84dff88}
+@media(min-width:600px){.surprise-overlay{top:42%;bottom:8%;padding:14px 20px}.surprise-copy p{font-size:14px;line-height:1.35;margin-bottom:9px}}
+@media(max-width:380px){.surprise-overlay{left:6%;width:88%;top:41%;bottom:7%;padding:7px 8px}.surprise-eyebrow{font-size:7px}.surprise-overlay h2{font-size:18px}.surprise-subtitle{font-size:9px;margin-bottom:5px}.surprise-copy p{font-size:9px;line-height:1.2;margin-bottom:5px}.surprise-overlay strong{font-size:11px;margin-top:2px}}
 </style>
 </head>
 <body>
