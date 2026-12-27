@@ -74,6 +74,15 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .footer{font:12px Arial,sans-serif;color:#b7b7d8;margin-top:22px}
 @media(max-width:380px){.envelope-area{height:260px}.envelope{height:195px}.letter{height:170px}.open .letter{transform:translateY(-130px)}.card{padding:21px 17px}}
 @media(prefers-reduced-motion:reduce){.float-heart{animation-duration:.7s}.flap,.letter{transition-duration:.2s}}
+
+.final-surprise{margin:30px -4px 4px;padding:18px 12px 22px;text-align:center;border:1px solid #a64dff88;border-radius:20px;background:radial-gradient(ellipse at 50% 15%,#29205b 0%,#090817 72%);box-shadow:0 0 24px #a64dff22;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.final-surprise.visible{opacity:1;transform:translateY(0) scale(1)}
+.final-surprise h3{margin:8px 0 6px;font:800 clamp(20px,6vw,27px) Arial,sans-serif;color:#ff79d2;text-shadow:0 0 12px #ff39b8}
+.final-surprise p{margin:5px 0;color:#f5eaff;font-size:15px}
+.couple-art{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px #b14cff55)}
+.final-spark{animation:sparkPulse 2.8s ease-in-out infinite alternate;transform-origin:center}
+@keyframes sparkPulse{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.final-surprise{transition:none}.final-spark{animation:none}}
 </style>
 </head>
 <body>
@@ -99,12 +108,40 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <p>Gracias por estos doce meses, por cada detalle y por hacerme sentir tantas cosas bonitas. Ojalá nos queden muchísimos momentos por vivir, recuerdos por crear y motivos para elegirnos cada día.</p>
 <p>Te quiero muchísimo, mi niña. Feliz nuestro primer año. 💜</p>
 <div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
+<section class="final-surprise" id="finalSurprise" aria-label="Sorpresa final">
+<svg class="couple-art" viewBox="0 0 340 220" role="img" aria-label="Ilustración romántica de una pareja anime bajo la luna">
+<defs><linearGradient id="skyGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29205f"/><stop offset="1" stop-color="#090817"/></linearGradient><linearGradient id="hairA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17152e"/><stop offset="1" stop-color="#6842a5"/></linearGradient><linearGradient id="hairB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14152d"/><stop offset="1" stop-color="#315bd0"/></linearGradient></defs>
+<circle cx="170" cy="106" r="95" fill="url(#skyGlow)"/>
+<circle cx="265" cy="48" r="25" fill="#e7d9ff" opacity=".95"/><circle cx="275" cy="40" r="25" fill="#29205f"/>
+<g fill="#fff" class="final-spark"><path d="M42 47l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M292 112l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M90 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+<path d="M36 188Q90 143 142 176Q196 138 304 188V220H36Z" fill="#16122f"/>
+<!-- personaje izquierdo -->
+<path d="M69 183Q52 124 78 76Q89 32 139 48Q176 64 160 133L151 188Z" fill="url(#hairA)" stroke="#a66bff" stroke-width="2"/>
+<path d="M88 104Q79 69 111 57Q144 47 157 82Q165 115 145 139L105 139Q88 127 88 104Z" fill="#f3c9c9"/>
+<path d="M82 94Q68 44 112 35Q155 27 168 77Q148 61 132 65Q109 67 95 93L91 130Q77 117 82 94Z" fill="url(#hairA)" stroke="#a66bff" stroke-width="2"/>
+<path d="M111 111q7 7 14 0M136 111q5 6 10 0" fill="none" stroke="#633d83" stroke-width="2" stroke-linecap="round"/>
+<path d="M119 126q9 7 18 0" fill="none" stroke="#d46b9c" stroke-width="2" stroke-linecap="round"/>
+<path d="M64 220Q66 164 105 151L137 154Q168 172 172 220" fill="#25214e" stroke="#a66bff" stroke-width="2"/>
+<!-- personaje derecho -->
+<path d="M169 185Q158 116 185 67Q216 25 268 53Q303 84 282 166L269 190Z" fill="url(#hairB)" stroke="#5795ff" stroke-width="2"/>
+<path d="M191 106Q190 69 222 61Q254 56 269 88Q275 124 247 142L207 138Q193 127 191 106Z" fill="#f5cccc"/>
+<path d="M182 96Q177 43 224 36Q277 30 290 83Q265 62 244 69Q219 70 200 100L198 139Q180 126 182 96Z" fill="url(#hairB)" stroke="#5795ff" stroke-width="2"/>
+<path d="M208 111q7 7 14 0M237 111q5 6 10 0" fill="none" stroke="#633d83" stroke-width="2" stroke-linecap="round"/>
+<path d="M218 127q9 7 18 0" fill="none" stroke="#d46b9c" stroke-width="2" stroke-linecap="round"/>
+<path d="M165 220Q171 164 210 151L245 153Q281 170 286 220" fill="#202c61" stroke="#5795ff" stroke-width="2"/>
+<path d="M147 151q11-16 23 0q-11 12-23 0" fill="#ff78cf"/><path d="M151 151q-4-9-10-6M166 151q4-9 10-6" fill="none" stroke="#ff78cf" stroke-width="2"/>
+<g class="final-spark" fill="#ff80d8"><path d="M53 132c-9-12-25 1 0 19 25-18 9-31 0-19z"/><path d="M300 145c-7-9-19 1 0 14 19-13 7-23 0-14z"/></g>
+</svg>
+<h3>Por muchos meses más, mi niña ♡</h3>
+<p>Que esta sea una de tantas historias bonitas que nos quedan por vivir.</p>
+<p style="color:#ff9bdc;font-weight:bold">Te amo, hoy y siempre ♡</p>
+</section>
 </article>
 <div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
 </main>
 <script>
-const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
+const finalSurprise=document.getElementById('finalSurprise');if(finalSurprise&&'IntersectionObserver'in window){const finalObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){finalSurprise.classList.add('visible');finalObserver.disconnect();}}),{threshold:.18});finalObserver.observe(finalSurprise);}else if(finalSurprise){finalSurprise.classList.add('visible');}\nconst env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer,openTimer;
 function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<12;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
 function fullScreenHeartBurst(){
  const layer=document.getElementById('heartExplosion');layer.innerHTML='';layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
