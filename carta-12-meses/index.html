@@ -107,7 +107,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .poster-top .couple-art{position:relative;z-index:1;width:100%;max-width:390px;height:245px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 0 12px #d84dff99)}
 .poster-note,.poster-months{position:absolute;z-index:2;top:14px;color:#ff9be9;font:italic 700 15px Georgia,serif;text-shadow:0 0 10px #ff3ec9}
 .poster-note{left:12px;text-align:left}.poster-months{right:12px;text-align:right;font-size:19px}.poster-months span{font-size:15px}
-.poster-cat{position:absolute;z-index:2;bottom:-4px;font-size:42px;filter:drop-shadow(0 0 8px #ff68d5)}.cat-left{left:2px}.cat-right{right:2px}
+.poster-cat{position:absolute;z-index:2;bottom:-5px;width:49px;height:53px;filter:drop-shadow(0 0 9px #ff68d5)}.cat-right{transform:scaleX(-1)}.cat-illustration{display:block;width:100%;height:100%}.cat-left{left:2px}.cat-right{right:2px}
 .poster-letter{position:relative;margin:-2px 5px 0;padding:18px 15px 15px;border:2px solid #d65aff;border-radius:18px;background:rgba(5,4,19,.97);box-shadow:0 0 15px #dc4bff66,inset 0 0 22px #4c1a7b55;text-align:center}
 .poster-title{font:italic 700 clamp(25px,7vw,34px) Georgia,serif;color:#ff9be9;text-shadow:0 0 12px #ff35c5;margin-bottom:12px}
 .poster-letter p{font:italic 15px/1.45 Georgia,serif;color:#f8eaff;margin:0 auto 12px;max-width:360px}
@@ -116,7 +116,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .memory-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:5px 2px}
 .memory-polaroid{min-width:0;padding:5px 4px 7px;background:#f9eaff;border-radius:3px;box-shadow:0 3px 10px #0008;transform:rotate(-2deg);color:#26122d;font:italic 10px Georgia,serif;text-align:center}
 .memory-polaroid:nth-child(even){transform:rotate(2deg) translateY(4px)}
-.memory-art{height:65px;display:grid;place-items:center;margin-bottom:5px;border-radius:2px;font-size:28px;color:#fff;background:linear-gradient(145deg,#17103e,#6341a0)}
+.memory-art{height:65px;display:grid;place-items:center;overflow:hidden;margin-bottom:5px;border-radius:2px;background:linear-gradient(145deg,#17103e,#6341a0)}.memory-art svg{display:block;width:100%;height:100%;object-fit:cover}
 .memory-art.night{background:linear-gradient(160deg,#101b52,#9a5fc6);font-size:25px}
 .memory-art.hands{background:linear-gradient(135deg,#251238,#8e4d9d);font-size:36px}
 .memory-art.sunset{background:linear-gradient(160deg,#ff9b9d,#633c86);font-size:35px}
@@ -126,7 +126,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 .poster-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:17px 0 2px;padding:15px 7px;border:2px solid #e85bff;border-radius:45% 45% 42% 42%;background:#10071f;box-shadow:0 0 18px #f34bff99;text-align:center}
 .poster-bottom strong{display:block;color:#ff91e2;font:italic 700 18px Georgia,serif;text-shadow:0 0 9px #ff2eb8}
 .poster-bottom small{display:block;margin-top:6px;color:#f6dcff;font:italic 14px Georgia,serif}
-.bottom-cat{font-size:32px;filter:drop-shadow(0 0 8px #ff6ad7)}
+.bottom-cat{display:block;width:38px;height:38px;filter:drop-shadow(0 0 8px #ff6ad7)}.bottom-cat .cat-illustration{width:100%;height:100%}
 @media(max-width:380px){.memory-strip{gap:4px}.memory-art{height:54px}.memory-polaroid{padding:4px 3px 6px}.memory-polaroid b{font-size:8px}.poster-top{min-height:210px}.poster-top .couple-art{height:210px}.poster-note{font-size:12px}.poster-months{font-size:16px}.poster-bottom strong{font-size:15px}.bottom-cat{font-size:25px}}
 
 </style>
@@ -197,7 +197,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <path d="M190 192Q169 211 150 198" fill="none" stroke="#9bdfff" stroke-width="8" stroke-linecap="round"/>
 <path d="M160 189q9-12 18 0q-9 12-18 0z" fill="#fff0fa"/>
 <g fill="#ff9bd9" class="floaty"><path d="M49 157c-7-10-21 1 0 16 21-15 7-26 0-16z"/><path d="M316 76c-6-8-17 1 0 13 17-12 6-21 0-13z"/></g>
-</svg><span class="poster-cat cat-left">🐈‍⬛</span><span class="poster-cat cat-right">🐈</span></div>
+</svg><div class="poster-cat cat-left"><svg class="cat-illustration" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="furA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0fb"/><stop offset="1" stop-color="#c7a0ed"/></linearGradient></defs><path d="M17 42L20 12Q22 7 28 14L42 27Q51 23 60 27L76 13Q82 8 83 17L84 44Q91 57 83 73Q73 91 50 91Q25 91 16 72Q9 56 17 42Z" fill="url(#furA)" stroke="#ff9ce8" stroke-width="3"/><path d="M29 52Q36 45 43 52M58 52Q65 45 72 52" fill="none" stroke="#553d78" stroke-width="3.5" stroke-linecap="round"/><path d="M46 64Q50 68 54 64" fill="none" stroke="#d66da9" stroke-width="3" stroke-linecap="round"/><path d="M50 59l-4 3h8z" fill="#e985b7"/><path d="M13 60L2 57M14 68L3 70M87 60l11-3M86 68l11 2" stroke="#f6d8ff" stroke-width="2" stroke-linecap="round"/><path d="M20 37Q35 22 50 31Q66 22 80 37" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></svg></div><div class="poster-cat cat-right"><svg class="cat-illustration" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="furB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0fb"/><stop offset="1" stop-color="#c7a0ed"/></linearGradient></defs><path d="M17 42L20 12Q22 7 28 14L42 27Q51 23 60 27L76 13Q82 8 83 17L84 44Q91 57 83 73Q73 91 50 91Q25 91 16 72Q9 56 17 42Z" fill="url(#furB)" stroke="#ff9ce8" stroke-width="3"/><path d="M29 52Q36 45 43 52M58 52Q65 45 72 52" fill="none" stroke="#553d78" stroke-width="3.5" stroke-linecap="round"/><path d="M46 64Q50 68 54 64" fill="none" stroke="#d66da9" stroke-width="3" stroke-linecap="round"/><path d="M50 59l-4 3h8z" fill="#e985b7"/><path d="M13 60L2 57M14 68L3 70M87 60l11-3M86 68l11 2" stroke="#f6d8ff" stroke-width="2" stroke-linecap="round"/><path d="M20 37Q35 22 50 31Q66 22 80 37" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></svg></div></div>
 <div class="poster-letter"><div class="poster-title">♡ — Mi niña ♡ — ♡</div>
 <p>Hace 12 meses que empezamos esta historia, y cada día que pasa me doy cuenta de lo mucho que te amo. Gracias por estar, por hacerme feliz, por tus locuras, por tu cariño y por ser vos.</p>
 <p>Con vos todo es diferente, todo se siente mejor, y no importa qué pase, siempre voy a elegirte.</p>
@@ -205,7 +205,7 @@ button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
 <div class="poster-love">Te amo mucho, mi niña ♡</div></div>
 <div class="memory-heading">📷 Nuestros recuerdos ♡</div>
 <div class="memory-strip"><div class="memory-polaroid"><div class="memory-art night">☾<br/>♡</div><b>Juntos ♡</b></div><div class="memory-polaroid"><div class="memory-art hands">♡</div><b>Siempre ♡</b></div><div class="memory-polaroid"><div class="memory-art sunset">♡</div><b>12 Meses ♡</b></div><div class="memory-polaroid"><div class="memory-art kitty">🐱</div><b>Mi niña ♡</b></div><div class="memory-polaroid"><div class="memory-art heart">♡</div><b>Te amo ♡</b></div></div>
-<div class="poster-bottom"><span class="bottom-cat">🐈‍⬛</span><div><strong>Por muchos meses más, mi niña ♡</strong><small>Te amo, hoy y siempre ♡</small></div><span class="bottom-cat">🐈</span></div></section>
+<div class="poster-bottom"><span class="bottom-cat">${cat()}</span><div><strong>Por muchos meses más, mi niña ♡</strong><small>Te amo, hoy y siempre ♡</small></div><span class="bottom-cat">${cat(true)}</span></div></section>
 </article>
 <div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
 <div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
