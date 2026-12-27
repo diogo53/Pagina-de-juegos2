@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niño lindo 💜</title>
+<style>
+:root{--lila:#a879e8;--lila2:#e8d8ff;--morado:#7042b5;--tinta:#51405f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:linear-gradient(145deg,#f5edff,#fff8fc 55%,#eee4ff);font-family:Georgia,serif;color:var(--tinta);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#b99ae9 1px,transparent 1px);background-size:22px 22px}
+.wrap{width:min(100%,440px);text-align:center;position:relative}
+.topline{font:700 12px Arial,sans-serif;letter-spacing:3px;color:#9a75c5;margin-bottom:18px}
+h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#9865d7;text-shadow:2px 3px 0 #e1caff;margin:0 0 8px}
+.subtitle{font-size:22px;margin:0 0 28px;color:#4e3a62}
+.envelope-area{height:290px;display:grid;place-items:center;perspective:1000px;position:relative}
+.heart-layer{position:absolute;inset:-35px 0 0;pointer-events:none;overflow:visible;z-index:8}
+.float-heart{position:absolute;bottom:5px;left:50%;font-size:22px;opacity:0;animation:heartFly 2.2s ease-out forwards;filter:drop-shadow(0 3px 3px #b58be755)}
+@keyframes heartFly{0%{transform:translate(-50%,0) scale(.35) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.25) rotate(var(--rot));opacity:0}}
+.envelope{width:min(90vw,350px);height:220px;position:relative;cursor:pointer;filter:drop-shadow(0 14px 15px #9c7bc533);transition:transform .3s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:#c6a5f4;border-radius:12px}
+.letter{position:absolute;left:7%;width:86%;height:190px;bottom:12px;background:#fffdfd;border-radius:9px;padding:18px 15px;transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index .1s;z-index:2;box-shadow:0 2px 12px #68469b22}
+.letter h2{font:800 18px Arial,sans-serif;color:#9564d1;margin:3px 0 8px}
+.letter p{font-size:13px;line-height:1.45;margin:0}
+.front{position:absolute;inset:0;background:#b78ce9;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:3}
+.flap{position:absolute;inset:0;background:#d5bafa;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);font-size:42px;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-150px);z-index:5;transition-delay:.35s}
+.open .seal{opacity:0}
+.hint{font:600 13px Arial,sans-serif;color:#8b69b3;margin-top:4px}
+.card{display:none;text-align:left;background:#fffdfd;border:2px solid #e5d4fa;border-radius:18px;padding:25px 22px;margin-top:12px;box-shadow:0 12px 35px #8b68b322;animation:appear .7s ease}
+.card.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.card h2{text-align:center;color:#9665d2;font:900 24px Arial,sans-serif;margin:0 0 5px}
+.card .date{text-align:center;font-size:17px;margin:0 0 18px;color:#6d5483}
+.card p{font-size:16px;line-height:1.7;margin:0 0 14px}
+.sign{text-align:right;color:#8d61c6;font-style:italic;font-weight:bold;margin-top:20px}
+.decor{text-align:center;font-size:24px;letter-spacing:8px;margin:14px 0}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:12px 19px;background:#9868d5;color:white;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 5px 12px #8c62bd33}
+button.secondary{background:#eadfff;color:#7042a9}
+button:focus-visible{outline:3px solid #5d3194;outline-offset:3px}
+.footer{font:12px Arial,sans-serif;color:#a18bb5;margin-top:22px}
+@media(max-width:380px){.envelope-area{height:260px}.envelope{height:195px}.letter{height:170px}.open .letter{transform:translateY(-130px)}.card{padding:21px 17px}}
+@media(prefers-reduced-motion:reduce){.float-heart{animation-duration:.7s}.flap,.letter{transition-duration:.2s}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="topline">UNA CARTITA HECHA CON MUCHO AMOR</div>
+<h1>MI NIÑO LINDO 💜</h1>
+<p class="subtitle">12 meses juntitos</p>
+<section class="envelope-area" aria-label="Sobre de una carta">
+<div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta">
+<div class="env-back"></div><div class="letter"><h2>Para mi personita favorita</h2><p>Hay algo muy lindo esperándote adentro… ♡</p><div style="font-size:25px;margin-top:8px">💌</div></div>
+<div class="front"></div><div class="flap"></div><div class="seal">💜</div>
+</div>
+</section>
+<div class="hint" id="hint">Tocá el sobre para abrir tu cartita ♡</div>
+<article class="card" id="card">
+<div class="decor">♡ ✿ ♡</div><h2>Para mi niño lindo</h2><p class="date">Felices 12 meses, mi amor</p>
+<p>Hoy cumplimos doce meses juntitos y no quería dejar pasar este día sin recordarte lo importante que sos para mí. Capaz para algunos doce meses parezcan poquito, pero para mí significan un montón, porque cada momento con vos se volvió un recuerdo que guardo con muchísimo cariño.</p>
+<p>Me hace feliz tenerte en mi vida, compartir nuestras charlas, nuestras risas, los mensajes, las videollamadas y hasta esos pequeños momentos que parecen simples, pero que con vos se vuelven especiales. Aunque a veces la distancia se haga sentir, quiero que sepas que mis ganas de compartir cosas con vos siguen estando.</p>
+<p>No espero que todo sea perfecto. Quiero que aprendamos de a poquito, que podamos hablar de lo que nos pasa, cuidarnos y seguir construyendo algo lindo, a nuestro ritmo. Quizás no siempre encuentre las palabras exactas para demostrarte lo que siento, pero nunca quiero que dudes de lo mucho que te quiero.</p>
+<p>Gracias por estos doce meses, por cada detalle y por hacerme sentir tantas cosas bonitas. Ojalá nos queden muchísimos momentos por vivir, recuerdos por crear y motivos para elegirnos cada día.</p>
+<p>Te quiero muchísimo, mi niño lindo. Feliz nuestro primer año. 💜</p>
+<div class="decor">♡ 💜 ♡</div><p class="sign">Con muchísimo cariño, para vos.</p>
+</article>
+<div class="actions"><button id="openBtn">Abrir mi carta 💌</button><button class="secondary" id="closeBtn" style="display:none">Cerrar carta</button></div>
+<div class="footer">Hecha especialmente para vos · 12 meses ♡</div>
+</main>
+<script>
+const env=document.getElementById('envelope'),card=document.getElementById('card'),hint=document.getElementById('hint'),openBtn=document.getElementById('openBtn'),closeBtn=document.getElementById('closeBtn'),heartLayer=document.getElementById('heartLayer');let heartTimer;
+function burstHearts(){const hearts=['💜','💗','💕','💖','❤️','♡'];for(let i=0;i<22;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];heart.style.setProperty('--dx',`${Math.round(Math.random()*300-150)}px`);heart.style.setProperty('--dy',`${-100-Math.round(Math.random()*170)}px`);heart.style.setProperty('--rot',`${Math.round(Math.random()*90-45)}deg`);heart.style.left=`${35+Math.random()*30}%`;heart.style.animationDelay=`${Math.random()*.45}s`;heartLayer.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});}}
+function openLetter(){env.classList.add('open');card.classList.add('show');hint.textContent='Una cartita para vos, con todo mi cariño ♡';openBtn.style.display='none';closeBtn.style.display='inline-block';burstHearts();clearInterval(heartTimer);heartTimer=setInterval(burstHearts,1800);setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),450);}
+function closeLetter(){env.classList.remove('open');card.classList.remove('show');hint.textContent='Tocá el sobre para abrir tu cartita ♡';openBtn.style.display='inline-block';closeBtn.style.display='none';clearInterval(heartTimer);heartLayer.innerHTML='';}
+env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});openBtn.addEventListener('click',openLetter);closeBtn.addEventListener('click',closeLetter);
+</script>
+</body></html>
