@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:linear-gradient(145deg,#f5edff,#fff8fc 55%,#eee4ff);font-family:Georgia,serif;color:var(--tinta);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#b99ae9 1px,transparent 1px);background-size:22px 22px}
-.wrap{width:min(100%,440px);text-align:center;position:relative}
+.wrap{width:min(100%,440px);text-align:center;position:relative;z-index:2}\n.kitten-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}\n.kitten-bg span{position:absolute;font-size:clamp(25px,6vw,48px);opacity:.19;filter:drop-shadow(0 3px 4px #9b7ab533);animation:kittyFloat 6s ease-in-out infinite alternate}\n.kitten-bg span:nth-child(1){left:4%;top:9%;transform:rotate(-15deg)}.kitten-bg span:nth-child(2){right:6%;top:17%;animation-delay:-2s}.kitten-bg span:nth-child(3){left:8%;top:43%;animation-delay:-4s}.kitten-bg span:nth-child(4){right:5%;top:48%;transform:rotate(12deg);animation-delay:-1s}.kitten-bg span:nth-child(5){left:14%;bottom:10%;animation-delay:-3s}.kitten-bg span:nth-child(6){right:13%;bottom:8%;animation-delay:-5s}.kitten-bg span:nth-child(7){left:45%;top:5%;font-size:24px}.kitten-bg span:nth-child(8){right:30%;bottom:4%;font-size:25px}\n@keyframes kittyFloat{from{translate:0 -5px}to{translate:0 8px}}
 .topline{font:700 12px Arial,sans-serif;letter-spacing:3px;color:#9a75c5;margin-bottom:18px}
 h1{font:900 clamp(27px,8vw,39px) Arial,sans-serif;color:#9865d7;text-shadow:2px 3px 0 #e1caff;margin:0 0 8px}
 .subtitle{font-size:22px;margin:0 0 28px;color:#4e3a62}
